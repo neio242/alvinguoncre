@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<script>document.documentElement.classList.add('js');</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>三角区楼市数据快照 | 中位价·库存·DOM | 季度更新 | Alvin Guo</title>
+<meta name="description" content="每季度更新的 Wake County / 三角区楼市快照：成交中位价、库存、months of supply、DOM、成交量，Redfin 公开源＋Doorify MLS／RPR 会员源交叉，逐条带来源与核对日期。中英双语。">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://alvinguonc.com/data.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 26 24%27%3E%3Cpath d=%27M13 2 24 21H2Z%27 fill=%27none%27 stroke=%27%234F7059%27 stroke-width=%272.4%27 stroke-linejoin=%27round%27/%3E%3Ccircle cx=%2713%27 cy=%2714%27 r=%273%27 fill=%27%23D98E73%27/%3E%3C/svg%3E">
+<meta property="og:title" content="三角区楼市数据快照（季度更新）">
+<meta property="og:description" content="中位价／库存／DOM 已核对快照，双源交叉带来源。">
+<meta property="og:type" content="article">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600;800&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script>const SITE={name:"Alvin Guo",license:"297862",brokerage:"Cary Raleigh Realty",wechat:"neio24",phone:"919-904-3912",email:"alvin.ncre@gmail.com"};</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://alvinguonc.com/"},{"@type":"ListItem","position":2,"name":"数据快照","item":"https://alvinguonc.com/data.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"三角区楼市数据快照：中位价、库存、DOM（季度更新）","datePublished":"2026-12-16","dateModified":"2026-12-17","author":{"@id":"https://alvinguonc.com/who.html#alvin"},"publisher":{"@id":"https://alvinguonc.com/who.html#alvin"},"mainEntityOfPage":"https://alvinguonc.com/data.html"}</script>
+<style>
+.langbar{display:flex;gap:8px;align-items:center;margin:18px 0;flex-wrap:wrap}
+.langbar button{border:1.5px solid var(--line);background:var(--surface);border-radius:999px;padding:7px 16px;font-size:.82rem;font-weight:700;color:var(--pine-700);cursor:pointer}
+.langbar button.on{background:var(--pine-900);border-color:var(--pine-900);color:var(--paper)}
+body[data-lang="zh"] [data-l="en"]{display:none}
+body[data-lang="en"] [data-l="zh"]{display:none}
+[data-l="en"]{color:var(--muted);font-size:.92em}
+.snapgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:26px 0}
+.snap{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px;position:relative;overflow:hidden}
+.snap::before{content:"";position:absolute;inset:0 0 auto 0;height:4px}
+.snap.s1::before{background:var(--amber)}
+.snap.s2::before{background:var(--pine-500)}
+.snap.s3::before{background:var(--clay)}
+.snap.s4::before{background:var(--info)}
+.snap .n{font-family:var(--serif);font-weight:800;font-size:1.9rem;color:var(--pine-900);line-height:1.1}
+.snap .l{font-size:.82rem;font-weight:700;color:var(--muted);margin:6px 0 4px}
+.snap .d{font-size:.74rem;color:var(--muted)}
+.snap .yoy{display:inline-block;border-radius:999px;padding:2px 10px;font-size:.72rem;font-weight:700;margin-top:6px}
+.yoy.down{background:rgba(46,139,106,.14);color:var(--ok)}
+.yoy.up{background:rgba(191,91,61,.14);color:var(--clay)}
+.chartwrap{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:22px;margin:22px 0;position:relative}
+.chartwrap h3{font-size:1.1rem;color:var(--pine-900);margin-bottom:4px}
+.chartwrap .sub{font-size:.8rem;color:var(--muted);margin-bottom:14px}
+.rangebtns{display:flex;gap:8px;margin-bottom:12px}
+.rangebtns button{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:6px 14px;font-size:.78rem;font-weight:700;color:var(--pine-700);cursor:pointer}
+.rangebtns button.on{background:var(--amber);border-color:var(--amber);color:var(--pine-950)}
+#medianChart{width:100%;height:auto;display:block}
+.ctip{position:absolute;pointer-events:none;background:var(--pine-950);color:var(--paper);border:1px solid var(--amber);border-radius:10px;padding:8px 12px;font-size:.78rem;opacity:0;transition:opacity .15s;white-space:nowrap;z-index:5}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:.76rem;color:var(--muted);margin-top:10px}
+.legend i{display:inline-block;width:14px;height:8px;border-radius:2px;margin-right:6px;vertical-align:middle}
+.bars{display:grid;gap:14px;margin:18px 0}
+.bar-row .bl{display:flex;justify-content:space-between;font-size:.82rem;font-weight:700;color:var(--pine-900);margin-bottom:5px}
+.bar-track{height:16px;background:#EFE7DA;border-radius:8px;overflow:hidden}
+.bar-fill{height:100%;border-radius:8px}
+.bar-fill.cur{background:var(--pine-500)}
+.bar-fill.prev{background:repeating-linear-gradient(45deg,var(--info),var(--info) 4px,#7d97c4 4px,#7d97c4 8px)}
+.bar-fill.domcur{background:var(--clay)}
+.bar-fill.domprev{background:repeating-linear-gradient(45deg,var(--amber),var(--amber) 4px,#e6c98a 4px,#e6c98a 8px)}
+.gauge{margin:18px 0}
+.gauge .track{height:14px;border-radius:8px;background:linear-gradient(90deg,var(--clay) 0 25%,var(--amber) 25% 50%,var(--pine-500) 50% 75%,var(--info) 75% 100%);position:relative}
+.gauge .mark{position:absolute;top:-6px;width:4px;height:26px;background:var(--pine-950);border-radius:2px}
+.gauge .labels{display:flex;justify-content:space-between;font-size:.72rem;color:var(--muted);margin-top:6px}
+.ledger{width:100%;border-collapse:collapse;font-size:.84rem;background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin:18px 0}
+.ledger th{background:var(--pine-900);color:var(--paper);text-align:left;padding:10px 12px;font-weight:700}
+.ledger td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+.ledger tr:last-child td{border-bottom:none}
+.mem{display:inline-block;background:rgba(217,143,31,.12);color:var(--amber-deep);border:1px solid rgba(217,143,31,.35);border-radius:999px;padding:2px 10px;font-size:.72rem;font-weight:700}
+.srclist{margin:14px 0 0 20px;font-size:.84rem;color:var(--muted)}
+.srclist li{margin:6px 0}
+@media (max-width:900px){.snapgrid{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.snapgrid{grid-template-columns:1fr}}
+</style>
+</head>
+<body data-lang="both">
+<div id="prog"></div>
+<header><nav class="nav" aria-label="主导航"><a class="brand" href="index.html"><svg width="26" height="24" viewBox="0 0 26 24" aria-hidden="true"><path d="M13 2 24 21H2Z" fill="none" stroke="#F2B33D" stroke-width="2.2" stroke-linejoin="round"/><circle cx="13" cy="14" r="3" fill="#E4572E"/></svg>三角区 · Alvin Guo</a><a class="back" href="index.html">← 回首页</a><a class="nav-cta" href="#contact">免费 15 分钟</a></nav></header>
+
+<section class="hero article"><div class="wrap narrow">
+<p class="crumb"><a href="index.html">首页</a> ／ 数据快照</p>
+<h1><span data-l="zh">三角区楼市数据快照：中位价、库存、DOM（季度更新）</span><span data-l="en">Triangle Housing Data Snapshot: Median, Inventory, DOM (quarterly)</span></h1>
+<p class="direct"><span data-l="zh">本页<strong>每季度更新</strong>。只放已核对快照：Redfin 公开源＋Doorify MLS／RPR 会员源交叉，每条带来源与核对日期，不插值、不预测。最新快照：2026-11。</span><span data-l="en">Updated quarterly. Verified snapshots only: Redfin (public) cross-checked with Doorify MLS / RPR (member); each row carries source and verification date; no interpolation, no forecasts. Latest: Nov 2026.</span></p>
+<div class="meta"><span>作者 <b>Alvin Guo · NC 持牌经纪人</b></span><span>最后更新 <b>2026-12-17</b></span><span>更新频率 <b>每季度</b></span></div>
+</div></section>
+
+<article><div class="wrap narrow">
+<div class="langbar" role="group" aria-label="语言">
+<button type="button" data-setlang="both" class="on">双语 Both</button>
+<button type="button" data-setlang="zh">中文</button>
+<button type="button" data-setlang="en">EN</button>
+</div>
+
+<div class="snapgrid">
+<div class="snap s1 rv"><p class="n">$453,481</p><p class="l"><span data-l="zh">Wake 成交中位价（2026-11）</span><span data-l="en">Wake median sale price (Nov 2026)</span></p><span class="yoy down">−5.3% YoY</span><p class="d">Redfin · 三个月滚动 · 核对 2026-12-17</p></div>
+<div class="snap s2 rv"><p class="n">5,476</p><p class="l"><span data-l="zh">活跃房源（2026-10）</span><span data-l="en">Active listings (Oct 2026)</span></p><span class="yoy up">+7.5% YoY</span><p class="d">Redfin / Triangle MLS · 核对 2026-12-17</p></div>
+<div class="snap s3 rv"><p class="n">56<span style="font-size:1rem"> 天</span></p><p class="l"><span data-l="zh">中位 DOM（2026-11）</span><span data-l="en">Median DOM (Nov 2026)</span></p><span class="yoy up">去年 48 天</span><p class="d">Redfin · 核对 2026-12-17</p></div>
+<div class="snap s4 rv"><p class="n">3.9<span style="font-size:1rem"> 月</span></p><p class="l"><span data-l="zh">Months of supply（2026-10）</span><span data-l="en">Months of supply (Oct 2026)</span></p><span class="yoy down">平衡区间</span><p class="d">Redfin / Triangle MLS · 核对 2026-12-17</p></div>
+</div>
+
+<div class="chartwrap rv">
+<h3><span data-l="zh">Wake 成交中位价走势（已核对月份）</span><span data-l="en">Wake median sale price (verified months)</span></h3>
+<p class="sub"><span data-l="zh">仅连接已核对快照点；点间不插值。悬停查看数值与来源。</span><span data-l="en">Only verified points plotted; no interpolation. Hover for value and source.</span></p>
+<div class="rangebtns"><button type="button" data-range="all" class="on">全部 All</button><button type="button" data-range="6">近 6 月 Last 6</button></div>
+<svg id="medianChart" viewBox="0 0 720 300" role="img" aria-label="Median price chart"></svg>
+<div class="ctip" id="ctip"></div>
+<div class="legend"><span><i style="background:var(--amber)"></i><span data-l="zh">中位价（Redfin 三个月滚动）</span><span data-l="en">Median (Redfin 3-mo rolling)</span></span><span><i style="background:var(--clay)"></i><span data-l="zh">最新点</span><span data-l="en">Latest point</span></span></div>
+</div>
+
+<div class="chartwrap rv">
+<h3><span data-l="zh">成交量与 DOM：今年 vs 去年（2026-11）</span><span data-l="en">Sold & DOM: this year vs last (Nov 2026)</span></h3>
+<div class="bars">
+<div class="bar-row"><div class="bl"><span><span data-l="zh">成交量 2026-11</span><span data-l="en">Sold Nov 2026</span></span><span>1,063</span></div><div class="bar-track"><div class="bar-fill cur" style="width:90.7%"></div></div></div>
+<div class="bar-row"><div class="bl"><span><span data-l="zh">成交量 2025-11</span><span data-l="en">Sold Nov 2025</span></span><span>1,172</span></div><div class="bar-track"><div class="bar-fill prev" style="width:100%"></div></div></div>
+<div class="bar-row"><div class="bl"><span><span data-l="zh">DOM 2026-11</span><span data-l="en">DOM Nov 2026</span></span><span>56</span></div><div class="bar-track"><div class="bar-fill domcur" style="width:100%"></div></div></div>
+<div class="bar-row"><div class="bl"><span><span data-l="zh">DOM 2025-11</span><span data-l="en">DOM Nov 2025</span></span><span>48</span></div><div class="bar-track"><div class="bar-fill domprev" style="width:85.7%"></div></div></div>
+</div>
+<div class="legend"><span><i style="background:var(--pine-500)"></i>2026</span><span><i style="background:repeating-linear-gradient(45deg,var(--info),var(--info) 3px,#7d97c4 3px,#7d97c4 6px)"></i>2025</span><span><i style="background:var(--clay)"></i>DOM 2026</span><span><i style="background:repeating-linear-gradient(45deg,var(--amber),var(--amber) 3px,#e6c98a 3px,#e6c98a 6px)"></i>DOM 2025</span></div>
+</div>
+
+<div class="chartwrap rv">
+<h3><span data-l="zh">Months of supply 指针（2026-10 = 3.9）</span><span data-l="en">Months-of-supply gauge (Oct 2026 = 3.9)</span></h3>
+<div class="gauge"><div class="track"><div class="mark" style="left:48.75%"></div></div><div class="labels"><span>0 卖方</span><span>2</span><span>4 平衡</span><span>6</span><span>8 买方</span></div></div>
+<p class="src"><span data-l="zh">3.9 个月落在平衡偏卖方一侧；同县不同社区可差很远，别把县均值套到单套房。</span><span data-l="en">3.9 months sits balanced-to-seller; submarkets vary widely — do not apply the county average to a single home.</span></p>
+</div>
+
+<h2 class="rv"><span data-l="zh">Wake 已核对快照台账（Redfin 公开源）</span><span data-l="en">Wake verified ledger (Redfin, public)</span></h2>
+<table class="ledger rv">
+<tr><th><span data-l="zh">月份</span><span data-l="en">Month</span></th><th><span data-l="zh">中位价</span><span data-l="en">Median</span></th><th>YoY</th><th>DOM</th><th><span data-l="zh">成交</span><span data-l="en">Sold</span></th><th><span data-l="zh">活跃／供应</span><span data-l="en">Active／Supply</span></th><th><span data-l="zh">来源／核对</span><span data-l="en">Source／Verified</span></th></tr>
+<tr><td>2026-11</td><td>$453,481</td><td>−5.3%</td><td>56 (48)</td><td>1,063 (1,172)</td><td>—</td><td><a href="https://www.redfin.com/county/2098/NC/Wake-County/housing-market" rel="noopener">Redfin</a> · 2026-12-17</td></tr>
+<tr><td>2026-10</td><td>$467,500</td><td>−1.6%</td><td>53</td><td>—</td><td>5,476 (+7.5%) ／ 3.9 月</td><td><a href="https://www.redfin.com/county/2098/NC/Wake-County/housing-market" rel="noopener">Redfin</a> · 2026-12-17</td></tr>
+<tr><td>2026-05</td><td>$470,000</td><td>—</td><td>—</td><td>—</td><td>—</td><td><a href="https://www.redfin.com/county/2098/NC/Wake-County/housing-market" rel="noopener">Redfin</a> · 2026-12-17</td></tr>
+<tr><td>2026-01</td><td>$450,000</td><td>—</td><td>—</td><td>—</td><td>—</td><td><a href="https://www.redfin.com/county/2098/NC/Wake-County/housing-market" rel="noopener">Redfin</a> · 2026-12-17</td></tr>
+</table>
+
+<h2 class="rv"><span data-l="zh">Doorify MLS 交叉验证（会员工具，2026-11）</span><span data-l="en">Doorify MLS cross-check (member, Nov 2026)</span></h2>
+<table class="ledger rv">
+<tr><th><span data-l="zh">区域</span><span data-l="en">Area</span></th><th><span data-l="zh">中位成交</span><span data-l="en">Median sold</span></th><th>YoY</th><th>DOM</th><th><span data-l="zh">成交套数</span><span data-l="en">Closed</span></th><th><span data-l="zh">库存／供应</span><span data-l="en">Inventory／Supply</span></th><th><span data-l="zh">来源</span><span data-l="en">Source</span></th></tr>
+<tr><td>Raleigh</td><td>$450,000</td><td>−4.3%</td><td>41</td><td>394</td><td>1,987 ／ 3.8 月</td><td><span class="mem">Doorify MLS 2026-11</span></td></tr>
+<tr><td>Durham</td><td>$411,995</td><td>+0.5%</td><td>33</td><td>212</td><td>1,297 ／ 3.9 月</td><td><span class="mem">Doorify MLS 2026-11</span></td></tr>
+<tr><td>Cary/Apex/Morrisville（合并区·仅交叉）</td><td>$592,170</td><td>+3.9%</td><td>29</td><td>212</td><td>744 ／ 2.4 月</td><td><span class="mem">Doorify MLS（合并区，不拆单镇）</span></td></tr>
+</table>
+
+<h2 class="rv"><span data-l="zh">五镇快照（RPR 会员源，2026-11）</span><span data-l="en">Five-town snapshot (RPR member, Nov 2026)</span></h2>
+<table class="ledger rv">
+<tr><th><span data-l="zh">镇</span><span data-l="en">Town</span></th><th><span data-l="zh">中位成交</span><span data-l="en">Median sold</span></th><th>DOM</th><th><span data-l="zh">月供应</span><span data-l="en">Mo. supply</span></th><th><span data-l="zh">售挂比</span><span data-l="en">Sold-to-list</span></th><th><span data-l="zh">来源／取数</span><span data-l="en">Source／Retrieved</span></th></tr>
+<tr><td>Cary</td><td>$637,990</td><td>25</td><td>2.22</td><td>98.4%</td><td><span class="mem">RPR 2026-11 · 取数 2026-12-16</span></td></tr>
+<tr><td>Apex</td><td>$560,767</td><td>31</td><td>2.33</td><td>98.1%</td><td><span class="mem">RPR 2026-11 · 取数 2026-12-16</span></td></tr>
+<tr><td>Raleigh</td><td>$450,000</td><td>39</td><td>3.66</td><td>97.3%</td><td><span class="mem">RPR 2026-11 · 取数 2026-12-16</span></td></tr>
+<tr><td>Durham</td><td>$414,990</td><td>38</td><td>3.69</td><td>97.5%</td><td><span class="mem">RPR 2026-11 · 取数 2026-12-16</span></td></tr>
+<tr><td>Chapel Hill</td><td>$626,950</td><td>30</td><td>3.69</td><td>96.4%</td><td><span class="mem">RPR 2026-11 · 取数 2026-12-16</span></td></tr>
+</table>
+<p class="src rv"><span data-l="zh">口径：Doorify 为单月、Redfin 为三个月滚动、RPR 为单月，三者略有差异属正常；合并区报表不拆单镇评分。镇级五维解读见</span><span data-l="en">Basis: Doorify single-month, Redfin 3-month rolling, RPR single-month; small differences expected. Combined area never split. See</span> <a href="town-radar.html"><span data-l="zh">城镇五维对比</span><span data-l="en">town five-dimension comparison</span></a>。</p>
+
+<h2 class="rv"><span data-l="zh">季度更新承诺与方法</span><span data-l="en">Quarterly update commitment & method</span></h2>
+<p class="rv"><span data-l="zh">每季度初核对 Redfin／Doorify／RPR 最新快照，更新台账与图表并改"最后更新"。只增改已核对行，不回填未核对月份。中位价为三个月滚动口径，季度更新与口径对齐。数据不构成升值或回报承诺。</span><span data-l="en">Each quarter I verify the latest Redfin / Doorify / RPR snapshots, update ledger and chart, and bump last-updated. Only verified rows added; no back-fill. Median is 3-month rolling, so quarterly aligns with the metric. Not a promise of appreciation or return.</span></p>
+<div style="display:flex;gap:12px;flex-wrap:wrap;margin:14px 0"><button class="btn pine" id="copySnap" type="button"><span data-l="zh">复制最新快照发微信</span><span data-l="en">Copy latest snapshot</span></button><a class="btn line" href="laws.html"><span data-l="zh">看法规追踪 →</span><span data-l="en">Regulation tracker →</span></a></div>
+
+<h2 class="rv"><span data-l="zh">页底来源（可点击）与核对日期</span><span data-l="en">Sources (clickable) & verification date</span></h2>
+<ul class="srclist rv">
+<li><span data-l="zh">Wake 中位价／DOM／成交／活跃／供应（2026-11 与 2026-10）：</span><span data-l="en">Wake median / DOM / sold / active / supply (Nov & Oct 2026):</span> <a href="https://www.redfin.com/county/2098/NC/Wake-County/housing-market" rel="noopener">Redfin · Wake County</a> · <span data-l="zh">核对</span><span data-l="en">verified</span> 2026-12-17</li>
+<li><span data-l="zh">交叉验证（Raleigh／Durham／CAM，2026-11）：</span><span data-l="en">Cross-check (Raleigh / Durham / CAM, Nov 2026):</span> <span class="mem">Doorify MLS Local Market Update</span> · <span data-l="zh">取数</span><span data-l="en">retrieved</span> 2026-12-16</li>
+<li><span data-l="zh">五镇快照（Cary/Apex/Raleigh/Durham/Chapel Hill，2026-11）：</span><span data-l="en">Five-town snapshot (Nov 2026):</span> <span class="mem">RPR Neighborhood + Market Activity</span> · <span data-l="zh">取数</span><span data-l="en">retrieved</span> 2026-12-16</li>
+<li><span data-l="zh">历史锚点（2026-01／2026-05）：</span><span data-l="en">Historical anchors (Jan / May 2026):</span> <a href="https://www.redfin.com/county/2098/NC/Wake-County/housing-market" rel="noopener">Redfin · Wake County</a> · <span data-l="zh">核对</span><span data-l="en">verified</span> 2026-12-17</li>
+<li><span data-l="zh">人口／雇主背景：</span><span data-l="en">Population / employer context:</span> <a href="https://www.wake.gov/departments-government/comprehensive-planning/census-demographics/growth-and-population-trends" rel="noopener">Wake County 官方</a> · <span data-l="zh">核对</span><span data-l="en">verified</span> 2026-12-17</li>
+</ul>
+<p class="src rv"><span data-l="zh">核对日期：2026-12-17。"—"=该月该指标未核对，不填估计值。</span><span data-l="en">Verification date: 2026-12-17. "—" = not verified, no estimates.</span></p>
+
+<div class="author rv"><div class="avatar">AG</div><div><h3>Alvin Guo · 北卡三角区中文房地产经纪人</h3><p>自住房 · 投资房 · 商业租赁。NC 执照 297862。<span id="aLicense"></span><span id="aBrokerage"></span></p><div class="tags"><span class="tag">全程中文</span><span class="tag">数据带来源</span><span class="tag">季度更新</span></div></div></div>
+<div class="contact-card rv" id="contact"><h3>找到我</h3><div class="ct-grid">
+<figure><img src="wechat-qr.png" alt="Alvin Guo 个人微信二维码" onerror="this.parentElement.style.display='none'"><figcaption>扫码加个人微信</figcaption></figure>
+<figure><img src="gzh-qr.png" alt="微信公众号 北卡房产与生活 二维码" onerror="this.parentElement.style.display='none'"><figcaption>公众号：北卡房产与生活</figcaption></figure>
+<div class="ct-rows">
+<div class="c-row"><span class="k">微信号</span><span class="v">neio24 <button class="copybtn" data-copy="neio24">复制</button></span></div>
+<div class="c-row"><span class="k">手机 / 短信</span><span class="v">919-904-3912 <button class="copybtn" data-copy="919-904-3912">复制</button></span></div>
+<div class="c-row"><span class="k">没接电话？</span><span class="v">请留短信，我看到就回</span></div>
+<div class="c-row"><span class="k">公众号</span><span class="v">北卡房产与生活</span></div>
+<div class="c-row"><span class="k">邮箱</span><span class="v">alvin.ncre@gmail.com <button class="copybtn" data-copy="alvin.ncre@gmail.com">复制</button></span></div>
+</div></div></div>
+<div class="cta-band rv"><div><h3>把你看中的那套房发我，先聊 15 分钟。</h3><p>免费，不推销。县均值不等于你那套房的市场。</p></div><div style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn pine" href="mailto:alvin.ncre@gmail.com?subject=%E6%95%B0%E6%8D%AE%E5%BF%AB%E7%85%A7%E5%92%A8%E8%AF%A2">预约通话 →</a><button class="btn line" data-copy="neio24">复制微信号</button></div></div>
+<div class="related rv"><a href="town-radar.html">五镇五维对比<span>Cary/Apex/Raleigh/Durham/CH 实测</span></a><a href="who.html">谁适合找 Alvin<span>定位＋10 件事菜单</span></a><a href="laws.html">法规追踪<span>SL 2026-54 / 重估 / Form 2-T</span></a></div>
+</div></article>
+<footer><div class="wrap narrow"><p>© <span data-dyn="year">2026</span> Alvin Guo · Cary Raleigh Realty。数据为已核对快照，不构成升值或回报承诺。更新于 2026-12-17。 · <a href="index.html">首页</a> · <a href="sitemap.xml">sitemap</a></p></div></footer>
+<button id="toTop" aria-label="回到顶部">↑</button><div id="toast" role="status"></div>
+<script src="app.js"></script>
+<script>
+(function(){
+"use strict";
+var MED=[{m:"2026-01",v:450000},{m:"2026-05",v:470000},{m:"2026-10",v:467500},{m:"2026-11",v:453481,yoy:-5.3}];
+var svg=document.getElementById("medianChart"),tip=document.getElementById("ctip");
+function fmtK(v){return "$"+Math.round(v/1000)+"K";}
+function render(range){
+  var data=range==="6"?MED.slice(-2):MED;
+  var W=720,H=300,padL=64,padR=24,padT=28,padB=44;
+  var vs=data.map(function(d){return d.v;});
+  var min=Math.min.apply(null,vs),max=Math.max.apply(null,vs);
+  var span=(max-min)||1;min-=span*0.25;max+=span*0.25;
+  var iw=W-padL-padR,ih=H-padT-padB;
+  function X(i){return padL+(data.length===1?iw/2:i*iw/(data.length-1));}
+  function Y(v){return padT+ih-(v-min)/(max-min)*ih;}
+  var s='<defs><linearGradient id="ag" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#D9A441" stop-opacity=".35"/><stop offset="100%" stop-color="#D9A441" stop-opacity="0"/></linearGradient></defs>';
+  for(var g=0;g<=4;g++){var gv=min+(max-min)*g/4;var gy=Y(gv);s+='<line x1="'+padL+'" y1="'+gy+'" x2="'+(W-padR)+'" y2="'+gy+'" stroke="rgba(12,56,51,.12)" stroke-width="1"/><text x="'+(padL-8)+'" y="'+(gy+4)+'" text-anchor="end" font-size="11" fill="#5C6B62">'+fmtK(gv)+'</text>';}
+  var pts=data.map(function(d,i){return X(i)+","+Y(d.v);}).join(" ");
+  var area="M"+X(0)+","+Y(data[0].v)+" "+data.map(function(d,i){return "L"+X(i)+","+Y(d.v);}).join(" ")+" L"+X(data.length-1)+","+(padT+ih)+" L"+X(0)+","+(padT+ih)+" Z";
+  s+='<path d="'+area+'" fill="url(#ag)"/>';
+  s+='<polyline points="'+pts+'" fill="none" stroke="#D9A441" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>';
+  data.forEach(function(d,i){
+    var last=(i===data.length-1);
+    s+='<circle cx="'+X(i)+'" cy="'+Y(d.v)+'" r="'+(last?7:5)+'" fill="'+(last?"#BF5B3D":"#D9A441")+'" stroke="#FFFCF7" stroke-width="2" data-i="'+i+'" style="cursor:pointer"/>';
+    s+='<text x="'+X(i)+'" y="'+(Y(d.v)-14)+'" text-anchor="middle" font-size="12" font-weight="700" fill="#0C3833">'+fmtK(d.v)+'</text>';
+    s+='<text x="'+X(i)+'" y="'+(H-14)+'" text-anchor="middle" font-size="11" fill="#5C6B62">'+d.m+'</text>';
+  });
+  svg.innerHTML=s;
+  svg.querySelectorAll("circle").forEach(function(c){
+    c.addEventListener("mouseenter",function(){
+      var d=data[+c.getAttribute("data-i")];
+      tip.innerHTML=d.m+" · "+fmtK(d.v)+(d.yoy!=null?" · "+d.yoy+"% YoY":"")+"<br>Redfin · 核对 2026-12-17";
+      tip.style.opacity=1;
+      var r=svg.getBoundingClientRect(),wr=svg.parentElement.getBoundingClientRect();
+      tip.style.left=(r.left-wr.left+(+c.getAttribute("cx"))/720*r.width-40)+"px";
+      tip.style.top=(r.top-wr.top+(+c.getAttribute("cy"))/300*r.height-60)+"px";
+    });
+    c.addEventListener("mouseleave",function(){tip.style.opacity=0;});
+  });
+}
+render("all");
+document.querySelectorAll(".rangebtns button").forEach(function(b){b.addEventListener("click",function(){document.querySelectorAll(".rangebtns button").forEach(function(x){x.classList.remove("on");});b.classList.add("on");render(b.getAttribute("data-range"));});});
+document.querySelectorAll("[data-setlang]").forEach(function(b){b.addEventListener("click",function(){document.body.setAttribute("data-lang",b.getAttribute("data-setlang"));document.querySelectorAll("[data-setlang]").forEach(function(x){x.classList.toggle("on",x===b);});});});
+document.getElementById("copySnap").addEventListener("click",function(){
+  var txt="【三角区数据快照·季度】2026-11 Wake 中位价 $453,481（−5.3% YoY）、DOM 56（去年48）、成交1,063（去年1,172）；2026-10 活跃5,476（+7.5%）、供应3.9月。五镇 RPR：Cary $637,990/25天/2.22月；Apex $560,767/31/2.33；Raleigh $450,000/39/3.66；Durham $414,990/38/3.69；CH $626,950/30/3.69。Redfin 核对 2026-12-17；RPR/Doorify 取数 2026-12-16。县均值≠单套房市场。— Alvin Guo · NC 执照 297862";
+  var t=document.getElementById("toast");
+  function ok(){if(t){t.textContent="已复制，去微信粘贴";t.classList.add("show");setTimeout(function(){t.classList.remove("show");},2200);}}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(ok,function(){});}else ok();
+});
+})();
+</script>
+</body>
+</html>
