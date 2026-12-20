@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<script>document.documentElement.classList.add('js');</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>点菜式选镇｜好不好买卖·过去涨多少·现在变松变紧 | Alvin Guo</title>
+<meta name="description" content="填一个预算，看六镇三个画面：现在好不好买/好卖、过去1/2/3年涨多少、库存一年变松还是变紧＋价格阶梯。冷色直角操作台＋暖色圆角显示区、涨跌双向轴、结论高亮、数据可展开；页底附六镇静态数字表供检索与引用。带来源与口径、不承诺回报。">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://alvinguonc.com/menu">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 26 24%27%3E%3Cpath d=%27M13 2 24 21H2Z%27 fill=%27none%27 stroke=%27%234F7059%27 stroke-width=%272.4%27 stroke-linejoin=%27round%27/%3E%3Ccircle cx=%2713%27 cy=%2714%27 r=%273%27 fill=%27%23D98E73%27/%3E%3C/svg%3E">
+<meta property="og:image" content="https://alvinguonc.com/alvin.jpg">
+<meta name="twitter:card" content="summary">
+<meta property="og:title" content="点菜式选镇：三个画面看懂六镇">
+<meta property="og:type" content="article">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600;800&family=Noto+Sans+SC:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script>const SITE={name:"Alvin Guo",license:"297862",brokerage:"Cary Raleigh Realty",wechat:"neio24",phone:"919-904-3912",email:"alvin.ncre@gmail.com"};</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://alvinguonc.com/"},{"@type":"ListItem","position":2,"name":"点菜式选镇","item":"https://alvinguonc.com/menu"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Dataset","description":"北卡三角区六镇（Cary、Apex、Raleigh、Durham、Chapel Hill、Morrisville）2026-11 楼市参考快照：中位成交价、成交天数、库存月数、售挂比、1/2/3 年价格变化与库存年度变化；RPR／Doorify 会员源与公开源交叉，附取数与核对日期；仅供个人参考，不构成升值或回报承诺。","license":"https://alvinguonc.com/terms","isAccessibleForFree":true,"name":"Triangle Town Menu: Liquidity, Appreciation, Momentum (Nov 2026)","spatialCoverage":["Cary NC","Apex NC","Raleigh NC","Durham NC","Chapel Hill NC","Morrisville NC"],"temporalCoverage":"2023-11/2026-11","variableMeasured":["median sold price","median days on market","months of inventory","sold-to-list percent","12/24/36-month price change","months-supply YoY change"],"creator":{"@id":"https://alvinguonc.com/who#alvin"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"增值数字是承诺吗？","acceptedAnswer":{"@type":"Answer","text":"不是。是中位成交价的历史变化，受成交结构影响，不代表单套涨幅，更不承诺未来。"}},{"@type":"Question","name":"变松变紧怎么看？","acceptedAnswer":{"@type":"Answer","text":"看库存月数的一年变化：变松＝买家议价空间变大；变紧＝好房子更快被抢。"}},{"@type":"Question","name":"1/2/3年选项在哪？","acceptedAnswer":{"@type":"Answer","text":"只在「② 过去涨了多少」画面里出现，紧挨该标签；另两个画面不涉及年限，故不显示，避免误点。"}}]}</script>
+<style>
+:root{--cream:#FFF6F0;--blush:#FDEDE6;--ink:#4A3B33;--ink-soft:#8A7668;--rose:#D96C7F;--rose-soft:#F6D9DE;--sage:#6E9B7E;--sage-soft:#DDEBE0;--gold:#C9973B;--gold-soft:#F3E3C0;--lav:#8F7FC9;--card:#fff;--line:#F0E2D8;--deck1:#131A33;--deck2:#1D2647;--cyan:#3EC9DB;--amber:#E9B44C}
+body{background:var(--cream);color:var(--ink)}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;background:radial-gradient(600px 320px at 12% -4%,#FBE3D6 0%,transparent 60%),radial-gradient(520px 300px at 92% 8%,#EFE6F7 0%,transparent 60%),radial-gradient(480px 280px at 50% 108%,#E4EFE6 0%,transparent 60%)}
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-track{background:var(--blush)}
+::-webkit-scrollbar-thumb{background:var(--rose-soft);border-radius:8px;border:2px solid var(--blush)}
+::-webkit-scrollbar-thumb:hover{background:var(--rose)}
+.mhero{padding:calc(var(--nav-h) + 60px) 0 26px;text-align:center}
+.mhero h1{font-family:var(--serif);font-size:clamp(1.9rem,5vw,3.1rem);font-weight:800;color:var(--ink);line-height:1.3}
+.mhero h1 em{font-style:normal;color:var(--rose)}
+.mhero p.sub{max-width:36em;margin:14px auto 0;color:var(--ink-soft);font-size:.98rem;line-height:1.9}
+.tabs{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:22px 0 0}
+.tabs button{border:none;border-radius:999px;padding:12px 24px;font-size:.92rem;font-weight:700;cursor:pointer;background:#fff;color:var(--ink-soft);box-shadow:0 4px 14px rgba(180,140,120,.14);transition:all .25s;font-family:var(--sans)}
+.tabs button.on{background:linear-gradient(120deg,var(--rose),#E8927C);color:#fff;box-shadow:0 8px 22px rgba(217,108,127,.32)}
+/* ── 操作台：冷色靛蓝、直角、切角、全宽 ── */
+.deck{background:linear-gradient(120deg,var(--deck1),var(--deck2) 55%,var(--deck1));border-top:3px solid var(--amber);border-bottom:1px solid rgba(62,201,219,.35);clip-path:polygon(0 0,calc(100% - 30px) 0,100% 30px,100% 100%,0 100%);position:relative;margin:26px 0 0;box-shadow:0 18px 44px rgba(10,14,30,.4)}
+.deck::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;background:repeating-linear-gradient(0deg,rgba(62,201,219,.05) 0 1px,transparent 1px 5px),radial-gradient(420px 160px at 8% 0%,rgba(62,201,219,.16),transparent 60%),radial-gradient(360px 150px at 92% 100%,rgba(233,180,76,.14),transparent 60%)}
+.deck-in{position:relative;max-width:1080px;margin:0 auto;padding:18px 22px 20px}
+.deck .ck{display:flex;align-items:center;gap:10px;font-family:var(--sans);font-size:.7rem;font-weight:800;letter-spacing:.26em;color:var(--cyan);margin:0 0 12px}
+.deck .ck::before{content:"";width:9px;height:9px;background:var(--amber);box-shadow:0 0 10px rgba(233,180,76,.7)}
+.leds{display:flex;gap:7px;margin-left:auto}
+.led{width:8px;height:8px;border-radius:50%;background:currentColor;opacity:.55;transition:opacity .2s,box-shadow .2s}
+.led.a{color:var(--amber)}.led.c{color:var(--cyan)}.led.r{color:var(--rose)}
+.deck.ping .led{opacity:1;box-shadow:0 0 12px currentColor}
+.deck .crow{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.deck label{font-family:var(--sans);font-weight:700;color:#DCE6FF;font-size:.9rem}
+.deck input{background:rgba(62,201,219,.08);border:2px solid rgba(62,201,219,.55);border-radius:6px;padding:10px 14px;font-size:1.15rem;width:160px;color:#EAF6FF;outline:none;font-family:var(--sans);font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:.02em}
+.deck input:focus{border-color:var(--cyan);box-shadow:0 0 0 3px rgba(62,201,219,.25)}
+.step{width:42px;height:42px;border-radius:6px;border:2px solid rgba(62,201,219,.5);background:rgba(62,201,219,.12);color:var(--cyan);font-size:1.2rem;font-weight:800;cursor:pointer;font-family:var(--sans);transition:background .15s,transform .1s}
+.step:hover{background:rgba(62,201,219,.28)}
+.step:active{transform:scale(.94)}
+.qchip{border:1px solid rgba(62,201,219,.4);background:rgba(62,201,219,.08);color:#BFE9F2;border-radius:6px;padding:9px 14px;font-size:.82rem;font-weight:700;cursor:pointer;font-family:var(--sans);transition:all .15s}
+.qchip:hover{border-color:var(--cyan)}
+.qchip.on{background:var(--cyan);color:#06202A;border-color:var(--cyan)}
+.deck .viewpill{border:2px solid var(--amber);background:rgba(233,180,76,.15);border-radius:6px;padding:10px 18px;font-size:.85rem;font-weight:800;color:var(--amber);cursor:pointer;font-family:var(--sans);transition:background .2s;margin-left:auto}
+.deck .viewpill:hover{background:rgba(233,180,76,.3)}
+.deck .hint{font-family:var(--sans);font-size:.74rem;color:#9FB0D8;margin:12px 0 0;line-height:1.6}
+/* ── 显示区：暖米色、圆角、衬线 ── */
+.panel{max-width:1080px;margin:0 auto;padding:20px 22px 60px}
+.dispk{font-family:var(--serif);font-size:.8rem;font-weight:800;letter-spacing:.18em;color:var(--ink-soft);margin:6px 0 12px;display:flex;align-items:center;gap:10px}
+.dispk::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--rose)}
+.horizonbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;background:#fff;border:1px solid var(--line);border-left:5px solid var(--sage);border-radius:14px;padding:10px 14px;margin:0 0 14px;box-shadow:0 6px 18px rgba(180,140,120,.1)}
+.horizonbar .hl-lab{font-family:var(--serif);font-weight:800;color:var(--ink);font-size:.9rem;margin-right:4px}
+.pill{border:2px solid var(--line);background:#fff;border-radius:999px;padding:7px 16px;font-size:.85rem;font-weight:700;color:var(--ink-soft);cursor:pointer;font-family:var(--sans)}
+.pill.on{border-color:var(--sage);background:var(--sage-soft);color:#3E6B4F}
+.strip{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;align-items:center;background:#fff;border:1px solid var(--line);border-left:6px solid var(--gold);border-radius:16px;padding:14px 18px;margin:0 0 18px;box-shadow:0 8px 22px rgba(180,140,120,.12);font-size:.9rem;font-family:var(--sans)}
+.strip .lab{font-family:var(--serif);font-weight:800;color:var(--ink-soft);font-size:.8rem;letter-spacing:.06em}
+.hl{border-radius:8px;padding:2px 8px;font-weight:800;font-family:var(--serif)}
+.hl-good{background:var(--sage-soft);color:#2F5C40}
+.hl-bad{background:var(--rose-soft);color:#A03A4E}
+.hl-gold{background:var(--gold-soft);color:#8A6420}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.tcard{background:var(--card);border-radius:22px;padding:20px;box-shadow:0 10px 28px rgba(180,140,120,.14);cursor:pointer;transition:transform .22s,box-shadow .22s;border:2px solid transparent}
+.tcard:hover{transform:translateY(-4px);box-shadow:0 16px 36px rgba(180,140,120,.2)}
+.tcard.sel{border-color:var(--rose)}
+.tcard .top{display:flex;align-items:center;gap:9px;margin-bottom:8px}
+.tcard .dot{width:12px;height:12px;border-radius:50%}
+.tcard h3{font-family:var(--serif);font-size:1.12rem;font-weight:800}
+.tcard .big{font-family:var(--serif);font-size:1.6rem;font-weight:800;line-height:1.1}
+.tcard .big small{font-size:.78rem;color:var(--ink-soft);font-weight:600}
+.bar{height:10px;border-radius:6px;background:var(--blush);overflow:hidden;margin:9px 0 6px}
+.bar i{display:block;height:100%;border-radius:6px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.chips span{font-size:.72rem;font-weight:700;border-radius:999px;padding:4px 10px;background:var(--blush);color:var(--ink-soft)}
+.pos{display:inline-block;font-size:.78rem;font-weight:800;border-radius:999px;padding:5px 12px;margin:4px 0;font-family:var(--serif)}
+.pos.above{background:var(--rose-soft);color:#B04A5E}.pos.near{background:var(--sage-soft);color:#3E6B4F}.pos.below{background:#E4E9F7;color:#4A5E9B}
+.badge{display:inline-block;font-size:.78rem;font-weight:800;border-radius:999px;padding:5px 12px;margin:4px 0;font-family:var(--serif)}
+.badge.loose{background:var(--sage-soft);color:#3E6B4F}.badge.tight{background:var(--rose-soft);color:#B04A5E}.badge.flat{background:var(--blush);color:var(--ink-soft)}.badge.na{background:#EEE;color:#999}
+.tcard p.verdict{font-size:.86rem;color:var(--ink);line-height:1.7;margin:6px 0 0}
+.ladder{margin:10px 0 4px}
+.ladder .lr{display:grid;grid-template-columns:64px 1fr 62px;gap:8px;align-items:center;margin:5px 0;font-size:.72rem}
+.ladder .ll{color:var(--ink-soft);font-weight:700}
+.ladder .lt{height:8px;border-radius:5px;background:var(--blush);overflow:hidden}
+.ladder .lt i{display:block;height:100%;border-radius:5px}
+.ladder .lv{font-family:var(--serif);font-weight:700;text-align:right;font-size:.76rem}
+.ladder .na{color:#bbb}
+.grid{width:100%;border-collapse:separate;border-spacing:6px;margin:16px 0}
+.grid th{font-size:.8rem;color:var(--ink-soft);font-weight:700;padding:6px}
+.grid td{border-radius:14px;text-align:center;padding:14px 8px;font-family:var(--serif);font-weight:800;font-size:1rem;cursor:pointer;transition:transform .15s}
+.grid td:hover{transform:scale(1.05)}
+.grid td.rowname{background:#fff!important;color:var(--ink);font-family:var(--sans);font-size:.85rem;cursor:default;text-align:left;padding-left:12px}
+.grid td.max{outline:3px solid var(--sage);outline-offset:-3px}
+.grid td.min{outline:3px solid var(--rose);outline-offset:-3px}
+.legend{display:flex;gap:14px;justify-content:center;font-size:.75rem;color:var(--ink-soft);margin:8px 0 16px;flex-wrap:wrap}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin-right:5px}
+#rankA{--lab:92px;--val:74px;position:relative;margin:14px 0}
+.divhead,.drow{display:grid;grid-template-columns:var(--lab) 1fr var(--val);gap:10px;align-items:center}
+.divhead{margin:0 0 6px}
+.divhead .plot{background:none;height:auto;position:relative;font-size:.7rem;color:var(--ink-soft);font-family:var(--sans)}
+.divhead .plot span{position:absolute;top:0}
+.divhead .plot .l{left:0}.divhead .plot .c{left:50%;transform:translateX(-50%)}.divhead .plot .r{right:0}
+.divwrap{position:relative}
+.spine{position:absolute;top:-2px;bottom:-2px;left:calc(var(--lab) + 10px + (100% - var(--lab) - var(--val) - 20px)/2);width:2px;background:rgba(74,59,51,.4);border-radius:2px}
+.drow{margin:9px 0}
+.drow .nm{font-weight:700;font-size:.88rem;font-family:var(--sans)}
+.drow .plot{position:relative;height:16px;border-radius:8px;background:linear-gradient(90deg,rgba(217,108,127,.07) 0 50%,rgba(110,155,126,.07) 50% 100%)}
+.drow .plot i{position:absolute;top:0;height:100%;border-radius:8px}
+.drow .plot i.pos{left:50%;background:linear-gradient(90deg,#8FBF9A,var(--sage))}
+.drow .plot i.neg{right:50%;background:linear-gradient(270deg,#E89AA8,var(--rose))}
+.drow .vl{font-family:var(--serif);font-weight:800;text-align:right;font-size:.95rem}
+.ranklist{margin:16px 0}
+.ranklist .r{display:grid;grid-template-columns:90px 1fr 70px;gap:12px;align-items:center;margin:9px 0}
+.ranklist .nm{font-weight:700;font-size:.88rem}
+.ranklist .tr{height:14px;border-radius:8px;background:var(--blush);overflow:hidden}
+.ranklist .tr i{display:block;height:100%;border-radius:8px}
+.ranklist .vl{font-family:var(--serif);font-weight:800;text-align:right;font-size:.95rem}
+.detail{background:#fff;border-radius:22px;padding:22px;box-shadow:0 10px 28px rgba(180,140,120,.14);margin:20px 0;border-left:6px solid var(--rose)}
+.detail h3{font-family:var(--serif);font-size:1.2rem;margin-bottom:8px}
+.detail p{font-size:.9rem;color:var(--ink-soft);line-height:1.8;margin:4px 0}
+.actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:16px 0}
+.actions button{border:none;border-radius:999px;padding:11px 22px;font-weight:700;font-size:.88rem;cursor:pointer;background:#fff;color:var(--ink);box-shadow:0 4px 14px rgba(180,140,120,.14);font-family:var(--sans)}
+.actions button.primary{background:linear-gradient(120deg,var(--sage),#8FBF9A);color:#fff}
+.statictable{width:100%;border-collapse:collapse;font-size:.82rem;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;margin:14px 0}
+.statictable th{background:var(--ink);color:#FFF6F0;padding:9px 8px;font-size:.74rem;text-align:left}
+.statictable td{padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+.statictable tr:last-child td{border-bottom:none}
+.statictable td:first-child{font-weight:800}
+.budgetline{background:#fff;border-left:5px solid var(--gold);border-radius:12px;padding:12px 16px;margin:10px 0;font-size:.92rem;color:var(--ink);line-height:1.7;box-shadow:0 6px 18px rgba(180,140,120,.1)}
+.budgetline b{color:#8A6420}
+.srcnote{font-size:.78rem;color:var(--ink-soft);text-align:center;margin:14px 0;line-height:1.7}
+h2.sec{font-family:var(--serif);color:var(--ink);margin:26px 0 8px;font-size:1.3rem}
+body.concl-only .datalayer{display:none}
+@media (max-width:860px){.cards{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.cards{grid-template-columns:1fr}.ranklist .r{grid-template-columns:70px 1fr 60px}.ladder .lr{grid-template-columns:56px 1fr 56px}.statictable{font-size:.72rem}#rankA{--lab:66px;--val:58px}.deck input{width:130px}.deck .viewpill{margin-left:0}}
+</style>
+</head>
+<body>
+<div id="prog"></div>
+<header><nav class="nav" aria-label="主导航"><a class="brand" href="/"><svg width="26" height="24" viewBox="0 0 26 24" aria-hidden="true"><path d="M13 2 24 21H2Z" fill="none" stroke="#C9973B" stroke-width="2.2" stroke-linejoin="round"/><circle cx="13" cy="14" r="3" fill="#D96C7F"/></svg>三角区 · Alvin Guo</a><a class="back" href="/">← 回首页</a><a class="nav-cta" href="#contact">免费 15 分钟</a></nav></header>
+
+<section class="mhero"><div class="wrap">
+<h1>先填预算，<em>再挑镇</em>。<br>三个画面，像点菜一样简单。</h1>
+<p class="sub">不用懂报表。<strong>冷色直角操作台</strong>改数字、切画面；<strong>暖色圆角显示区</strong>读结论、看数据。高亮＝结论，一眼看完；爱研究的人切到"结论+数据"。页底附六镇静态数字表供检索引用。所有数字带来源，不承诺回报。</p>
+<div class="tabs">
+<button id="tabL" class="on" type="button">① 好不好买／好卖</button>
+<button id="tabA" type="button">② 过去涨了多少</button>
+<button id="tabM" type="button">③ 变松还是变紧</button>
+</div>
+</div></section>
+
+<section class="deck" id="deck" aria-label="操作台">
+<div class="deck-in">
+<p class="ck">操作台 · 在这里改<span class="leds"><span class="led a"></span><span class="led c"></span><span class="led r"></span></span></p>
+<div class="crow">
+<label for="budget">预算（美元）</label>
+<button class="step" id="budMinus" type="button" aria-label="减一万">−</button>
+<input id="budget" type="number" value="500000" step="10000" min="100000">
+<button class="step" id="budPlus" type="button" aria-label="加一万">＋</button>
+<button class="qchip" data-v="400000" type="button">40万</button>
+<button class="qchip on" data-v="500000" type="button">50万</button>
+<button class="qchip" data-v="600000" type="button">60万</button>
+<button class="qchip" data-v="800000" type="button">80万</button>
+<button class="viewpill" id="viewToggle" type="button">只看结论</button>
+</div>
+<p class="hint">改预算、点快捷档、切"只看结论/结论+数据"，下面暖色显示区实时变。年限选项只在「② 过去涨了多少」里出现。</p>
+</div>
+</section>
+
+<div class="panel">
+<p class="dispk">显示区 · 在这里读</p>
+
+<div id="paneL">
+<div class="strip" id="stripL"></div>
+<div class="cards" id="cardsL"></div>
+<h2 class="sec datalayer">谁卖得最快（卖家视角）</h2>
+<div class="ranklist datalayer" id="rankL"></div>
+<p class="srcnote">"好卖"是卖家视角。你是买家时：天数短／供应低＝竞争强、难砍价；天数长／供应高＝可慢慢挑、可谈价。</p>
+</div>
+
+<div id="paneA" style="display:none">
+<div class="horizonbar"><span class="hl-lab">看过去</span>
+<button class="pill on" data-h="12" type="button">1 年</button>
+<button class="pill" data-h="24" type="button">2 年</button>
+<button class="pill" data-h="36" type="button">3 年</button>
+</div>
+<div class="strip" id="stripA"></div>
+<table class="grid" id="gridA"></table>
+<div class="legend"><span><i style="background:var(--sage-soft)"></i>涨（越深越多）</span><span><i style="background:var(--rose-soft)"></i>跌（越深越多）</span><span><i style="background:#fff;outline:2px solid var(--sage)"></i>该年限涨最多</span><span><i style="background:#fff;outline:2px solid var(--rose)"></i>跌最多</span></div>
+<h2 class="sec datalayer">所选年限·涨跌双向轴（左跌右涨）</h2>
+<div id="rankA" class="datalayer"></div>
+<p class="srcnote">口径：中位成交价历史变化（RPR Market Snapshot，as-of 2026-11-30）。中轴为 0，向左为跌、向右为涨。受成交结构影响，不代表单套涨幅，不承诺未来。</p>
+</div>
+
+<div id="paneM" style="display:none">
+<div class="strip" id="stripM"></div>
+<div class="cards" id="cardsM"></div>
+<div class="legend"><span><i style="background:var(--sage-soft)"></i>变松＝买家好过</span><span><i style="background:var(--rose-soft)"></i>变紧＝要提速</span><span><i style="background:var(--blush)"></i>持平</span><span>价格阶梯：挂→新签→在签→已成交</span></div>
+<p class="srcnote">库存年度变化来自 RPR Market Trends（2026-11，取数 12-18，含 Cary）。Morrisville 月成交仅十余套，样本小、波动大。县记录口径与 MLS 口径不同，见卡内小字。</p>
+</div>
+
+<div class="detail" id="detail"><h3>点一张卡或一格</h3><p>这里用人话告诉你：这个镇现在好不好买／好卖、过去涨多少、库存变松变紧、你的预算落在哪。</p></div>
+
+<div class="actions">
+<button class="primary" id="copyBtn" type="button">复制我的选镇小结</button>
+<button id="resetBtn" type="button">重置</button>
+</div>
+
+<h2 class="sec">六镇关键数字·纯文字表（供检索与引用）</h2>
+<table class="statictable">
+<tr><th>镇</th><th>中位成交（2026-11）</th><th>多少天卖掉</th><th>库存（月）</th><th>售挂比</th><th>1 年涨幅</th><th>3 年涨幅</th><th>库存一年变化（一句话）</th></tr>
+<tr><td>Cary</td><td>$637,990</td><td>25 天</td><td>2.22</td><td>98.4%</td><td>+9.06%</td><td>+17.06%</td><td>明显变紧 −22.1%：好房子更快被抢</td></tr>
+<tr><td>Apex</td><td>$560,767</td><td>31 天</td><td>2.33</td><td>98.1%</td><td>−2.65%</td><td>+7.31%</td><td>变紧 −4.9%：买家要提速</td></tr>
+<tr><td>Raleigh</td><td>$450,000</td><td>39 天</td><td>3.66</td><td>97.3%</td><td>−4.26%</td><td>+11.94%</td><td>略变松 +11.6%：可慢慢挑、可谈价</td></tr>
+<tr><td>Durham</td><td>$414,990</td><td>38 天</td><td>3.69</td><td>97.5%</td><td>+1.61%</td><td>−2.06%</td><td>基本持平 +3.9%：节奏稳定</td></tr>
+<tr><td>Chapel Hill</td><td>$626,950</td><td>30 天</td><td>3.69</td><td>96.4%</td><td>+19.42%</td><td>+17.61%</td><td>明显变松 +35.7%：议价空间大</td></tr>
+<tr><td>Morrisville</td><td>$474,900</td><td>31 天</td><td>3.42</td><td>97.8%</td><td>−1.43%</td><td>+5.53%</td><td>明显变松 +65.2%：买家议价空间最大</td></tr>
+</table>
+<h3 style="font-family:var(--serif);color:var(--ink);margin:18px 0 6px">三句预算结论（可原样引用）</h3>
+<p class="budgetline"><b>预算 50 万以下：</b>看 Durham、Raleigh、Morrisville 三个主战场；其中 Morrisville 一年间库存增加 65%，买家议价空间最大。</p>
+<p class="budgetline"><b>预算 50–60 万：</b>Apex 是主战场，但它库存一年紧了近 5%，看中要快下手；这个预算在 Cary 属于低于中位，房源少、要快决策。</p>
+<p class="budgetline"><b>预算 60 万以上：</b>Cary 与 Chapel Hill；Cary 是六镇最紧（2.2 个月库存、25 天卖掉），Chapel Hill 最松（+35.7%）且售挂比最低（96.4%）、最好谈。</p>
+
+<h2 class="sec">常见问题</h2>
+<div class="faq">
+<div class="faq-item"><button class="faq-q" aria-expanded="false">增值数字是承诺吗？<span class="ic">＋</span></button><div class="faq-a"><div><p>不是。是中位成交价的历史变化，受成交结构影响，不代表单套涨幅，更不承诺未来。</p></div></div></div>
+<div class="faq-item"><button class="faq-q" aria-expanded="false">变松变紧怎么看？<span class="ic">＋</span></button><div class="faq-a"><div><p>看库存月数的一年变化：变松＝买家议价空间变大、可慢慢挑；变紧＝好房子更快被抢、要提速。</p></div></div></div>
+<div class="faq-item"><button class="faq-q" aria-expanded="false">1/2/3年选项在哪？<span class="ic">＋</span></button><div class="faq-a"><div><p>只在「② 过去涨了多少」画面里、紧挨该标签出现；另两个画面不涉及年限，故不显示，避免误点。</p></div></div></div>
+</div>
+
+<p class="srcnote">来源：RPR Market Activity／Neighborhood／Market Snapshot／Market Trends（会员工具，2026-11 数据，取数 2026-12-16／18）；交叉 Doorify MLS Nov 2026。核对 2026-12-19。一般性信息，不构成升值或回报承诺。</p>
+
+<div class="contact-card" id="contact" style="background:#fff;border-radius:22px;box-shadow:0 10px 28px rgba(180,140,120,.14)"><h3>找到我</h3><div class="ct-rows">
+<div class="c-row"><span class="k">微信</span><span class="v">neio24 <button class="copybtn" data-copy="neio24">复制</button></span></div>
+<div class="c-row"><span class="k">手机/短信</span><span class="v">919-904-3912 <button class="copybtn" data-copy="919-904-3912">复制</button></span></div>
+<div class="c-row"><span class="k">邮箱</span><span class="v">alvin.ncre@gmail.com <button class="copybtn" data-copy="alvin.ncre@gmail.com">复制</button></span></div>
+</div></div>
+<div class="related" style="margin-top:18px"><a href="town-radar">六镇五维对比<span>更全面</span></a><a href="data">数据快照<span>季度</span></a><a href="who">谁适合找 Alvin<span>定位</span></a></div>
+</div>
+
+<footer><div class="wrap narrow"><p>© <span data-dyn="year">2026</span> Alvin Guo · Cary Raleigh Realty · NC 执照 297862。更新于 2026-12-19。 · <a href="/">首页</a> · <a href="sitemap.xml">sitemap</a></p></div></footer>
+<button id="toTop" aria-label="回到顶部">↑</button><div id="toast" role="status"></div>
+<script src="app.js"></script>
+<script>
+(function(){
+"use strict";
+var T=[
+ {k:"cary",n:"Cary",c:"#C9973B",dom:25,sup:2.22,stl:98.4,med:637990,ap:{12:9.06,24:0.61,36:17.06},sr:[545000,634095,585000,637990],lad:{a:575000,np:575000,p:599450,s:637990,pr:595250},sy:-22.1,sm:-15.3},
+ {k:"apex",n:"Apex",c:"#6E9B7E",dom:31,sup:2.33,stl:98.1,med:560767,ap:{12:-2.65,24:14.64,36:7.31},sr:[522570,489165,576050,560767],lad:{a:550000,np:554262,p:649785,s:560767,pr:560000},sy:-4.9,sm:-12.4},
+ {k:"raleigh",n:"Raleigh",c:"#E07A5F",dom:39,sup:3.66,stl:97.3,med:450000,ap:{12:-4.26,24:-3.23,36:11.94},sr:[402000,465000,470000,450000],lad:{a:429900,np:450000,p:469450,s:450000,pr:442500},sy:11.6,sm:-8.5},
+ {k:"durham",n:"Durham",c:"#6C8FD9",dom:38,sup:3.69,stl:97.5,med:414990,ap:{12:1.61,24:-2.01,36:-2.06},sr:[423735,423500,408408,414990],lad:{a:399000,np:398990,p:395000,s:414990,pr:360000},sy:3.9,sm:-8.0},
+ {k:"ch",n:"Chapel Hill",c:"#8F7FC9",dom:30,sup:3.69,stl:96.4,med:626950,ap:{12:19.42,24:2.78,36:17.61},sr:[533069,610000,525000,626950],lad:{a:534990,np:614000,p:599000,s:626950,pr:561000},sy:35.7,sm:-18.9},
+ {k:"mor",n:"Morrisville",c:"#D96C7F",dom:31,sup:3.42,stl:97.8,med:474900,ap:{12:-1.43,24:2.07,36:5.53},sr:[450000,465250,481770,474900],lad:{a:457000,np:656500,p:595839,s:474900,pr:584000},sy:65.2,sm:-10.0}
+];
+var horizon=12, sel=null, mode="L", pingT=null;
+var deck=document.getElementById("deck"), bud=document.getElementById("budget");
+function fmt(n){return "$"+Math.round(n/1000)+"K";}
+function sgn(v){return (v>0?"+":v<0?"−":"")+Math.abs(v);}
+function ping(){deck.classList.add("ping");if(pingT)clearTimeout(pingT);pingT=setTimeout(function(){deck.classList.remove("ping");},420);}
+function syncChips(){var v=+bud.value;document.querySelectorAll(".qchip").forEach(function(c){c.classList.toggle("on",+c.getAttribute("data-v")===v);});}
+function posOf(t,b){var r=b/t.med;if(r>=1.1)return{cls:"above",txt:"高于中位 "+Math.round((r-1)*100)+"%",v:"可选面宽、comp 多；但别为'好卖'付溢价，盯天数和售挂比砍价。"};if(r<=0.9)return{cls:"below",txt:"低于中位 "+Math.round((1-r)*100)+"%",v:"房源少、竞争集中在低价带；耐心＋快决策，或放宽镇/房型。"};return{cls:"near",txt:"接近中位·主战场",v:"comp 多、好定价好 resale；买家侧竞争中等偏强。"};}
+function momOf(t){if(t.sy==null)return{cls:"na",txt:"年度待补",v:"库存年度变化待补。"};if(t.sy>=20)return{cls:"loose",txt:"明显变松 +"+t.sy+"%",v:"一年间库存明显变松：买家议价空间变大，可慢慢挑、大胆谈。"};if(t.sy>=5)return{cls:"loose",txt:"略变松 +"+t.sy+"%",v:"比一年前略松：买家好过一点，可谈价。"};if(t.sy<=-15)return{cls:"tight",txt:"明显变紧 "+t.sy+"%",v:"一年间明显变紧：好房子更快被抢，买家要提速、别犹豫。"};if(t.sy<=-3)return{cls:"tight",txt:"变紧 "+t.sy+"%",v:"一年间变紧：好房子更快被抢，买家要提速。"};return{cls:"flat",txt:"基本持平 "+(t.sy>0?"+":"")+t.sy+"%",v:"库存与一年前接近，节奏稳定。"};}
+function ladOf(t){if(t.lad.p==null)return"签约中位价待补。";var r=t.lad.p/t.lad.a;if(r>=1.08)return"正在签约的比还在挂的贵 "+Math.round((r-1)*100)+"%＝高价段在成交。";if(r<=0.92)return"正在签约的比挂的便宜 "+Math.round((1-r)*100)+"%＝成交集中在低价段/砍价成交。";return"挂的和在签的价位接近＝定价贴近市场。";}
+function spark(t){var w=120,h=34,mn=Math.min.apply(null,t.sr),mx=Math.max.apply(null,t.sr);var pts=t.sr.map(function(v,i){var x=6+i*(w-12)/3;var y=h-5-((v-mn)/((mx-mn)||1))*(h-10);return x+","+y;}).join(" ");return '<svg class="spark datalayer" width="'+w+'" height="'+h+'" viewBox="0 0 '+w+' '+h+'"><polyline points="'+pts+'" fill="none" stroke="'+t.c+'" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="'+(6+3*(w-12)/3)+'" cy="'+(h-5-((t.sr[3]-mn)/((mx-mn)||1))*(h-10))+'" r="3.4" fill="'+t.c+'"/></svg>';}
+function ladder(t){var mx=Math.max(t.lad.a,t.lad.np||0,t.lad.p||0,t.lad.s);var rows=[["还在挂",t.lad.a,"#C9973B"],["新签约",t.lad.np,"#8F7FC9"],["在签约",t.lad.p,"#6C8FD9"],["已成交",t.lad.s,"#6E9B7E"]];return '<div class="ladder datalayer">'+rows.map(function(r){if(r[1]==null)return '<div class="lr"><span class="ll">'+r[0]+'</span><div class="lt"></div><span class="lv na">待补</span></div>';return '<div class="lr"><span class="ll">'+r[0]+'</span><div class="lt"><i style="width:'+Math.round(r[1]/mx*100)+'%;background:'+r[2]+'"></i></div><span class="lv">'+fmt(r[1])+'</span></div>';}).join("")+(t.lad.pr!=null?'<div style="font-size:.68rem;color:#bbb;margin-top:4px">县记录口径 '+fmt(t.lad.pr)+'（与 MLS 口径不同）</div>':'')+'</div>';}
+function stripL(){
+  var b=+bud.value||500000;
+  var fast=T.slice().sort(function(a,b){return a.dom-b.dom;})[0];
+  var loose=T.slice().sort(function(a,b){return b.sup-a.sup||a.stl-b.stl;})[0];
+  var near=T.filter(function(t){return posOf(t,b).cls==="near";}).map(function(t){return t.n;});
+  var above=T.filter(function(t){return posOf(t,b).cls==="above";}).map(function(t){return t.n;});
+  var below=T.filter(function(t){return posOf(t,b).cls==="below";}).map(function(t){return t.n;});
+  var h='<span class="lab">结论速览</span><span>卖家最好卖 <span class="hl hl-gold">'+fast.n+' '+fast.dom+'天</span></span><span>买家最可谈 <span class="hl hl-good">'+loose.n+' 供应'+loose.sup+'月</span></span>';
+  if(near.length)h+='<span>你的预算主战场 <span class="hl hl-good">'+near.join("/")+'</span></span>';
+  if(above.length)h+='<span>可选面宽 <span class="hl hl-gold">'+above.join("/")+'</span></span>';
+  if(below.length)h+='<span>房源少要快 <span class="hl hl-bad">'+below.join("/")+'</span></span>';
+  document.getElementById("stripL").innerHTML=h;
+}
+function stripA(){
+  var s=T.slice().sort(function(a,b){return b.ap[horizon]-a.ap[horizon];});
+  var top=s[0],bot=s[s.length-1];
+  document.getElementById("stripA").innerHTML='<span class="lab">过去'+horizon/12+'年</span><span>涨最多 <span class="hl hl-good">'+top.n+' '+sgn(top.ap[horizon])+'%</span></span><span>跌最多 <span class="hl hl-bad">'+bot.n+' '+sgn(bot.ap[horizon])+'%</span></span><span class="lab">受成交结构影响·不承诺</span>';
+}
+function stripM(){
+  var s=T.slice().sort(function(a,b){return a.sy-b.sy;});
+  var tight=s[0],loose=s[s.length-1];
+  document.getElementById("stripM").innerHTML='<span class="lab">库存一年</span><span>最紧·要提速 <span class="hl hl-bad">'+tight.n+' '+tight.sy+'%</span></span><span>最松·可慢慢挑 <span class="hl hl-good">'+loose.n+' +'+loose.sy+'%</span></span>';
+}
+function renderL(){
+  var b=+bud.value||500000;
+  document.getElementById("cardsL").innerHTML=T.map(function(t){var p=posOf(t,b);return '<div class="tcard'+(sel===t.k?' sel':'')+'" data-k="'+t.k+'"><div class="top"><span class="dot" style="background:'+t.c+'"></span><h3>'+t.n+'</h3></div><div class="big">'+t.dom+'<small> 天卖掉</small></div><div class="bar datalayer"><i style="width:'+Math.round(t.dom/39*100)+'%;background:'+t.c+'"></i></div><div class="chips datalayer"><span>供应 '+t.sup+' 月</span><span>售挂 '+t.stl+'%</span><span>中位 '+fmt(t.med)+'</span></div><span class="pos '+p.cls+'">'+p.txt+'</span><p class="verdict">'+p.v+'</p></div>';}).join("");
+  document.getElementById("rankL").innerHTML=T.slice().sort(function(a,b){return a.dom-b.dom;}).map(function(t,i){return '<div class="r"><span class="nm" style="color:'+t.c+'">'+t.n+'</span><div class="tr"><i style="width:'+Math.round(t.dom/39*100)+'%;background:'+(i===0?'var(--gold)':t.c)+'"></i></div><span class="vl">'+t.dom+'天</span></div>';}).join("");
+  stripL();bind();
+}
+function heat(v){var a=Math.min(Math.abs(v)/20,1);return v>=0?"rgba(110,155,126,"+(0.12+a*0.55)+")":"rgba(217,108,127,"+(0.12+a*0.55)+")";}
+function renderA(){
+  var s=T.slice().sort(function(a,b){return b.ap[horizon]-a.ap[horizon];});
+  var maxK=s[0].k,minK=s[s.length-1].k;
+  var g='<tr><th></th><th>1 年</th><th>2 年</th><th>3 年</th></tr>';
+  T.forEach(function(t){g+='<tr><td class="rowname"><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:'+t.c+';margin-right:6px"></span>'+t.n+'</td>';[12,24,36].forEach(function(h){var v=t.ap[h];var cls=(h===horizon&&t.k===maxK)?' max':(h===horizon&&t.k===minK)?' min':'';g+='<td class="'+cls.trim()+'" data-k="'+t.k+'" data-h="'+h+'" style="background:'+heat(v)+';color:'+(v>=0?'#2F5C40':'#A03A4E')+'">'+sgn(v)+'%</td>';});g+='</tr>';});
+  document.getElementById("gridA").innerHTML=g;
+  var mx=Math.max.apply(null,s.map(function(t){return Math.abs(t.ap[horizon]);}))||1;
+  var head='<div class="divhead"><span></span><div class="plot"><span class="l">−'+mx+'%</span><span class="c">0</span><span class="r">+'+mx+'%</span></div><span></span></div>';
+  var rows=s.map(function(t){var v=t.ap[horizon];var p=Math.abs(v)/mx*50;var pos=v>=0;
+    var bar=pos?'<i class="pos" style="width:'+p+'%"></i>':'<i class="neg" style="width:'+p+'%"></i>';
+    return '<div class="drow"><span class="nm" style="color:'+t.c+'">'+t.n+'</span><div class="plot">'+bar+'</div><span class="vl" style="color:'+(pos?'#2F5C40':'#A03A4E')+'">'+sgn(v)+'%</span></div>';}).join("");
+  document.getElementById("rankA").innerHTML=head+'<div class="divwrap"><span class="spine"></span>'+rows+'</div>';
+  document.querySelectorAll("#gridA td[data-k]").forEach(function(td){td.addEventListener("click",function(){showDetail(td.getAttribute("data-k"),+td.getAttribute("data-h"));});});
+  stripA();
+}
+function renderM(){
+  document.getElementById("cardsM").innerHTML=T.map(function(t){var m=momOf(t);return '<div class="tcard'+(sel===t.k?' sel':'')+'" data-k="'+t.k+'"><div class="top"><span class="dot" style="background:'+t.c+'"></span><h3>'+t.n+'</h3></div><div class="big">'+t.sup+'<small> 个月库存</small></div><span class="badge '+m.cls+'">'+m.txt+'</span>'+(t.sm!=null?'<div class="datalayer" style="font-size:.7rem;color:var(--ink-soft)">月度 '+t.sm+'%</div>':'')+ladder(t)+'<p class="verdict">'+m.v+' '+ladOf(t)+'</p></div>';}).join("");
+  stripM();bind();
+}
+function showDetail(k,h){
+  sel=k;var t=T.filter(function(x){return x.k===k;})[0];var b=+bud.value||500000;var p=posOf(t,b);var hh=h||horizon;var v=t.ap[hh];var m=momOf(t);
+  document.getElementById("detail").innerHTML='<h3><span style="display:inline-block;width:12px;height:12px;border-radius:50%;background:'+t.c+';margin-right:8px"></span>'+t.n+'</h3>'
+   +'<p><b>现在：</b>'+t.dom+' 天卖掉、供应 '+t.sup+' 个月、售挂比 '+t.stl+'%。'+(t.dom<=30?'<span class="hl hl-bad">偏紧：卖家好卖、买家要快。</span>':'<span class="hl hl-good">偏松：买家可慢慢挑、可谈价。</span>')+'</p>'
+   +'<p><b>过去 '+hh/12+' 年：</b>中位成交 '+sgn(v)+'%。'+(v>=0?'历史向上，但受成交结构影响，不代表单套。':'历史向下，买方议价空间相对大。')+'</p>'
+   +'<p><b>库存一年：</b><span class="hl '+(m.cls==="loose"?"hl-good":m.cls==="tight"?"hl-bad":"hl-gold")+'">'+m.txt+'</span> '+m.v+'</p>'
+   +'<p><b>价格阶梯：</b>'+ladOf(t)+'</p>'
+   +'<p><b>你的预算 '+fmt(b)+'：</b><span class="hl '+(p.cls==="near"?"hl-good":p.cls==="above"?"hl-gold":"hl-bad")+'">'+p.txt+'</span> '+p.v+'</p>'+spark(t)
+   +'<p style="font-size:.75rem">来源 RPR Activity/Snapshot/Trends·2026-11·取数 12-16/18。不承诺回报。</p>';
+  if(mode==="L")renderL();else if(mode==="M")renderM();
+}
+function bind(){document.querySelectorAll(".tcard").forEach(function(c){c.addEventListener("click",function(){showDetail(c.getAttribute("data-k"),horizon);});});}
+function setMode(m){mode=m;["L","A","M"].forEach(function(x){document.getElementById("tab"+x).classList.toggle("on",x===m);document.getElementById("pane"+x).style.display=(x===m?"":"none");});if(m==="A")renderA();if(m==="M")renderM();if(m==="L")renderL();}
+function refresh(){syncChips();renderL();if(sel)showDetail(sel,horizon);ping();}
+document.getElementById("tabL").addEventListener("click",function(){setMode("L");});
+document.getElementById("tabA").addEventListener("click",function(){setMode("A");});
+document.getElementById("tabM").addEventListener("click",function(){setMode("M");});
+bud.addEventListener("input",refresh);
+document.getElementById("budMinus").addEventListener("click",function(){bud.value=Math.max(100000,(+bud.value||500000)-10000);refresh();});
+document.getElementById("budPlus").addEventListener("click",function(){bud.value=(+bud.value||500000)+10000;refresh();});
+document.querySelectorAll(".qchip").forEach(function(c){c.addEventListener("click",function(){bud.value=c.getAttribute("data-v");refresh();});});
+document.querySelectorAll(".pill[data-h]").forEach(function(p){p.addEventListener("click",function(){horizon=+p.getAttribute("data-h");document.querySelectorAll(".pill[data-h]").forEach(function(x){x.classList.toggle("on",x===p);});renderA();if(sel)showDetail(sel,horizon);ping();});});
+document.getElementById("viewToggle").addEventListener("click",function(){var on=document.body.classList.toggle("concl-only");this.textContent=on?"结论+数据":"只看结论";ping();});
+document.getElementById("resetBtn").addEventListener("click",function(){bud.value=500000;horizon=12;sel=null;document.body.classList.remove("concl-only");document.getElementById("viewToggle").textContent="只看结论";document.querySelectorAll(".pill[data-h]").forEach(function(x){x.classList.toggle("on",x.getAttribute("data-h")==="12");});setMode("L");syncChips();document.getElementById("detail").innerHTML='<h3>点一张卡或一格</h3><p>这里用人话告诉你：这个镇现在好不好买／好卖、过去涨多少、库存变松变紧、你的预算落在哪。</p>';ping();});
+document.getElementById("copyBtn").addEventListener("click",function(){
+  var b=+bud.value||500000;
+  var lines=T.map(function(t){var p=posOf(t,b);var m=momOf(t);return t.n+"："+t.dom+"天/供应"+t.sup+"月/售挂"+t.stl+"%/中位"+fmt(t.med)+"/过去"+horizon/12+"年"+sgn(t.ap[horizon])+"%/库存"+m.txt+"；预算"+p.txt;}).join("\n");
+  var txt="【我的选镇小结·预算"+fmt(b)+"·看过去"+horizon/12+"年】\n"+lines+"\n来源 RPR 2026-11·不承诺回报。— Alvin Guo·NC297862·alvinguonc.com";
+  var t=document.getElementById("toast");
+  function ok(){if(t){t.textContent="已复制，去微信粘贴";t.classList.add("show");setTimeout(function(){t.classList.remove("show");},2200);}}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(ok,function(){});}else ok();
+});
+syncChips();renderL();renderA();renderM();
+})();
+</script>
+</body>
+</html>

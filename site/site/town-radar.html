@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<script>document.documentElement.classList.add('js');</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cary vs Apex vs Raleigh vs Durham vs Chapel Hill vs Morrisville 六镇五维对比 | Alvin Guo</title>
+<meta name="description" content="六镇五维对比（2026-11 实测）：可负担、流动性、宜居、社区、通勤经济。RPR/Doorify 会员源＋公开源交叉，逐格标来源与取数日期；分数另以纯文字表呈现供检索。">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://alvinguonc.com/town-radar">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 26 24%27%3E%3Cpath d=%27M13 2 24 21H2Z%27 fill=%27none%27 stroke=%27%234F7059%27 stroke-width=%272.4%27 stroke-linejoin=%27round%27/%3E%3Ccircle cx=%2713%27 cy=%2714%27 r=%273%27 fill=%27%23D98E73%27/%3E%3C/svg%3E">
+<meta property="og:image" content="https://alvinguonc.com/alvin.jpg">
+<meta name="twitter:card" content="summary">
+<meta property="og:title" content="三角区六镇五维对比（2026-11 实测）">
+<meta property="og:description" content="Cary/Apex/Raleigh/Durham/Chapel Hill/Morrisville 五维雷达，带来源与取数日期。">
+<meta property="og:type" content="article">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600;800&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script>const SITE={name:"Alvin Guo",license:"297862",brokerage:"Cary Raleigh Realty",wechat:"neio24",phone:"919-904-3912",email:"alvin.ncre@gmail.com"};</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://alvinguonc.com/"},{"@type":"ListItem","position":2,"name":"城镇五维对比","item":"https://alvinguonc.com/town-radar"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Dataset","description":"北卡三角区六镇（Cary、Apex、Raleigh、Durham、Chapel Hill、Morrisville）2026-11 楼市参考快照：中位成交价、成交天数、库存月数、售挂比、1/2/3 年价格变化与库存年度变化；RPR／Doorify 会员源与公开源交叉，附取数与核对日期；仅供个人参考，不构成升值或回报承诺。","license":"https://alvinguonc.com/terms","isAccessibleForFree":true,"name":"Triangle Town Five-Dimension Comparison (Nov 2026)","spatialCoverage":["Cary NC","Apex NC","Raleigh NC","Durham NC","Chapel Hill NC","Morrisville NC"],"temporalCoverage":"2026-11","variableMeasured":["median sold price","median days on market","months of inventory","sold-to-list percent","AARP livability index","owner-occupied percent","population change since 2020","commute minutes","unemployment rate","median household income"],"creator":{"@id":"https://alvinguonc.com/who#alvin"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"为什么可负担维度不含税率？","acceptedAnswer":{"@type":"Answer","text":"Durham／Chapel Hill／Morrisville 的县镇综合税率尚未全部核对，为保持六镇同口径，可负担只用 RPR 中位成交价；税率作参考行单列。"}},{"@type":"Question","name":"分数是绝对好坏吗？","acceptedAnswer":{"@type":"Answer","text":"不是。六镇间 min-max 相对值、带下限20；AARP 用原始分。公式页内披露，分数同时以纯文字表呈现。"}},{"@type":"Question","name":"Morrisville 自住率为什么低？","acceptedAnswer":{"@type":"Answer","text":"Morrisville 紧邻 RTP、租客占比高（55% 租），是年轻工程师上车城；图业主自住氛围的应看 Apex。"}}]}</script>
+<style>
+.radwrap{background:linear-gradient(160deg,var(--pine-950),var(--pine-900));border:1px solid rgba(217,164,65,.3);border-radius:20px;padding:26px;position:relative;overflow:hidden;margin:22px 0}
+.radwrap::before{content:"";position:absolute;inset:0;opacity:.12;background:radial-gradient(420px 220px at 20% 0%,rgba(233,180,76,.5),transparent 60%),radial-gradient(380px 200px at 85% 100%,rgba(42,124,110,.5),transparent 60%)}
+.rad-head{display:flex;gap:8px;flex-wrap:wrap;align-items:center;position:relative;margin-bottom:8px}
+.rad-head h3{color:var(--amber);font-size:1.2rem;margin-right:auto}
+.tchip{border:1.5px solid rgba(255,252,247,.3);background:rgba(255,252,247,.06);color:#EFE6D2;border-radius:999px;padding:6px 12px;font-size:.78rem;font-weight:700;cursor:pointer}
+.tchip.on{border-color:currentColor}
+.tchip[data-t=cary]{color:#E9B44C}.tchip[data-t=apex]{color:#4FB39A}.tchip[data-t=raleigh]{color:#E07A5F}.tchip[data-t=durham]{color:#5B8BD9}.tchip[data-t=chapelhill]{color:#9B6BB3}.tchip[data-t=morrisville]{color:#A3E635}
+#radar{width:100%;height:auto;display:block;position:relative}
+.rad-legend{display:flex;gap:14px;flex-wrap:wrap;font-size:.76rem;color:#C4BBA6;position:relative;margin-top:6px}
+.rad-legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-2px}
+.citynotes{display:grid;gap:12px;margin:18px 0}
+.citynote{display:flex;gap:12px;align-items:flex-start;background:var(--surface);border:1px solid var(--line);border-left:5px solid;border-radius:12px;padding:14px 16px}
+.citynote .dot{flex:0 0 auto;width:12px;height:12px;border-radius:50%;margin-top:5px}
+.citynote b{display:block;font-size:.95rem;color:var(--pine-900);margin-bottom:3px}
+.citynote p{margin:0;font-size:.9rem;color:#33423B;line-height:1.75}
+.scoretable,.dimtable{width:100%;border-collapse:collapse;font-size:.84rem;background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin:18px 0}
+.scoretable th,.dimtable th{background:var(--pine-900);color:var(--paper);padding:10px 10px;text-align:left}
+.scoretable td,.dimtable td{padding:10px;border-bottom:1px solid var(--line);vertical-align:top}
+.scoretable tr:last-child td,.dimtable tr:last-child td{border-bottom:none}
+.scoretable td:not(:first-child){font-family:var(--serif);font-weight:700;color:var(--pine-700);text-align:center}
+.mem{display:inline-block;background:rgba(217,143,31,.12);color:var(--amber-deep);border:1px solid rgba(217,143,31,.35);border-radius:999px;padding:2px 8px;font-size:.7rem;font-weight:700}
+.presetrow{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.presetrow button{border:1.5px solid var(--line);background:var(--surface);border-radius:999px;padding:7px 16px;font-size:.8rem;font-weight:700;color:var(--pine-700);cursor:pointer}
+.presetrow button.on{background:var(--pine-900);color:var(--paper);border-color:var(--pine-900)}
+.rank{display:grid;gap:10px;margin:14px 0}
+.rank .r{display:flex;align-items:center;gap:12px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 16px}
+.rank .r .pos{font-family:var(--serif);font-weight:800;font-size:1.2rem;color:var(--amber);width:26px}
+.rank .r .nm{font-weight:700}
+.rank .r .sc{margin-left:auto;font-family:var(--serif);font-weight:800;color:var(--pine-700)}
+.srclist{margin:14px 0 0 20px;font-size:.84rem;color:var(--muted)}
+.srclist li{margin:6px 0}
+</style>
+</head>
+<body>
+<div id="prog"></div>
+<header><nav class="nav" aria-label="主导航"><a class="brand" href="/"><svg width="26" height="24" viewBox="0 0 26 24" aria-hidden="true"><path d="M13 2 24 21H2Z" fill="none" stroke="#F2B33D" stroke-width="2.2" stroke-linejoin="round"/><circle cx="13" cy="14" r="3" fill="#E4572E"/></svg>三角区 · Alvin Guo</a><a class="back" href="/">← 回首页</a><a class="nav-cta" href="#contact">免费 15 分钟</a></nav></header>
+
+<section class="hero article"><div class="wrap narrow">
+<p class="crumb"><a href="/">首页</a> ／ 城镇对比 ／ 五维雷达</p>
+<h1>三角区六镇五维对比：Cary / Apex / Raleigh / Durham / Chapel Hill / Morrisville（2026-11 实测）</h1>
+<p class="direct">五维＝<strong>可负担、流动性与退出、宜居与配套、社区与家庭、通勤与经济</strong>，六镇全部实测。分数为六镇相对值（下限 20），AARP 用原始分；<strong>分数同时以下方纯文字表呈现</strong>，便于检索与引用。会员工具（RPR/Doorify）标工具名与取数日期，公开源带链接。</p>
+<p class="src" lang="en" style="margin-top:10px">EN: Five-dimension comparison of six Triangle towns (Nov-2026 measured). Scores are relative across the six towns (floor 20); AARP shown raw. Scores also provided as a plain-text table for retrieval. Member-tool data labeled with retrieval date; public sources linked.</p>
+<div class="meta"><span>作者 <b>Alvin Guo · NC 持牌经纪人</b></span><span>数据版本 <b>2026-12-18（2026-11 口径）</b></span><span>更新频率 <b>每季度</b></span></div>
+</div></section>
+
+<article><div class="wrap narrow">
+<div class="radwrap rv">
+<div class="rad-head">
+<h3>五维雷达（2026-11 实测·六镇）</h3>
+<button class="tchip on" data-t="cary" type="button">Cary</button>
+<button class="tchip on" data-t="apex" type="button">Apex</button>
+<button class="tchip on" data-t="raleigh" type="button">Raleigh</button>
+<button class="tchip on" data-t="durham" type="button">Durham</button>
+<button class="tchip on" data-t="chapelhill" type="button">Chapel Hill</button>
+<button class="tchip on" data-t="morrisville" type="button">Morrisville</button>
+</div>
+<svg id="radar" viewBox="0 0 500 460" role="img" aria-label="Five dimension radar for six Triangle towns, Nov 2026 measured"></svg>
+<div class="rad-legend"><span><i style="background:#E9B44C"></i>Cary</span><span><i style="background:#4FB39A"></i>Apex</span><span><i style="background:#E07A5F"></i>Raleigh</span><span><i style="background:#5B8BD9"></i>Durham</span><span><i style="background:#9B6BB3"></i>Chapel Hill</span><span><i style="background:#A3E635"></i>Morrisville</span></div>
+</div>
+
+<h2 class="rv">五维分数表（纯文字·六镇重算 2026-12-18）</h2>
+<table class="scoretable rv">
+<tr><th>镇</th><th>可负担</th><th>流动性·退出</th><th>宜居·配套</th><th>社区·家庭</th><th>通勤·经济</th></tr>
+<tr><td>Cary</td><td>20</td><td>100</td><td>59</td><td>54</td><td>82</td></tr>
+<tr><td>Apex</td><td>48</td><td>80</td><td>57</td><td>100</td><td>72</td></tr>
+<tr><td>Raleigh</td><td>87</td><td>21</td><td>64</td><td>31</td><td>50</td></tr>
+<tr><td>Durham</td><td>100</td><td>23</td><td>67</td><td>39</td><td>52</td></tr>
+<tr><td>Chapel Hill</td><td>24</td><td>46</td><td>66</td><td>23</td><td>49</td></tr>
+<tr><td>Morrisville</td><td>79</td><td>51</td><td>59</td><td>41</td><td>81</td></tr>
+</table>
+<p class="src rv">口径：可负担＝中位成交价六镇 min-max 反向（下限20，不含税率）；流动性＝DOM 反向与月供应反向各半（下限20）；宜居＝AARP 原始分（ZIP 级）；社区＝自住率与人口增长各半归一（下限20）；通勤经济＝通勤反向、失业率反向、收入正向三者平均（下限20）。分数为六镇相对值，非绝对好坏。</p>
+
+<h2 class="rv">每城一句话（人话版）</h2>
+<div class="citynotes rv">
+<div class="citynote" style="border-left-color:#E9B44C"><span class="dot" style="background:#E9B44C"></span><div><b>Cary</b><p>六镇里最"紧"的一个：供应 2.2 个月、25 天卖掉、售挂比 98.4%，好房子不等人。价格最贵但通勤 22 分钟、失业率 2.9%，图稳和图上班近的人都先排这里——别指望慢慢挑。</p></div></div>
+<div class="citynote" style="border-left-color:#4FB39A"><span class="dot" style="background:#4FB39A"></span><div><b>Apex</b><p>最"业主自住"的镇：77% 自住、2020 年以来人口 +20.4%、家庭收入中位 $144K，全镇在往年轻家庭方向长。流动性仅次于 Cary，买卖都快；代价是宜居分六镇最低（57），配套还在追。</p></div></div>
+<div class="citynote" style="border-left-color:#E07A5F"><span class="dot" style="background:#E07A5F"></span><div><b>Raleigh</b><p>"性价比＋配套"选手：中位 $450K 偏低、宜居 64 高；但供应 3.6 个月、39 天卖掉，市场偏松，自住率只有 51%——一半是租客，内部 neighborhood 差异极大，看片区别看市均值。</p></div></div>
+<div class="citynote" style="border-left-color:#5B8BD9"><span class="dot" style="background:#5B8BD9"></span><div><b>Durham</b><p>闷声的"宜居第一名"：AARP 67 六镇最高、通勤 22 分钟、中位 $415K 最低，Duke 和医院就业托底；但自住 52%、房龄中位 36 年偏老，买它要把老房维护预算留够。</p></div></div>
+<div class="citynote" style="border-left-color:#9B6BB3"><span class="dot" style="background:#9B6BB3"></span><div><b>Chapel Hill</b><p>"大学城"：中位年龄 26、53% 租、UNC 校园氛围，宜居 66 第二、通勤 20 分钟最短；但中位成交 $627K 一点不便宜，售挂比 96.4% 六镇最低＝卖家相对好谈。它在 Orange County，税和学区是另一套系统，单独查。</p></div></div>
+<div class="citynote" style="border-left-color:#A3E635"><span class="dot" style="background:#A3E635"></span><div><b>Morrisville</b><p>RTP 旁边的"年轻工程师上车城"：55% 租、自住仅 45%、2020 以来人口 +11.9%、家庭收入 $125K、失业 2.7% 六镇最低；中位 $475K 比 Cary 便宜一大截、通勤 22 分钟。适合在 RTP 上班先买小户型的人；图"业主自住氛围"的去看 Apex。</p></div></div>
+</div>
+
+<div class="presetrow rv">
+<button data-p="family" class="on" type="button">搬迁家庭</button>
+<button data-p="invest" type="button">投资客</button>
+<button data-p="student" type="button">留学生家长</button>
+<button data-p="owner" type="button">小企业主</button>
+</div>
+<div class="rank rv" id="rank"></div>
+<p class="src rv" id="rankNote"></p>
+
+<h2 class="rv">实测数据表（会员工具标注·公开源可点击）</h2>
+<table class="dimtable rv">
+<tr><th>维／指标</th><th>Cary</th><th>Apex</th><th>Raleigh</th><th>Durham</th><th>Chapel Hill</th><th>Morrisville</th><th>来源／口径</th></tr>
+<tr><td>① 中位成交（2026-11）</td><td>$637,990</td><td>$560,767</td><td>$450,000</td><td>$414,990</td><td>$626,950</td><td>$474,900</td><td><span class="mem">RPR Market Activity</span></td></tr>
+<tr><td>① 综合税率（参考）</td><td>0.9046</td><td>0.9106</td><td>0.9091</td><td>待核</td><td>待核</td><td>待核</td><td>Wake 三镇：<a href="https://www.wake.gov/departments-government/tax-administration/tax-bill-help/2026-property-tax-bills" rel="noopener">Wake</a>＋<a href="https://triangletaxmap.com/nc/wake/raleigh/" rel="noopener">Raleigh 市</a>；其余待县税务官</td></tr>
+<tr><td>② DOM／月供应／售挂比</td><td>25 / 2.22 / 98.4%</td><td>31 / 2.33 / 98.1%</td><td>39 / 3.66 / 97.3%</td><td>38 / 3.69 / 97.5%</td><td>30 / 3.69 / 96.4%</td><td>31 / 3.42 / 97.8%</td><td><span class="mem">RPR 2026-11</span></td></tr>
+<tr><td>③ AARP Livability（ZIP）</td><td>59 (27511)</td><td>57 (27502)</td><td>64 (27601)</td><td>67 (27701)</td><td>66 (27514)</td><td>59 (27560)</td><td><span class="mem">RPR 引 AARP</span>·ZIP 级</td></tr>
+<tr><td>④ 自住率／人口增长／中位年龄</td><td>67% / +5.4% / 40</td><td>77% / +20.4% / 36</td><td>51% / +4.4% / 35</td><td>52% / +7.2% / 35</td><td>47% / +2.8% / 26</td><td>45% / +11.9% / 35</td><td><span class="mem">RPR（Census via Esri）</span></td></tr>
+<tr><td>⑤ 通勤／失业率／家庭收入中位</td><td>22 / 2.9% / $134,905</td><td>25 / 2.8% / $144,135</td><td>23 / 3.2% / $85,395</td><td>22 / 3.3% / $81,619</td><td>20 / 4.2% / $85,989</td><td>22 / 2.7% / $125,396</td><td><span class="mem">RPR（Census/BLS）</span></td></tr>
+</table>
+
+<h2 class="rv">常见问题</h2>
+<div class="faq rv">
+<div class="faq-item"><button class="faq-q" aria-expanded="false">为什么可负担维度不含税率？<span class="ic">＋</span></button><div class="faq-a"><div><p>Durham／Chapel Hill／Morrisville 的县镇综合税率尚未全部核对。为保持六镇同口径，可负担只用 RPR 中位成交价；税率作参考行单列，Wake 三镇带链接、其余标待核。</p></div></div></div>
+<div class="faq-item"><button class="faq-q" aria-expanded="false">分数是绝对好坏吗？<span class="ic">＋</span></button><div class="faq-a"><div><p>不是。六镇间相对值、带下限 20；AARP 用原始分。公式页内披露，分数同时以纯文字表呈现。</p></div></div></div>
+<div class="faq-item"><button class="faq-q" aria-expanded="false">Morrisville 自住率为什么低？<span class="ic">＋</span></button><div class="faq-a"><div><p>紧邻 RTP、租客占比高（55% 租），是年轻工程师上车城；图业主自住氛围的应看 Apex。</p></div></div></div>
+</div>
+
+<h2 class="rv">页底来源与取数日期</h2>
+<ul class="srclist rv">
+<li>会员工具（标注、不可公开链接）：RPR Neighborhood + Market Activity + Market Trends（六镇，2026-11 数据；Morrisville/Cary 取数 2026-12-18，其余 2026-12-16）；Doorify MLS Local Market Update Nov 2026 交叉验证。</li>
+<li>公开源（可点击）：Wake 税率 <a href="https://www.wake.gov/departments-government/tax-administration/tax-bill-help/2026-property-tax-bills" rel="noopener">wake.gov</a>＋<a href="https://triangletaxmap.com/nc/wake/raleigh/" rel="noopener">Raleigh 市</a>。核对 2026-12-18。</li>
+<li>待核：Durham County / Orange County＋Chapel Hill 镇 / Morrisville 镇综合税率（县税务官）。</li>
+</ul>
+<p class="src rv">核对日期 2026-12-18。本页为一般性信息，不构成升值或回报承诺；学区以 WCPSS/Orange County 地址查询为准。数据使用条款见 <a href="terms">terms.html</a>。</p>
+
+<div class="author rv"><div class="avatar">AG</div><div><h3>Alvin Guo · 北卡三角区中文房地产经纪人</h3><p>自住房 · 投资房 · 商业租赁。NC 执照 297862。<span id="aLicense"></span><span id="aBrokerage"></span></p><div class="tags"><span class="tag">全程中文</span><span class="tag">城镇对比</span><span class="tag">数据带来源</span></div></div></div>
+<div class="contact-card rv" id="contact"><h3>找到我</h3><div class="ct-grid">
+<figure><img src="wechat-qr.png" alt="Alvin Guo 个人微信二维码" onerror="this.parentElement.style.display='none'"><figcaption>扫码加个人微信</figcaption></figure>
+<figure><img src="gzh-qr.png" alt="微信公众号 北卡房产与生活 二维码" onerror="this.parentElement.style.display='none'"><figcaption>公众号：北卡房产与生活</figcaption></figure>
+<div class="ct-rows">
+<div class="c-row"><span class="k">微信号</span><span class="v">neio24 <button class="copybtn" data-copy="neio24">复制</button></span></div>
+<div class="c-row"><span class="k">手机 / 短信</span><span class="v">919-904-3912 <button class="copybtn" data-copy="919-904-3912">复制</button></span></div>
+<div class="c-row"><span class="k">邮箱</span><span class="v">alvin.ncre@gmail.com <button class="copybtn" data-copy="alvin.ncre@gmail.com">复制</button></span></div>
+</div></div></div>
+<div class="cta-band rv"><div><h3>不确定哪镇适合你？先聊 15 分钟。</h3><p>免费，不推销。按你的权重把五维排一遍。</p></div><div style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn pine" href="mailto:alvin.ncre@gmail.com?subject=%E5%9F%8E%E9%95%87%E5%AF%B9%E6%AF%94%E5%92%A8%E8%AF%A2">预约通话 →</a><button class="btn line" data-copy="neio24">复制微信号</button></div></div>
+<div class="related rv"><a href="menu">点菜式选镇<span>填预算看六镇</span></a><a href="data">数据快照（季度）<span>Wake＋Doorify 交叉</span></a><a href="who">谁适合找 Alvin<span>定位＋10 件事菜单</span></a></div>
+</div></article>
+<footer><div class="wrap narrow"><p>© <span data-dyn="year">2026</span> Alvin Guo · Cary Raleigh Realty。本页为一般性信息，不构成升值或回报承诺。更新于 2026-12-18。 · <a href="/">首页</a> · <a href="sitemap.xml">sitemap</a></p></div></footer>
+<button id="toTop" aria-label="回到顶部">↑</button><div id="toast" role="status"></div>
+<script src="app.js"></script>
+<script>
+(function(){
+"use strict";
+var DIMS=["可负担","流动性·退出","宜居·配套","社区·家庭","通勤·经济"];
+var COLORS={cary:"#E9B44C",apex:"#4FB39A",raleigh:"#E07A5F",durham:"#5B8BD9",chapelhill:"#9B6BB3",morrisville:"#A3E635"};
+var NAMES={cary:"Cary",apex:"Apex",raleigh:"Raleigh",durham:"Durham",chapelhill:"Chapel Hill",morrisville:"Morrisville"};
+var RAW={
+ cary:{price:637990,dom:25,supply:2.22,stl:98.4,aarp:59,own:67,popG:5.4,age:40,commute:22,unemp:2.9,income:134905},
+ apex:{price:560767,dom:31,supply:2.33,stl:98.1,aarp:57,own:77,popG:20.4,age:36,commute:25,unemp:2.8,income:144135},
+ raleigh:{price:450000,dom:39,supply:3.66,stl:97.3,aarp:64,own:51,popG:4.4,age:35,commute:23,unemp:3.2,income:85395},
+ durham:{price:414990,dom:38,supply:3.69,stl:97.5,aarp:67,own:52,popG:7.2,age:35,commute:22,unemp:3.3,income:81619},
+ chapelhill:{price:626950,dom:30,supply:3.69,stl:96.4,aarp:66,own:47,popG:2.8,age:26,commute:20,unemp:4.2,income:85989},
+ morrisville:{price:474900,dom:31,supply:3.42,stl:97.8,aarp:59,own:45,popG:11.9,age:35,commute:22,unemp:2.7,income:125396}
+};
+var W={family:[.25,.10,.25,.20,.20],invest:[.15,.35,.10,.15,.25],student:[.25,.15,.20,.20,.20],owner:[.20,.15,.15,.20,.30]};
+function rel(key,inverse){
+  var vals=Object.keys(RAW).map(function(t){return RAW[t][key];});
+  var mn=Math.min.apply(null,vals),mx=Math.max.apply(null,vals);
+  return function(t){var v=RAW[t][key];var s=(mx-mn)?((inverse?(mx-v):(v-mn))/(mx-mn)):0.5;return Math.round(20+80*s);};
+}
+var nDom=rel("dom",true),nSup=rel("supply",true),nOwn=rel("own",false),nPop=rel("popG",false),nCom=rel("commute",true),nUn=rel("unemp",true),nInc=rel("income",false);
+function scores(t){
+  var pv=Object.keys(RAW).map(function(k){return RAW[k].price;});
+  var pmn=Math.min.apply(null,pv),pmx=Math.max.apply(null,pv);
+  var afford=Math.round(20+80*((pmx-RAW[t].price)/(pmx-pmn||1)));
+  var liq=Math.round((nDom(t)+nSup(t))/2);
+  var liv=RAW[t].aarp;
+  var comm=Math.round((nOwn(t)+nPop(t))/2);
+  var econ=Math.round((nCom(t)+nUn(t)+nInc(t))/3);
+  return [afford,liq,liv,comm,econ];
+}
+var svg=document.getElementById("radar");
+var CX=250,CY=225,Rr=150;
+function ang(i){return (-90+i*72)*Math.PI/180;}
+function pt(i,v){var r=Rr*v/100;return [CX+r*Math.cos(ang(i)),CY+r*Math.sin(ang(i))];}
+var shown={cary:true,apex:true,raleigh:true,durham:true,chapelhill:true,morrisville:true};
+function draw(){
+  var s="";
+  for(var g=1;g<=5;g++){var rr=Rr*g/5,poly=[];for(var i=0;i<5;i++){poly.push((CX+rr*Math.cos(ang(i)))+","+(CY+rr*Math.sin(ang(i))));}s+='<polygon points="'+poly.join(" ")+'" fill="none" stroke="rgba(255,252,247,.14)"/>';}
+  for(i=0;i<5;i++){
+    var ex=CX+Rr*Math.cos(ang(i)),ey=CY+Rr*Math.sin(ang(i));
+    s+='<line x1="'+CX+'" y1="'+CY+'" x2="'+ex+'" y2="'+ey+'" stroke="rgba(255,252,247,.3)"/>';
+    var lx=CX+(Rr+26)*Math.cos(ang(i)),ly=CY+(Rr+26)*Math.sin(ang(i));
+    s+='<text x="'+lx+'" y="'+(ly+4)+'" text-anchor="middle" font-size="12.5" font-weight="700" fill="#EFE6D2">'+DIMS[i]+'</text>';
+  }
+  Object.keys(RAW).forEach(function(t){
+    if(!shown[t])return;
+    var sc=scores(t);
+    var pts=sc.map(function(v,i){return pt(i,v);});
+    s+='<polygon points="'+pts.map(function(p){return p.join(",");}).join(" ")+'" fill="'+COLORS[t]+'" fill-opacity=".13" stroke="'+COLORS[t]+'" stroke-width="2.2" stroke-linejoin="round"/>';
+    pts.forEach(function(p){s+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="3.5" fill="'+COLORS[t]+'" stroke="#08201C" stroke-width="1.5"/>';});
+  });
+  svg.innerHTML=s;
+}
+function rank(p){
+  var w=W[p],rows=[];
+  Object.keys(RAW).forEach(function(t){
+    var sc=scores(t),sum=0;
+    sc.forEach(function(v,i){sum+=v*w[i];});
+    rows.push({t:t,sc:Math.round(sum)});
+  });
+  rows.sort(function(a,b){return b.sc-a.sc;});
+  var el=document.getElementById("rank");el.innerHTML="";
+  rows.forEach(function(r,i){
+    var d=document.createElement("div");d.className="r";
+    d.innerHTML='<span class="pos">'+(i+1)+'</span><span class="nm" style="color:'+COLORS[r.t]+'">'+NAMES[r.t]+'</span><span class="sc">'+r.sc+'</span>';
+    el.appendChild(d);
+  });
+  document.getElementById("rankNote").textContent="权重："+DIMS.map(function(d,i){return d+" "+Math.round(w[i]*100)+"%";}).join(" · ")+"。分数为六镇相对值（下限20），非绝对好坏。";
+}
+document.querySelectorAll(".tchip").forEach(function(b){b.addEventListener("click",function(){var t=b.getAttribute("data-t");shown[t]=!shown[t];b.classList.toggle("on",shown[t]);draw();});});
+var cur="family";
+document.querySelectorAll(".presetrow button").forEach(function(b){b.addEventListener("click",function(){document.querySelectorAll(".presetrow button").forEach(function(x){x.classList.remove("on");});b.classList.add("on");cur=b.getAttribute("data-p");rank(cur);});});
+draw();rank("family");
+})();
+</script>
+</body>
+</html>
