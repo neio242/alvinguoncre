@@ -111,14 +111,14 @@
 <p class="lsub">不填完全没问题——清单和预算区间你自己照着走就行。填了我会<strong>结合你这份结果</strong>回你一次：哪几笔钱要提前备、哪一步最容易踩坑。不推销、不群发、不转手给别人。</p>
 <form id="leadForm" action="https://formspree.io/f/xaejpjaw" method="POST" novalidate>
 <input type="hidden" name="_subject" id="leadSubject" value="落地自测留资">
-<input type="hidden" name="page" value="https://alvinguonc.com/tools/relocation-check">
+<input type="hidden" name="页面" value="https://alvinguonc.com/tools/relocation-check">
 <input type="text" name="_gotcha" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
 <div class="lgrid">
-<div class="lfield"><label for="leadName">称呼（可选）</label><input id="leadName" name="name" type="text" autocomplete="name" placeholder="怎么称呼你"></div>
-<div class="lfield"><label for="leadContact">邮箱 / 微信 / 电话（任填一个）</label><input id="leadContact" name="contact" type="text" autocomplete="email" placeholder="微信号、邮箱或手机号，随便一个"></div>
+<div class="lfield"><label for="leadName">称呼（可选）</label><input id="leadName" name="称呼" type="text" autocomplete="name" placeholder="怎么称呼你"></div>
+<div class="lfield"><label for="leadContact">邮箱 / 微信 / 电话（任填一个）</label><input id="leadContact" name="联系方式" type="text" autocomplete="email" placeholder="微信号、邮箱或手机号，随便一个"></div>
 </div>
-<div class="lfield"><label for="leadNote">补充说明（可选）</label><textarea id="leadNote" name="note" rows="3" placeholder="例如：几月落地、人在哪个时区、最担心哪一步"></textarea></div>
-<div class="lfield"><label for="leadPack">随信一起发给我的自检结果（只读，自动打包）</label><textarea id="leadPack" name="message" rows="10" readonly></textarea></div>
+<div class="lfield"><label for="leadNote">补充说明（可选）</label><textarea id="leadNote" name="补充说明" rows="3" placeholder="例如：几月落地、人在哪个时区、最担心哪一步"></textarea></div>
+<div class="lfield"><label for="leadPack">随信一起发给我的自检结果（只读，自动打包）</label><textarea id="leadPack" name="自检结果" rows="10" readonly></textarea></div>
 <div class="lbar">
 <button class="lsend" type="submit" id="leadSend" disabled>先出清单再发</button>
 <span class="lmsg wait" id="leadMsg" role="status" aria-live="polite">先点上面「看我的落地清单」，这里会自动带上你的结果。</span>
@@ -291,22 +291,12 @@ function submitLead(){
   $("leadFallback").style.display="none";
   btn.disabled=true;btn.textContent="发送中…";
   msg.className="lmsg";msg.textContent="正在发送…";
-  fetch(ENDPOINT,{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify(lastPayload)})
+  fetch(ENDPOINT,{method:"POST",headers:{"Accept":"application/json"},body:new FormData($("leadForm"))})
   .then(function(r){
     if(r.ok){showOk();return null;}
     return readErr(r).then(function(reason){throw new Error(reason);});
   })
-  .catch(function(e1){
-    if(!e1){return;}
-    var fd=new FormData();
-    Object.keys(lastPayload).forEach(function(k){fd.append(k,lastPayload[k]);});
-    fetch(ENDPOINT,{method:"POST",headers:{"Accept":"application/json"},body:fd})
-    .then(function(r2){
-      if(r2.ok){showOk();return null;}
-      return readErr(r2).then(function(reason){throw new Error(reason);});
-    })
-    .catch(function(e2){showFail((e2&&e2.message)||(e1&&e1.message)||"网络异常");});
-  });
+  .catch(function(e){showFail((e&&e.message)||"网络异常");});
 }
 function run(){
   var q={};for(var i=1;i<=10;i++)q["q"+i]=$("q"+i).value;
