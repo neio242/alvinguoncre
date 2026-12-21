@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,follow">
+<title>Formspree 发信诊断台 | Alvin Guo</title>
+<link rel="canonical" href="https://alvinguonc.com/formtest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600;800&family=Noto+Sans+SC:wght@400;500;700;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--pine:#0B2E29;--pine2:#12433B;--pine3:#1B5A4E;--amber:#E9B44C;--amber2:#B9862C;--cyan:#3EC9DB;--rose:#E4677C;--lime:#A3E635;--paper:#F6F1E4;--ink:#0A1F1B;--muted:#9FB8AE;--line:rgba(233,180,76,.22);--mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;--sans:"Noto Sans SC",system-ui,sans-serif;--serif:"Noto Serif SC",serif}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--sans);background:var(--pine);color:#E9F2EC;line-height:1.75;min-height:100vh;background-image:radial-gradient(900px 460px at 8% -8%,rgba(233,180,76,.16),transparent 62%),radial-gradient(760px 420px at 96% 4%,rgba(62,201,219,.13),transparent 62%),radial-gradient(700px 400px at 50% 112%,rgba(163,230,53,.09),transparent 62%)}
+::-webkit-scrollbar{width:11px;height:11px}
+::-webkit-scrollbar-track{background:#0A2521}
+::-webkit-scrollbar-thumb{background:#1F5F53;border-radius:8px;border:3px solid #0A2521}
+::-webkit-scrollbar-thumb:hover{background:var(--amber2)}
+.wrap{max-width:960px;margin:0 auto;padding:40px 22px 70px}
+header.top{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:22px}
+.mark{width:34px;height:32px;flex:0 0 auto}
+h1{font-family:var(--serif);font-size:clamp(1.5rem,4vw,2.2rem);font-weight:800;letter-spacing:.01em}
+h1 em{font-style:normal;color:var(--amber)}
+.sub{color:var(--muted);font-size:.92rem;margin:6px 0 22px;max-width:52em}
+.card{background:linear-gradient(160deg,rgba(255,252,247,.055),rgba(255,252,247,.02));border:1px solid var(--line);border-radius:18px;padding:22px;margin-bottom:18px;box-shadow:0 18px 44px rgba(0,0,0,.32)}
+.card h2{font-family:var(--serif);font-size:1.08rem;color:var(--amber);margin-bottom:12px;display:flex;align-items:center;gap:9px}
+.card h2::before{content:"";width:8px;height:8px;background:var(--amber);box-shadow:0 0 10px rgba(233,180,76,.8)}
+label{display:block;font-size:.8rem;font-weight:700;color:#CFE3DA;margin:0 0 6px}
+input,textarea,select{width:100%;background:rgba(6,26,23,.6);border:1.5px solid rgba(62,201,219,.32);border-radius:11px;padding:11px 13px;color:#EAF6F1;font-family:var(--sans);font-size:.92rem;outline:none}
+input:focus,textarea:focus,select:focus{border-color:var(--cyan);box-shadow:0 0 0 3px rgba(62,201,219,.18)}
+textarea{resize:vertical;line-height:1.7;font-family:var(--mono);font-size:.82rem}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.field{margin-bottom:14px}
+.modes{display:flex;gap:9px;flex-wrap:wrap}
+.mode{border:1.5px solid rgba(62,201,219,.34);background:rgba(62,201,219,.08);color:#BFE9F2;border-radius:999px;padding:9px 18px;font-size:.84rem;font-weight:700;cursor:pointer;font-family:var(--sans);transition:all .18s}
+.mode:hover{border-color:var(--cyan);transform:translateY(-1px)}
+.mode.on{background:var(--cyan);color:#052227;border-color:var(--cyan);box-shadow:0 8px 20px rgba(62,201,219,.28)}
+.bar{display:flex;gap:11px;align-items:center;flex-wrap:wrap;margin-top:6px}
+button.act{border:none;border-radius:999px;padding:12px 28px;font-weight:800;font-size:.94rem;cursor:pointer;font-family:var(--sans);background:linear-gradient(120deg,var(--amber2),var(--amber));color:#2A1D05;box-shadow:0 10px 26px rgba(233,180,76,.26);transition:transform .15s}
+button.act:hover{transform:translateY(-2px)}
+button.act:disabled{opacity:.55;cursor:not-allowed;transform:none;box-shadow:none}
+button.ghost{border:1.5px solid rgba(233,180,76,.4);background:transparent;color:var(--amber);border-radius:999px;padding:10px 20px;font-size:.84rem;font-weight:700;cursor:pointer;font-family:var(--sans)}
+button.ghost:hover{background:rgba(233,180,76,.12)}
+.leds{display:flex;gap:7px;margin-left:auto}
+.led{width:9px;height:9px;border-radius:50%;background:currentColor;opacity:.4;transition:all .2s}
+.led.a{color:var(--amber)}.led.c{color:var(--cyan)}.led.l{color:var(--lime)}
+body.busy .led{opacity:1;box-shadow:0 0 12px currentColor}
+.status{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:6px 16px;font-size:.82rem;font-weight:800}
+.status.idle{background:rgba(159,184,174,.14);color:var(--muted)}
+.status.ok{background:rgba(163,230,53,.16);color:var(--lime)}
+.status.err{background:rgba(228,103,124,.16);color:var(--rose)}
+.log{background:#061A17;border:1px solid rgba(62,201,219,.2);border-radius:14px;padding:14px 16px;font-family:var(--mono);font-size:.78rem;line-height:1.85;max-height:340px;overflow:auto;white-space:pre-wrap;word-break:break-word;color:#BFE9F2}
+.log .t{color:#6F8F86}
+.log .ok{color:var(--lime)}
+.log .err{color:var(--rose)}
+.log .warn{color:var(--amber)}
+.steps{counter-reset:s;list-style:none}
+.steps li{counter-increment:s;position:relative;padding:9px 0 9px 38px;font-size:.9rem;color:#D6E7DF;border-bottom:1px dashed rgba(233,180,76,.16)}
+.steps li:last-child{border-bottom:none}
+.steps li::before{content:counter(s);position:absolute;left:0;top:9px;width:24px;height:24px;border-radius:8px;display:grid;place-items:center;background:rgba(233,180,76,.16);color:var(--amber);font-weight:800;font-size:.78rem;font-family:var(--mono)}
+.steps b{color:var(--amber)}
+.banner{background:rgba(163,230,53,.14);border:1px solid rgba(163,230,53,.35);border-left:5px solid var(--lime);border-radius:14px;padding:14px 18px;margin-bottom:18px;font-size:.92rem;color:#DFF5C4}
+a.link{color:var(--cyan)}
+.note{font-size:.78rem;color:var(--muted);margin-top:10px;line-height:1.75}
+@media(max-width:720px){.grid{grid-template-columns:1fr}.wrap{padding:26px 16px 50px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<svg class="mark" viewBox="0 0 26 24" aria-hidden="true"><path d="M13 2 24 21H2Z" fill="none" stroke="#E9B44C" stroke-width="2.2" stroke-linejoin="round"/><circle cx="13" cy="14" r="3" fill="#3EC9DB"/></svg>
+<h1>Formspree <em>发信诊断台</em></h1>
+</header>
+<p class="sub">这页放在根目录、结构最简，用来一刀切分清：是 <b>Formspree 账号／端点</b> 的问题，还是 <b>某个页面</b> 的问题。三种发送方式都试一遍，返回状态码和原文会直接打在下面的日志里。</p>
+
+<div class="banner" id="backBanner" style="display:none">原生 POST 已提交并跳回本页。去 Formspree 后台看 Submissions（和 Spam）里有没有这条。</div>
+
+<div class="card">
+<h2>发送参数</h2>
+<div class="field"><label for="ep">Formspree 端点</label><input id="ep" type="text" value="https://formspree.io/f/xaejpjaw" spellcheck="false"></div>
+<div class="grid">
+<div class="field"><label for="nm">称呼 name</label><input id="nm" type="text" value="诊断测试"></div>
+<div class="field"><label for="em">邮箱 email（填你自己的，方便看回复）</label><input id="em" type="text" value="alvin.ncre@gmail.com" spellcheck="false"></div>
+</div>
+<div class="field"><label for="msg">正文 message</label><textarea id="msg" rows="4">这是一条来自 alvinguonc.com/formtest 的诊断测试。若你收到这封，说明端点与账号正常。</textarea></div>
+<div class="field"><label>发送方式</label><div class="modes">
+<button class="mode on" data-m="multipart" type="button">AJAX · multipart</button>
+<button class="mode" data-m="json" type="button">AJAX · JSON</button>
+<button class="mode" data-m="native" type="button">原生 POST（不走 JS）</button>
+</div></div>
+<div class="bar">
+<button class="act" id="sendBtn" type="button">发送测试 →</button>
+<button class="ghost" id="copyLog" type="button">复制日志</button>
+<button class="ghost" id="clearLog" type="button">清空日志</button>
+<span class="status idle" id="pill">待命</span>
+<span class="leds"><span class="led a"></span><span class="led c"></span><span class="led l"></span></span>
+</div>
+<p class="note">原生 POST 会离开本页提交到 Formspree，再自动跳回这里 —— 这是最不容易被拦的一条路。前两种不跳转。</p>
+</div>
+
+<div class="card">
+<h2>返回日志</h2>
+<div class="log" id="log"><span class="t">[待命]</span> 点上面「发送测试」开始。</div>
+</div>
+
+<div class="card">
+<h2>怎么判断</h2>
+<ol class="steps">
+<li>三种方式都显示 <b>HTTP 200</b>，但邮箱没信 → 去 Formspree 后台看 <b>Submissions</b>：有记录说明已收下，多半进了 <b>Spam</b> 或邮箱垃圾箱；把发件域名加白名单。</li>
+<li>出现 <b>HTTP 422</b> → 表单字段／校验被拒，日志里会写出具体原因。</li>
+<li>出现 <b>HTTP 403 / 404</b> → 端点不对、表单未激活，或后台设了域名限制。</li>
+<li>日志写 <b>Failed to fetch</b> → 网络层被拦（广告拦截插件、公司网络、DNS）。换手机流量或关插件再试。</li>
+<li>这页能收到、但 <b>/tools/relocation-check</b> 收不到 → 问题在那一页，不在账号；用我给的该页新版覆盖即可。</li>
+</ol>
+<p class="note">Formspree 免费版每月有提交额度；额度用尽会返回错误，日志里能看到。后台地址 <a class="link" href="https://formspree.io/forms" target="_blank" rel="noopener">formspree.io/forms</a>。</p>
+</div>
+</div>
+
+<form id="nativeForm" method="POST" action="https://formspree.io/f/xaejpjaw" style="display:none">
+<input type="hidden" name="_subject" value="【诊断】原生POST测试 · alvinguonc.com/formtest">
+<input type="hidden" name="_next" value="https://alvinguonc.com/formtest?sent=1">
+<input type="hidden" name="name" id="nName">
+<input type="hidden" name="email" id="nEmail">
+<input type="hidden" name="message" id="nMsg">
+<input type="hidden" name="page" value="https://alvinguonc.com/formtest">
+</form>
+
+<script>
+(function(){
+"use strict";
+function $(i){return document.getElementById(i);}
+var mode="multipart",logEl=$("log"),pill=$("pill"),busy=false;
+if(location.search.indexOf("sent=1")>=0){$("backBanner").style.display="block";}
+function stamp(){return new Date().toLocaleTimeString("zh-CN",{hour12:false});}
+function line(txt,cls){
+  var s=document.createElement("div");
+  s.innerHTML='<span class="t">['+stamp()+']</span> <span class="'+(cls||"")+'">'+String(txt).replace(/[&<>]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;"}[c];})+'</span>';
+  logEl.appendChild(s);logEl.scrollTop=logEl.scrollHeight;
+}
+function setPill(kind,txt){pill.className="status "+kind;pill.textContent=txt;}
+function setBusy(b){busy=b;document.body.classList.toggle("busy",b);$("sendBtn").disabled=b;$("sendBtn").textContent=b?"发送中…":"发送测试 →";}
+document.querySelectorAll(".mode").forEach(function(b){
+  b.addEventListener("click",function(){
+    document.querySelectorAll(".mode").forEach(function(x){x.classList.remove("on");});
+    b.classList.add("on");mode=b.getAttribute("data-m");
+    line("切换发送方式 → "+mode,"warn");
+  });
+});
+$("clearLog").addEventListener("click",function(){logEl.innerHTML="";line("日志已清空");setPill("idle","待命");});
+$("copyLog").addEventListener("click",function(){
+  var txt=logEl.innerText;
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(function(){line("日志已复制到剪贴板","ok");},function(){line("复制失败，请手动选中","err");});}
+  else{line("此浏览器不支持自动复制，请手动选中","warn");}
+});
+function payload(){
+  return {
+    _subject:"【诊断】"+mode+" 测试 · alvinguonc.com/formtest",
+    name:$("nm").value.trim()||"(未填)",
+    email:$("em").value.trim(),
+    message:$("msg").value.trim(),
+    page:"https://alvinguonc.com/formtest",
+    mode:mode
+  };
+}
+$("sendBtn").addEventListener("click",function(){
+  if(busy)return;
+  var ep=$("ep").value.trim();
+  if(!/^https:\/\/formspree\.io\/f\/[A-Za-z0-9]+$/.test(ep)){line("端点格式不对，应形如 https://formspree.io/f/xxxxxxx","err");setPill("err","端点格式错");return;}
+  var p=payload();
+  if(mode==="native"){
+    $("nativeForm").action=ep;
+    $("nName").value=p.name;$("nEmail").value=p.email;$("nMsg").value=p.message;
+    line("原生 POST 提交中，页面将跳转后自动返回…","warn");
+    setPill("idle","跳转中");
+    $("nativeForm").submit();
+    return;
+  }
+  setBusy(true);setPill("idle","发送中");
+  line("POST "+ep+"  （"+mode+"）");
+  var opts;
+  if(mode==="json"){
+    opts={method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify(p)};
+  }else{
+    var fd=new FormData();Object.keys(p).forEach(function(k){fd.append(k,p[k]);});
+    opts={method:"POST",headers:{"Accept":"application/json"},body:fd};
+  }
+  fetch(ep,opts).then(function(r){
+    line("HTTP "+r.status+" "+r.statusText,r.ok?"ok":"err");
+    return r.text().then(function(t){
+      line("返回原文："+(t||"(空)"),r.ok?"ok":"err");
+      if(r.ok){setPill("ok","已送达 Formspree");line("若邮箱没收到，去后台 Submissions / Spam 查这条。","warn");}
+      else{setPill("err","被拒 "+r.status);}
+      setBusy(false);
+    });
+  }).catch(function(e){
+    line("网络层失败："+(e&&e.message?e.message:e),"err");
+    line("多为拦截插件／网络／DNS。改用「原生 POST」或换网络再试。","warn");
+    setPill("err","网络失败");setBusy(false);
+  });
+});
+line("诊断台就绪。默认 AJAX multipart。");
+})();
+</script>
+</body>
+</html>
