@@ -4,112 +4,220 @@
 <script>document.documentElement.classList.add('js');</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>外州旧房没卖，能先在 Cary 买房再慢慢卖吗？| Alvin Guo</title>
-<meta name="description" content="可以，但 Form 2-T 5(b) 只是披露不是退出权。含两套房重叠持有成本实时计算器、departing residence 条件、Form 2A2-T 与 2A8-T、三种方案对照、带链接来源。">
+<title>旧房没卖，能先在 Cary 买房吗？重叠期现金怎么算 | Alvin Guo</title>
+<meta name="description" content="能。但 Form 2-T 5(b) 只是给卖家的披露，不是退出权；真正的 sale contingency 只能由北卡律师起草附加条款（Form 2A2-T 已于 2019-07-01 取消）。附重叠期现金缓冲计算器，分开算「总支出」与「真正多出来的旧房持有」。">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://alvinguonc.com/buy-before-sell">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 26 24%27%3E%3Cpath d=%27M13 2 24 21H2Z%27 fill=%27none%27 stroke=%27%234F7059%27 stroke-width=%272.4%27 stroke-linejoin=%27round%27/%3E%3Ccircle cx=%2713%27 cy=%2714%27 r=%273%27 fill=%27%23D98E73%27/%3E%3C/svg%3E">
-<meta property="og:title" content="外州旧房没卖，能先在 Cary 买房再慢慢卖吗？">
-<meta property="og:description" content="可以；但 5(b) 只是披露，风险在两套房扛不扛得住。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 26 24%27%3E%3Cpath d=%27M13 2 24 21H2Z%27 fill=%27none%27 stroke=%27%234E8A6E%27 stroke-width=%272.4%27 stroke-linejoin=%27round%27/%3E%3Ccircle cx=%2713%27 cy=%2714%27 r=%273%27 fill=%27%23D99A2B%27/%3E%3C/svg%3E">
+<meta property="og:title" content="旧房没卖，能先在 Cary 买房吗？">
+<meta property="og:description" content="5(b) 只是披露不是退出权；contingency 须律师起草。重叠期现金缓冲实时算。">
 <meta property="og:type" content="article">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600;800&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600;800&family=Noto+Sans+SC:wght@400;500;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 <script>const SITE={name:"Alvin Guo",license:"297862",brokerage:"Cary Raleigh Realty",wechat:"neio24",phone:"919-904-3912",email:"alvin.ncre@gmail.com"};</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://alvinguonc.com/"},{"@type":"ListItem","position":2,"name":"先买后卖","item":"https://alvinguonc.com/buy-before-sell"}]}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"勾了 5(b) 必须卖旧房，旧房卖不掉能退出吗？","acceptedAnswer":{"@type":"Answer","text":"不能。5(b) 只是给卖家的信息，不是退出权；DD 期后无法交割构成违约，DD fee 不退、earnest money 卖家可留。"}},{"@type":"Question","name":"贷款机构会忽略旧房月供吗？","acceptedAnswer":{"@type":"Answer","text":"不一定。departing residence 用市场租金抵消部分月供有条件：旧房已挂牌、有租约或租金评估支持，且产品规则不同。"}},{"@type":"Question","name":"contingent offer 会被接受吗？","acceptedAnswer":{"@type":"Answer","text":"看市场。偏买方时更容易被考虑，但 Cary 好学区定价合理的房子仍可能收到 non-contingent offer；用 contingent 要接受竞争力打折或价格让步。"}}]}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"我还没卖掉外州的房子，能不能先在 Cary 买房，再慢慢卖旧房？","datePublished":"2026-12-15","dateModified":"2026-12-16","author":{"@type":"Person","@id":"https://alvinguonc.com/who#alvin","name":"Alvin Guo","url":"https://alvinguonc.com/"},"publisher":{"@type":"RealEstateAgent","@id":"https://alvinguonc.com/who#alvin","name":"Alvin Guo","url":"https://alvinguonc.com/"},"mainEntityOfPage":"https://alvinguonc.com/buy-before-sell"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"我还没卖掉外州的房子，能不能先在 Cary 买房，再慢慢卖旧房？","datePublished":"2026-12-16","dateModified":"2026-12-22","author":{"@id":"https://alvinguonc.com/who#alvin"},"publisher":{"@id":"https://alvinguonc.com/who#alvin"},"mainEntityOfPage":"https://alvinguonc.com/buy-before-sell"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"勾了 5(b) 必须卖旧房，旧房卖不掉能退出并拿回诚意金吗？","acceptedAnswer":{"@type":"Answer","text":"不能。5(b) 只是给卖家的信息，不是退出权。尽调期结束后因旧房未成交而无法交割构成违约，尽调费不退、诚意金卖家可留。"}},{"@type":"Question","name":"北卡还有 Form 2A2-T（Contingent Sale Addendum）可用吗？","acceptedAnswer":{"@type":"Answer","text":"没有。NC REALTORS 已于 2019 年 7 月 1 日起停止提供该表单。想要真正的 sale contingency，只能由北卡执业律师起草定制附加条款，经纪人不能自行撰写。"}},{"@type":"Question","name":"旧房月供能不能不算进 DTI？","acceptedAnswer":{"@type":"Answer","text":"不一定。departing residence 用市场租金抵消部分月供有条件：旧房已挂牌、有租约或租金评估支持，且各贷款产品规则不同。DSCR 是投资房产品，不能用来买自住新房。"}},{"@type":"Question","name":"重叠期到底要多准备多少钱？","acceptedAnswer":{"@type":"Answer","text":"重叠期两套房的月支出都要付，这是现金缓冲总额；其中真正因为先买后卖而多出来的，是旧房那一份持有成本。两个数字要分开看。"}}]}</script>
+<style>
+:root{--pine-950:#0F332C;--pine-900:#16443B;--pine-700:#2A6355;--moss:#4E8A6E;--amber:#D99A2B;--amber-deep:#A8761F;--clay:#C05F3C;--teal:#2E8C93;--indigo:#3D5A8A;
+--bg:#EFE7D5;--surface:#F7F1E3;--inset:#E6DCC6;--line:#D8C9AC;--line-soft:#E2D6BC;--ink:#22322C;--soft:#5A6A62;--on-dark:#EDE4D2;--on-dark-soft:#A9BFB2;
+--serif:"Noto Serif SC",serif;--sans:"Noto Sans SC",system-ui,sans-serif}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink)}
+::-webkit-scrollbar{width:12px;height:10px}
+::-webkit-scrollbar-track{background:var(--inset)}
+::-webkit-scrollbar-thumb{background:#C4B08A;border-radius:8px;border:3px solid var(--inset)}
+::-webkit-scrollbar-thumb:hover{background:var(--amber-deep)}
+section[id],h2[id]{scroll-margin-top:calc(var(--nav-h) + 22px)}
+.bwrap{max-width:900px;margin:0 auto;padding:0 22px}
+.bhero{padding:calc(var(--nav-h) + 56px) 0 40px;background:linear-gradient(158deg,var(--pine-950),var(--pine-900) 52%,#1B4E43);color:var(--on-dark);position:relative;overflow:clip}
+.bhero::before{content:"";position:absolute;inset:0;opacity:.45;background:radial-gradient(660px 320px at 10% 0%,rgba(217,154,43,.22),transparent 62%),radial-gradient(560px 300px at 92% 100%,rgba(46,140,147,.22),transparent 62%)}
+.bhero .bwrap{position:relative}
+.crumb2{font-size:.78rem;color:var(--on-dark-soft);margin:0 0 12px}
+.crumb2 a{color:#C9D6CE}
+.bhero h1{font-family:var(--serif);font-size:clamp(1.7rem,4.2vw,2.6rem);font-weight:800;line-height:1.32;margin:0 0 14px}
+.bhero .direct{font-size:1rem;line-height:1.95;color:var(--on-dark-soft);margin:0;max-width:46em}
+.bhero .direct b{color:var(--amber)}
+.bmeta{display:flex;gap:14px;flex-wrap:wrap;font-size:.78rem;color:var(--on-dark-soft);margin:18px 0 0}
+.bmeta b{color:var(--on-dark)}
+.bbody{padding:38px 0 60px}
+.bbody h2{font-family:var(--serif);font-size:clamp(1.25rem,3vw,1.6rem);font-weight:800;color:var(--pine-950);margin:38px 0 10px;line-height:1.4}
+.bbody h2:first-of-type{margin-top:4px}
+.bbody p{font-size:.96rem;line-height:1.95;color:#33423B;margin:10px 0}
+.bbody a{color:var(--pine-700);font-weight:700;text-decoration:none;border-bottom:1.5px solid rgba(217,154,43,.55)}
+.bbody a:hover{color:var(--amber-deep)}
+strong{color:var(--pine-950);font-weight:800}
+.calc2{background:var(--surface);border:1px solid var(--line-soft);border-top:5px solid var(--amber);border-radius:18px;padding:24px;margin:18px 0;box-shadow:0 8px 22px rgba(15,51,44,.07)}
+.calc2 h3{font-family:var(--serif);font-size:1.1rem;color:var(--pine-950);margin:0 0 4px}
+.calc2 .hint{font-size:.82rem;color:var(--soft);margin:0 0 16px}
+.cgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.cf2{display:flex;flex-direction:column;gap:5px}
+.cf2 label{font-size:.8rem;font-weight:800;color:var(--pine-950)}
+.cf2 .sub{font-size:.72rem;color:var(--soft);font-weight:400}
+.cf2 input{border:1.5px solid var(--line);border-radius:11px;padding:10px 12px;font-size:.95rem;font-family:var(--sans);color:var(--ink);background:#fff;outline:none;font-variant-numeric:tabular-nums}
+.cf2 input:focus{border-color:var(--moss);box-shadow:0 0 0 3px rgba(78,138,110,.18)}
+.outs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0 0}
+.obox{background:var(--inset);border:1px solid var(--line-soft);border-radius:13px;padding:14px 15px}
+.obox.hi{background:rgba(192,95,60,.10);border-color:rgba(192,95,60,.35)}
+.obox .n{font-family:var(--serif);font-size:1.5rem;font-weight:800;color:var(--pine-950);line-height:1.1}
+.obox.hi .n{color:var(--clay)}
+.obox .l{font-size:.75rem;color:var(--soft);margin-top:5px;line-height:1.5}
+.cnote{font-size:.83rem;color:var(--soft);line-height:1.85;margin:14px 0 0;background:var(--inset);border-radius:11px;padding:12px 14px}
+.cnote b{color:var(--pine-950)}
+.cacts{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 0}
+.cacts button{border:1.5px solid var(--moss);background:rgba(78,138,110,.10);color:var(--pine-700);border-radius:999px;padding:9px 18px;font-size:.84rem;font-weight:800;cursor:pointer;font-family:var(--sans)}
+.cacts button:hover{background:rgba(78,138,110,.2)}
+.cacts button.solid{background:linear-gradient(120deg,var(--pine-900),var(--pine-700));color:var(--on-dark);border:none}
+.warn2{background:rgba(192,95,60,.09);border:1px solid rgba(192,95,60,.32);border-left:5px solid var(--clay);border-radius:13px;padding:15px 17px;margin:16px 0;font-size:.9rem;line-height:1.9;color:#5A2E20}
+.warn2 b{color:var(--clay)}
+.note2{background:rgba(217,154,43,.11);border:1px solid rgba(168,118,31,.32);border-left:5px solid var(--amber-deep);border-radius:13px;padding:15px 17px;margin:16px 0;font-size:.9rem;line-height:1.9;color:#4A3B22}
+.note2 b{color:#7A5518}
+.tbl2{width:100%;border-collapse:collapse;font-size:.88rem;background:var(--surface);border:1px solid var(--line-soft);border-radius:13px;overflow:hidden;margin:16px 0}
+.tbl2 th{background:var(--pine-950);color:var(--on-dark);padding:11px 12px;text-align:left;font-size:.78rem}
+.tbl2 td{padding:11px 12px;border-bottom:1px solid var(--line-soft);vertical-align:top;color:#33423B}
+.tbl2 tr:last-child td{border-bottom:none}
+.tbl2 td:first-child{font-weight:800;color:var(--pine-950);white-space:nowrap}
+.srcs2{background:var(--inset);border-radius:14px;padding:16px 18px;font-size:.82rem;line-height:1.95;color:var(--soft);margin:20px 0}
+.srcs2 b{color:var(--pine-950)}
+.srcs2 ul{margin:8px 0 0;padding-left:20px}
+.srcs2 li{margin:6px 0}
+.rise{transition:opacity .55s ease,transform .55s ease}
+.js .rise{opacity:0;transform:translateY(16px)}
+.js .rise.in{opacity:1;transform:none}
+@media (max-width:720px){.cgrid,.outs{grid-template-columns:1fr}.bbody{padding:28px 0 48px}.bwrap{padding:0 16px}}
+@media (prefers-reduced-motion:reduce){.js .rise{opacity:1;transform:none}}
+</style>
 </head>
 <body>
 <div id="prog"></div>
-<header><nav class="nav" aria-label="主导航"><a class="brand" href="/"><svg width="26" height="24" viewBox="0 0 26 24" aria-hidden="true"><path d="M13 2 24 21H2Z" fill="none" stroke="#F2B33D" stroke-width="2.2" stroke-linejoin="round"/><circle cx="13" cy="14" r="3" fill="#E4572E"/></svg>三角区 · Alvin Guo</a><a class="back" href="/">← 回首页</a><a class="nav-cta" href="#contact">免费 15 分钟</a></nav></header>
+<header><nav class="nav" aria-label="主导航">
+<a class="brand" href="/"><svg width="26" height="24" viewBox="0 0 26 24" aria-hidden="true"><path d="M13 2 24 21H2Z" fill="none" stroke="#D99A2B" stroke-width="2.2" stroke-linejoin="round"/><circle cx="13" cy="14" r="3" fill="#C05F3C"/></svg>三角区 · Alvin Guo</a>
+<div class="nav-links"><a href="/town-radar">六镇对比</a><a href="/tax-reassessment">房产税重估</a><a href="/commission">经纪人费用</a><a href="/articles">文章目录</a><a class="nav-cta" href="#contact">免费 15 分钟</a></div>
+<button id="menuBtn" aria-expanded="false" aria-controls="mobilePanel">菜单 ☰</button>
+</nav></header>
+<div id="mobilePanel"><a href="/town-radar">六镇对比</a><a href="/tax-reassessment">房产税重估</a><a href="/commission">经纪人费用</a><a href="/articles">文章目录</a><a href="#contact">免费 15 分钟 →</a></div>
 
-<section class="hero article"><div class="wrap narrow">
-<p class="crumb"><a href="/">首页</a> ／ 换房 ／ 先买后卖</p>
+<section class="bhero"><div class="bwrap">
+<p class="crumb2"><a href="/">首页</a> ／ 换房与时机 ／ 先买后卖</p>
 <h1>我还没卖掉外州的房子，能不能先在 Cary 买房，再慢慢卖旧房？</h1>
-<p class="direct">可以，但先别想着"旧房没卖掉就自动能走"。Form 2-T 里勾"需要卖掉旧房才能买"<strong>只是一个披露，不是退出权</strong>。真正的风险不在买不买得起，在于<strong>你能不能同时扛住两套房</strong>，以及 DD 期结束时旧房到底卖没卖掉。</p>
-<p class="src" lang="en" style="margin-top:10px">EN summary: Yes, but checking Form 2-T 5(b) ("must sell old home") is disclosure to the seller, not an exit right. Lenders count both homes in DTI unless departing-residence treatment qualifies. A true sale contingency needs a lawyer addendum or Form 2A2-T. Decide by whether you can carry the overlap; rent-back uses Form 2A8-T.</p>
-<div class="meta"><span>作者 <b>Alvin Guo · NC 持牌经纪人</b></span><span>更新 <b>2026-12-16</b></span><span>阅读 <b>约 5 分钟</b></span></div>
+<p class="direct"><b>能。</b>但合同里 5(b) 勾"必须卖旧房"只是给卖家的披露，<b>不是退出权</b>。真正决定可行性的是两件事：贷款机构按"两套房同时持有"算出来的 DTI，和你重叠期的现金缓冲。</p>
+<div class="bmeta"><span>作者 <b>Alvin Guo · NC 执照 297862</b></span><span>更新 <b>2026-12-22</b></span><span>阅读 <b>约 6 分钟</b></span></div>
 </div></section>
 
-<article><div class="wrap narrow">
-<h2 class="rv">先让贷款机构按"两套房同时持有"算一遍</h2>
-<p class="rv">旧房贷款不会因为你"马上要挂牌"就消失。DTI 要把<strong>旧房月供 + 新房月供 + 税 + 保险 + HOA</strong> 全叠起来看。常见解法是问 lender：旧房能不能按 <strong>departing residence</strong> 处理、用市场租金抵消部分月供。能做，但条件硬：通常要求旧房已挂牌、有租约或租金评估支持，且不同产品规则不一样。<strong>DSCR 是另一条线</strong>——按房产租金覆盖债务批，但那是投资房产品，不能用来买你自住的 Cary 新房。把旧房按投资房重新贷款套现再买自住房，是两条不同路径，别混着跟一个 loan officer 谈。</p>
-<div class="calc rv">
-<div class="frow">
-<div><label for="bbOld">旧房月持有（美元）</label><input id="bbOld" type="number" value="2200" step="100" min="0"><span class="src">月供+税+保险+HOA</span></div>
-<div><label for="bbNew">新房月持有（美元）</label><input id="bbNew" type="number" value="2600" step="100" min="0"></div>
-<div><label for="bbMonths">预计重叠月数</label><input id="bbMonths" type="number" value="3" step="1" min="1" max="24"></div>
+<div class="bbody"><div class="bwrap">
+
+<h2 id="dti">先让贷款机构按「两套房同时持有」算一遍</h2>
+<p>旧房贷款不会因为你"马上要挂牌"就消失。DTI 要把 <strong>旧房月供＋新房月供＋税＋保险＋HOA</strong> 全叠起来看。常见解法是问 lender：旧房能不能按 <strong>departing residence</strong> 处理、用市场租金抵消部分月供。能做，但条件硬：通常要求旧房已挂牌、有租约或租金评估支持，且不同产品规则不一样。</p>
+<p><strong>DSCR 是另一条线</strong>——按房产租金覆盖债务批，但那是投资房产品，不能用来买你自住的 Cary 新房。把旧房按投资房重新贷款套现再买自住房，是两条不同路径，别混着跟一个 loan officer 谈。</p>
+
+<div class="calc2 rise" id="calc">
+<h3>重叠期现金缓冲：总支出 vs 真正多出来的</h3>
+<p class="hint">改数字实时算。两套房的月支出重叠期都要付，这是你要备的现金；其中真正因为"先买后卖"多出来的，只有旧房那一份。</p>
+<div class="cgrid">
+<div class="cf2"><label for="old">旧房月持有 <span class="sub">月供＋税＋保险＋HOA</span></label><input id="old" type="number" value="2600" step="50" min="0"></div>
+<div class="cf2"><label for="new">新房月持有 <span class="sub">本来就要付的那一份</span></label><input id="new" type="number" value="2200" step="50" min="0"></div>
+<div class="cf2"><label for="mon">预计重叠月数</label><input id="mon" type="number" value="3" step="1" min="1" max="24"></div>
+<div class="cf2"><label for="rent">旧房租金抵消 <span class="sub">departing residence 获批才填，否则 0</span></label><input id="rent" type="number" value="0" step="50" min="0"></div>
 </div>
-<div class="frow">
-<div><label for="bbRent">旧房租金抵消（美元/月）</label><input id="bbRent" type="number" value="0" step="100" min="0"><span class="src">departing residence 获批才填，否则 0</span></div>
+<div class="outs">
+<div class="obox"><p class="n" id="oMo">—</p><p class="l">重叠期月支出<br>两套一起</p></div>
+<div class="obox"><p class="n" id="oTot">—</p><p class="l">重叠期总现金缓冲<br>月支出 × 月数</p></div>
+<div class="obox hi"><p class="n" id="oExtra">—</p><p class="l">其中真正多出来的<br>旧房持有 × 月数</p></div>
 </div>
-<div class="out">
-<div><p class="n" id="bbMonthly">—</p><p class="l">重叠期月支出</p></div>
-<div><p class="n" id="bbTotal">—</p><p class="l">重叠期总成本</p></div>
-<div><p class="n" id="bbNet">—</p><p class="l">扣租金后净成本</p></div>
-</div>
-<p class="src" style="margin-top:10px">这是你要提前备好的现金缓冲。外州旧房 DOM 可能比 Wake 更长，重叠两三个月不是小概率事件。</p>
+<p class="cnote" id="cNote">—</p>
+<div class="cacts"><button class="solid" type="button" id="copyCalc">复制这份测算</button><button type="button" id="resetCalc">回到默认</button></div>
 </div>
 
-<h2 class="rv">5(b) 勾了"必须卖旧房"，合同不会因此变成 contingent</h2>
-<p class="rv">NC REALTORS 官方口径很直接：5(b) 关于旧房的陈述 <strong>"is merely information provided to the seller"</strong>，目的是让卖家评估你的 offer 强度，不是给你 DD 期后因旧房卖不掉就退出、拿回 earnest money 的窗口。DD 期结束后因旧房没 close 而无法交割，法律上就是 <strong>breach</strong>：DD fee 不退，earnest money 卖家可留。想要真正的 sale contingency 只有两条路：<strong>律师起草的 custom addendum</strong>，或 <strong>NC REALTORS Form 2A2-T（Contingent Sale Addendum）</strong>。经纪人不能自己往合同里写附加条款；加了也不保证被接受——卖家看到 contingent offer 通常要求更高价格或更长 DD 期补偿不确定性。</p>
+<p>外州旧房的 DOM 可能比 Wake 更长，重叠两三个月不是小概率事件。把上面那个"真正多出来的"数字当成决策门槛：扛得住就先买，扛不住就先卖或谈 rent-back。</p>
 
-<h2 class="rv">三种方案，按现金和旧房状态选</h2>
-<table class="rv">
+<h2 id="5b">5(b) 勾了「必须卖旧房」，合同不会因此变成 contingent</h2>
+<p>NC REALTORS 官方口径很直接：5(b) 关于旧房的陈述 <strong>"is merely information provided to the seller"</strong>，目的是让卖家评估你的 offer 强度，不是给你尽调期后因旧房卖不掉就退出、拿回诚意金的窗口。尽调期结束后因旧房没成交而无法交割，法律上就是 <strong>违约</strong>：尽调费不退，诚意金卖家可留。</p>
+
+<div class="warn2"><b>已废止表单提醒：Form 2A2-T 不能再用了。</b>NC REALTORS 的 Contingent Sale Addendum（Form 2A2-T）<strong>自 2019 年 7 月 1 日起停止提供</strong>，官方 2019-06-27 法律问答《Farewell to the Contingent Sale Addendum》写明了这一点。现行 Form 2-T 的注释也写：合适的 contingency 附加条款<strong>应由北卡执业律师起草</strong>。所以想要真正的 sale contingency，只有一条路：<strong>律师起草的定制附加条款</strong>。经纪人不能自己往合同里写附加条款；写了也不保证被接受——卖家看到 contingent offer 通常要求更高价格或更长尽调期来补偿不确定性。</div>
+
+<h2 id="plans">三种方案，按现金和旧房状态选</h2>
+<table class="tbl2">
 <tr><th>方案</th><th>可行性条件</th><th>代价</th></tr>
-<tr><td>先卖后买</td><td>最稳；旧房 close 后钱和贷款额度全是确定数字</td><td>中间可能 short-term lease 或 rent-back</td></tr>
-<tr><td>先买后卖</td><td>完全取决于重叠期扛不扛得住（上面计算器）</td><td>两套房月供叠加 + 外州 DOM 不确定</td></tr>
-<tr><td>Contingent offer</td><td>偏买方市场更容易被考虑；Form 2A2-T 或律师 addendum</td><td>竞争力打折或价格让步</td></tr>
+<tr><td>先卖后买</td><td>最稳；旧房成交后钱和贷款额度全是确定数字</td><td>中间可能要短租或谈 rent-back</td></tr>
+<tr><td>先买后卖</td><td>完全取决于重叠期扛不扛得住（上面计算器）</td><td>两套房月供叠加＋外州 DOM 不确定</td></tr>
+<tr><td>Contingent offer</td><td>偏买方市场更容易被考虑；<strong>须律师起草定制附加条款</strong>（2A2-T 已废止）</td><td>竞争力打折或价格让步</td></tr>
 </table>
-<p class="rv">先卖后买若旧房卖得顺利，<strong>Form 2A8-T（Seller Possession After Closing）</strong>可让你 close 后继续住一段，通常 1–4 周按日付租——但这是跟买家谈出来的，不是默认权利。市场参照：Wake County 2026 年 10 月活跃房源 5,476 套、同比 +7.5%、中位 DOM 53 天、约 3.9 个月供应，算平衡不是"挂两周就走"；Cary DOM 约 41 天、供应 2.52 个月，比县里紧但也不是 2021 抢房状态。</p>
+<p>先卖后买若旧房卖得顺利，<strong>Form 2A8-T（Seller Possession After Closing）</strong>可让你成交后继续住一段，通常 1–4 周按日付租——但这是跟买家谈出来的，不是默认权利。</p>
 
-<h2 class="rv">常见问题</h2>
-<div class="faq rv">
-<div class="faq-item"><button class="faq-q" aria-expanded="false">勾了 5(b) 必须卖旧房，旧房卖不掉能退出吗？<span class="ic">＋</span></button><div class="faq-a"><div><p>不能。5(b) 只是给卖家的信息，不是退出权。DD 期后无法交割构成违约，DD fee 不退、earnest money 卖家可留。</p></div></div></div>
-<div class="faq-item"><button class="faq-q" aria-expanded="false">贷款机构会忽略旧房月供吗？<span class="ic">＋</span></button><div class="faq-a"><div><p>不一定。departing residence 用市场租金抵消部分月供有条件：旧房已挂牌、有租约或租金评估支持，且产品规则不同。DSCR 是投资房产品，不能买自住新房。</p></div></div></div>
-<div class="faq-item"><button class="faq-q" aria-expanded="false">contingent offer 会被接受吗？<span class="ic">＋</span></button><div class="faq-a"><div><p>看市场。偏买方时更容易被考虑，但 Cary 好学区定价合理的房子仍可能收到 non-contingent offer。用 contingent 就要接受竞争力打折或价格让步。</p></div></div></div>
+<div class="note2"><b>市场参照要标源标月，别混着看。</b>Wake County <strong>2026-10</strong>：活跃房源 5,476 套、同比 +7.5%、中位 DOM 53 天、约 3.9 个月供应（Redfin／Triangle MLS，核对 2026-12-17）；<strong>2026-11</strong> 中位 DOM 已到 56 天。Cary 子市场按 Redfin 口径 DOM 约 41 天、供应约 2.52 个月；同一镇按 <strong>RPR 2026-11 单月口径</strong>则是 DOM 25 天、供应 2.22 个月。<strong>源和月不同，数字就会不同，这不是矛盾</strong>——做决定时用同一个源、同一个月，别把两套数混在一句话里。逐月台账见<a href="/data">数据快照</a>，镇级五维见<a href="/town-radar">六镇对比</a>。</div>
+
+<h2>常见问题</h2>
+<div class="faq">
+<div class="faq-item"><button class="faq-q" aria-expanded="false">勾了 5(b)，旧房卖不掉能退出并拿回诚意金吗？<span class="ic">＋</span></button><div class="faq-a"><div><p>不能。5(b) 只是给卖家的信息，不是退出权。尽调期后无法交割构成违约，尽调费不退、诚意金卖家可留。</p></div></div></div>
+<div class="faq-item"><button class="faq-q" aria-expanded="false">北卡还有 Form 2A2-T 可用吗？<span class="ic">＋</span></button><div class="faq-a"><div><p>没有。NC REALTORS 自 2019-07-01 起停止提供该表单。真正的 sale contingency 只能由北卡执业律师起草定制附加条款，经纪人不能自行撰写。</p></div></div></div>
+<div class="faq-item"><button class="faq-q" aria-expanded="false">旧房月供能不能不算进 DTI？<span class="ic">＋</span></button><div class="faq-a"><div><p>不一定。departing residence 用市场租金抵消部分月供有条件：旧房已挂牌、有租约或租金评估支持，且产品规则不同。DSCR 是投资房产品，不能买自住新房。</p></div></div></div>
+<div class="faq-item"><button class="faq-q" aria-expanded="false">contingent offer 在 Cary 还有机会被接受吗？<span class="ic">＋</span></button><div class="faq-a"><div><p>看市场。偏买方时更容易被考虑，但 Cary 好学区、定价合理的房子仍可能收到 non-contingent offer。用 contingent 就要接受竞争力打折或价格让步。</p></div></div></div>
 </div>
 
-<h2 class="rv">来源（带链接，可自行复核）</h2>
-<ul class="rv src">
-<li>Form 2-T 5(b) "merely information provided to the seller"；真 sale contingency 须律师 addendum 或 Form 2A2-T；rent-back 用 Form 2A8-T：<a href="https://www.ncrealtors.org/" rel="noopener">NC REALTORS</a></li>
-<li>Wake County 2026-10 活跃 5,476 套、+7.5%、中位 DOM 53、约 3.9 个月供应；Cary DOM 约 41、供应 2.52：<a href="https://www.redfin.com/county/2098/NC/Wake-County/housing-market" rel="noopener">Redfin Wake County</a>（Cary 子市场同页可切）</li>
+<div class="srcs2">
+<b>来源（可自行复核）</b>
+<ul>
+<li>Form 2A2-T 自 2019-07-01 停止提供：<a href="https://www.ncrealtors.org/wp-content/uploads/LegalQA062719.pdf" rel="noopener">NC REALTORS 法律问答《Farewell to the Contingent Sale Addendum》（2019-06-27）</a></li>
+<li>Form 2-T 5(b) "merely information provided to the seller"；contingency 附加条款须律师起草；rent-back 用 Form 2A8-T：<a href="https://www.ncrealtors.org/legal-ethics/forms-contracts/document-library/" rel="noopener">NC REALTORS 表单库</a>（以你签署的当年版本为准）</li>
+<li>Wake County 2026-10 活跃 5,476／+7.5%／DOM 53／3.9 月，2026-11 DOM 56；Cary 子市场 DOM 约 41／2.52：<a href="https://www.redfin.com/county/2098/NC/Wake-County/housing-market" rel="noopener">Redfin · Wake County</a></li>
+<li>Cary RPR 2026-11 单月 DOM 25／供应 2.22：RPR Neighborhood + Market Activity（会员工具，取数 2026-12-16），见<a href="/data">数据快照</a></li>
 </ul>
-<p class="src rv">数字核对日期：2026-12-16。以上为一般性信息不是法律或贷款意见；重叠期承受力、departing residence 资格与 contingent 条款以贷款机构书面要求和律师意见为准。</p>
+数字核对日期：2026-12-22。以上为一般性信息，不是法律或贷款意见；重叠期承受力、departing residence 资格与 contingency 条款以贷款机构书面要求和北卡执业律师意见为准。
+</div>
 
-<div class="author rv"><div class="avatar">AG</div><div><h3>Alvin Guo · 北卡三角区中文房地产经纪人</h3><p>自住房 · 投资房 · 商业租赁。NC 执照 297862。<span id="aLicense"></span><span id="aBrokerage"></span></p><div class="tags"><span class="tag">全程中文</span><span class="tag">换房规划</span><span class="tag">数据带来源</span></div></div></div>
-<div class="contact-card rv" id="contact"><h3>找到我</h3><div class="ct-grid">
-<figure><img src="wechat-qr.png" alt="Alvin Guo 个人微信二维码" onerror="this.parentElement.style.display='none'"><figcaption>扫码加个人微信</figcaption></figure>
-<figure><img src="gzh-qr.png" alt="微信公众号 北卡房产与生活 二维码" onerror="this.parentElement.style.display='none'"><figcaption>公众号：北卡房产与生活</figcaption></figure>
-<div class="ct-rows">
-<div class="c-row"><span class="k">微信号</span><span class="v">neio24 <button class="copybtn" data-copy="neio24">复制</button></span></div>
+<div class="author"><div class="avatar">AG</div><div><h3>Alvin Guo · 北卡三角区中文房地产经纪人</h3><p>自住房 · 投资房 · 商业租赁。NC 执照 297862。<span id="aLicense"></span><span id="aBrokerage"></span></p><div class="tags"><span class="tag">全程中文</span><span class="tag">不转手</span><span class="tag">数字带出处</span></div></div></div>
+
+<div class="contact-card" id="contact"><h3>找到我</h3><div class="ct-rows">
+<div class="c-row"><span class="k">微信</span><span class="v">neio24 <button class="copybtn" data-copy="neio24">复制</button></span></div>
 <div class="c-row"><span class="k">手机 / 短信</span><span class="v">919-904-3912 <button class="copybtn" data-copy="919-904-3912">复制</button></span></div>
-<div class="c-row"><span class="k">没接电话？</span><span class="v">请留短信，我看到就回</span></div>
-<div class="c-row"><span class="k">公众号</span><span class="v">北卡房产与生活</span></div>
 <div class="c-row"><span class="k">邮箱</span><span class="v">alvin.ncre@gmail.com <button class="copybtn" data-copy="alvin.ncre@gmail.com">复制</button></span></div>
-</div></div></div>
-<div class="cta-band rv"><div><h3>把旧房月供和 DOM 发我，先聊 15 分钟。</h3><p>免费，不推销。我帮你算重叠期缓冲、排先卖还是先买。</p></div><div style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn pine" href="mailto:alvin.ncre@gmail.com?subject=%E5%85%88%E4%B9%B0%E5%90%8E%E5%8D%96%E5%92%A8%E8%AF%A2">预约通话 →</a><button class="btn line" data-copy="neio24">复制微信号</button></div></div>
-<div class="related rv"><a href="appraisal-gap">估价低了必须补现金？<span>同一套 DD 时间逻辑</span></a><a href="remote-buy">远程买房，行不行？<span>外州买家同一套流程</span></a></div>
-</div></article>
-<footer><div class="wrap narrow"><p>© <span data-dyn="year">2026</span> Alvin Guo · Cary Raleigh Realty。本页为一般性信息，不构成法律或贷款意见；以合同与贷款机构书面要求为准。更新于 2026-12-16。 · <a href="/">首页</a> · <a href="sitemap.xml">sitemap</a></p></div></footer>
+<div class="c-row"><span class="k">承诺</span><span class="v">不转手 · 本人跟到底 · 工作时间微信 6 小时内回</span></div>
+</div></div>
+
+<div class="cta-band"><div><h3>把旧房月供和 DOM 发我，先聊 15 分钟。</h3><p>免费，不推销。我帮你算重叠期缓冲、排先卖还是先买。</p></div><div style="display:flex;gap:12px;flex-wrap:wrap"><button class="btn pine" data-copy="neio24">复制微信号</button><a class="btn line" href="/who#promise">看不转手承诺</a></div></div>
+
+<div class="related"><a href="/appraisal-gap">估价低了必须补现金？<span>同一套尽调期时间逻辑</span></a><a href="/remote-buy">远程买房，行不行？<span>外州买家同一套流程</span></a><a href="/moving-cost-600k">60 万每月养房账<span>把持有成本摊开看</span></a></div>
+
+</div></div>
+
+<footer><div class="wrap f-grid">
+<p>© <span data-dyn="year">2026</span> Alvin Guo · Cary Raleigh Realty · NC 执照 297862。本页为一般性信息，不构成法律或贷款意见。更新于 2026-12-22。</p>
+<p><a href="/">首页</a> · <a href="/articles">文章目录</a> · <a href="/commission">经纪人费用</a> · <a href="/tax-reassessment">房产税重估</a> · <a href="/appraisal-gap">估价</a> · <a href="/data">数据快照</a> · <a href="/town-radar">六镇五维</a> · <a href="/who">谁适合</a> · <a href="/sitemap.xml">sitemap</a></p>
+</div></footer>
 <button id="toTop" aria-label="回到顶部">↑</button><div id="toast" role="status"></div>
-<script src="app.js"></script>
+<script src="app.js" defer onerror="window.__appJsFailed=true"></script>
 <script>
 (function(){
 "use strict";
-function $(id){return document.getElementById(id);}
+function $(i){return document.getElementById(i);}
+function num(i){var v=parseFloat($(i).value);return isFinite(v)?v:0;}
 function money(x){var s=Math.round(Math.abs(x)).toString().replace(/\B(?=(\d{3})+(?!\d))/g,",");return (x<0?"-$":"$")+s;}
+function toast(m){var t=$("toast");if(!t)return;t.textContent=m;t.classList.add("show");clearTimeout(toast._t);toast._t=setTimeout(function(){t.classList.remove("show");},2200);}
 function calc(){
-var o=parseFloat($("bbOld").value)||0,n=parseFloat($("bbNew").value)||0,m=parseFloat($("bbMonths").value)||0,r=parseFloat($("bbRent").value)||0;
-var mo=o+n,tot=mo*m,net=tot-r*m;
-$("bbMonthly").textContent=money(mo);
-$("bbTotal").textContent=money(tot);
-$("bbNet").textContent=money(net);
+  var o=num("old"),n=num("new"),m=Math.max(1,Math.round(num("mon"))),r=num("rent");
+  var mo=o+n, tot=mo*m, extra=o*m, net=Math.max(0,tot-r*m);
+  $("oMo").textContent=money(mo);
+  $("oTot").textContent=money(tot);
+  $("oExtra").textContent=money(extra);
+  $("cNote").innerHTML="<b>怎么读这三个数：</b>重叠 "+m+" 个月里，你每月要付 "+money(mo)+"，总共要备 "+money(tot)+" 现金。其中新房那 "+money(n*m)+" 本来就要付；<b>真正因为先买后卖多出来的是旧房那 "+money(extra)+"</b>。"+(r>0?("若 departing residence 获批、租金按 "+money(r)+"/月抵消 "+m+" 个月，净现金压力降到约 "+money(net)+"。"):"租金抵消填 0 表示未获批，别提前把它算进预算。");
+  return {o:o,n:n,m:m,r:r,mo:mo,tot:tot,extra:extra,net:net};
 }
-["bbOld","bbNew","bbMonths","bbRent"].forEach(function(id){$(id).addEventListener("input",calc);$(id).addEventListener("change",calc);});
+["old","new","mon","rent"].forEach(function(i){$(i).addEventListener("input",calc);});
+$("resetCalc").addEventListener("click",function(){$("old").value=2600;$("new").value=2200;$("mon").value=3;$("rent").value=0;calc();});
+$("copyCalc").addEventListener("click",function(){
+  var c=calc();
+  var txt="【先买后卖·重叠期测算】旧房月持有 "+money(c.o)+"，新房月持有 "+money(c.n)+"，预计重叠 "+c.m+" 个月。\n重叠期月支出 "+money(c.mo)+"；总现金缓冲 "+money(c.tot)+"。\n其中真正多出来的（旧房持有×月数）"+money(c.extra)+"。"+(c.r>0?("\n租金抵消 "+money(c.r)+"/月获批后净压力约 "+money(c.net)+"。"):"\n租金抵消未获批，按 0 计。")+"\nForm 2-T 5(b) 只是披露不是退出权；sale contingency 须律师起草（2A2-T 已于 2019-07-01 废止）。经验测算非承诺。\n— Alvin Guo · NC 执照 297862 · alvinguonc.com/buy-before-sell";
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(function(){toast("已复制，去微信粘贴");},function(){toast("复制失败，请手动复制");});}else{toast("此浏览器不支持自动复制");}
+});
 calc();
+var rises=[].slice.call(document.querySelectorAll(".rise"));
+if("IntersectionObserver" in window){
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target);}});},{threshold:.1});
+  rises.forEach(function(el){io.observe(el);});
+}else{rises.forEach(function(el){el.classList.add("in");});}
+window.addEventListener("load",function(){setTimeout(function(){rises.forEach(function(el){if(el.getBoundingClientRect().top<window.innerHeight)el.classList.add("in");});},120);});
 })();
 </script>
 </body>

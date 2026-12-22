@@ -53,7 +53,6 @@ header{position:fixed;inset:0 0 auto;height:var(--nav-h);z-index:60;background:r
 #mobilePanel.open{display:flex}
 #mobilePanel a{color:var(--forest-800);text-decoration:none;font-weight:700;padding:10px 0;border-bottom:1px dashed var(--line-soft);font-size:.92rem}
 .wrap{max-width:1180px;margin:0 auto;padding:0 22px}
-
 .hero{padding:calc(var(--nav-h) + 54px) 0 40px;background:linear-gradient(158deg,var(--forest-900),var(--forest-800) 52%,#1B4E43);color:var(--on-dark);position:relative;overflow:clip}
 .hero::before{content:"";position:absolute;inset:0;opacity:.5;background:radial-gradient(700px 340px at 10% 0%,rgba(217,154,43,.22),transparent 62%),radial-gradient(620px 340px at 92% 100%,rgba(46,140,147,.24),transparent 62%)}
 .hero::after{content:"";position:absolute;inset:0;opacity:.10;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='700' height='700'%3E%3Cg fill='none' stroke='%23EDE4D2' stroke-width='1'%3E%3Cpath d='M0 140c140-46 280 46 420 0s200-46 280 0'/%3E%3Cpath d='M0 280c140-46 280 46 420 0s200-46 280 0'/%3E%3Cpath d='M0 420c140-46 280 46 420 0s200-46 280 0'/%3E%3Cpath d='M0 560c140-46 280 46 420 0s200-46 280 0'/%3E%3C/g%3E%3C/svg%3E");background-size:700px 700px}
@@ -71,7 +70,6 @@ header{position:fixed;inset:0 0 auto;height:var(--nav-h);z-index:60;background:r
 .lg:hover{border-color:rgba(237,228,210,.5);transform:translateY(-1px)}
 .lg i{width:10px;height:10px;border-radius:3px;font-style:normal}
 .lg b{color:var(--on-dark-soft);font-weight:700}
-
 .deck{position:sticky;top:var(--nav-h);z-index:50;background:rgba(247,241,227,.95);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);transition:box-shadow .25s}
 .deck.stuck{box-shadow:0 10px 26px rgba(15,51,44,.10)}
 .deck-in{max-width:1180px;margin:0 auto;padding:11px 22px}
@@ -105,7 +103,6 @@ header{position:fixed;inset:0 0 auto;height:var(--nav-h);z-index:60;background:r
 .tg.on{color:var(--forest-800);border-color:var(--moss);background:rgba(78,138,110,.12)}
 .tg.on .sw{background:var(--moss)}
 .tg.on .sw::after{left:13px}
-
 .status{max-width:1180px;margin:0 auto;padding:16px 22px 0;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
 .count{font-family:var(--serif);font-size:1rem;font-weight:800;color:var(--forest-800)}
 .count b{color:var(--amber-deep);font-size:1.3rem}
@@ -114,7 +111,6 @@ header{position:fixed;inset:0 0 auto;height:var(--nav-h);z-index:60;background:r
 .pill button{border:none;background:rgba(15,51,44,.12);color:var(--forest-800);width:16px;height:16px;border-radius:50%;cursor:pointer;font-size:.64rem;line-height:1}
 .hintline{font-size:.76rem;color:var(--soft);margin-left:auto}
 .hintline kbd{background:var(--inset);border:1px solid var(--line);border-radius:5px;padding:1px 6px;font-family:var(--sans);font-size:.7rem}
-
 .grid{max-width:1180px;margin:0 auto;padding:14px 22px 34px;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
 .grid.compact{gap:11px}
 .grid.list{grid-template-columns:1fr}
@@ -144,7 +140,6 @@ header{position:fixed;inset:0 0 auto;height:var(--nav-h);z-index:60;background:r
 .empty .box{background:var(--surface);border:1px dashed var(--line);border-radius:18px;padding:36px 26px;text-align:center}
 .empty h3{font-family:var(--serif);font-size:1.18rem;color:var(--forest-800);margin:0 0 8px}
 .empty p{color:var(--soft);font-size:.9rem;margin:0 0 16px}
-
 .howto{max-width:1180px;margin:0 auto;padding:0 22px 26px;display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
 .how{background:var(--surface);border:1px solid var(--line-soft);border-radius:14px;padding:16px 18px}
 .how b{display:block;font-family:var(--serif);color:var(--forest-900);font-size:.98rem;margin-bottom:5px}
@@ -159,7 +154,6 @@ header{position:fixed;inset:0 0 auto;height:var(--nav-h);z-index:60;background:r
 .askbtns button,.askbtns a{border:none;cursor:pointer;text-decoration:none;font-family:var(--sans);font-weight:800;font-size:.88rem;border-radius:999px;padding:12px 24px;white-space:nowrap}
 .askbtns .p{background:linear-gradient(120deg,var(--amber-deep),var(--amber));color:#2A1D05;box-shadow:0 10px 24px rgba(217,154,43,.24)}
 .askbtns .s{background:rgba(237,228,210,.08);border:1.5px solid rgba(237,228,210,.34);color:var(--on-dark)}
-
 footer{background:var(--forest-900);color:var(--on-dark-soft);padding:40px 0 30px;font-size:.82rem}
 .verify{display:flex;gap:9px;flex-wrap:wrap;padding-bottom:16px;border-bottom:1px solid rgba(237,228,210,.14)}
 .verify a,.verify span{display:inline-flex;align-items:center;gap:7px;border:1px solid rgba(237,228,210,.2);border-radius:999px;padding:6px 13px;font-size:.77rem;font-weight:700;color:var(--on-dark);text-decoration:none}
@@ -314,36 +308,34 @@ var CATS={
   trust:{n:"承诺与方式",c:"#2A6355"}
 };
 var DATA=[
- {h:"/moving-cost-600k",t:"60 万买在 Cary，每个月养房要多少钱？",a:"地税＋保险＋HOA＋维护约 <b>$852–$1,002/月</b>，不含房贷本息。换 Morrisville 地税每月只差不到 $9。",c:"fee",m:6,u:"2026-12-22",tool:1,qa:1,k:"月账 地税 保险 HOA 维护 escrow 加州 Prop13 全包"},
+ {h:"/moving-cost-600k",t:"60 万买在 Cary，每个月养房要多少钱？",a:"地税＋保险＋HOA＋维护约 <b>$852–$1,002/月</b>，不含房贷本息。换 Morrisville 地税每月只差不到 $9。",c:"fee",m:6,u:"2026-12-22",tool:1,qa:1,k:"月账 地税 保险 HOA 维护 escrow 加州 Prop13 全包 六镇税率"},
  {h:"/commission",t:"经纪人费用怎么算？谁付·不成交·返点",a:"2024-08 起 MLS 不公示佣金，<b>要逐套确认</b>；不成交我不收佣金（以书面协议为准）；不做返点但不评价同行。",c:"fee",m:5,u:"2026-12-20",tool:0,qa:1,k:"佣金 commission 返点 rebate 买方协议 6句 NAR"},
  {h:"/tools/relocation-check",t:"落地成本自测 10 题",a:"按来源地、时间线、预算、付款方式，<b>生成你的落地清单＋预算区间</b>，浏览器本地算。",c:"fee",m:3,u:"2026-12-22",tool:1,qa:0,k:"落地 自测 清单 预算 DDF 诚意金 closing"},
- {h:"/remote-buy",t:"远程买房，行不行？",a:"<b>能。</b>麻烦在看不到真实状况，和说到点就到点的尽调期——截止日下午 5:00，卖家无义务延期。",c:"cross",m:6,u:"2026-12-18",tool:0,qa:1,k:"远程 海外 视频看房 电子签 RON 海牙 委托书 DDF"},
+ {h:"/remote-buy",t:"远程买房，行不行？",a:"<b>能。</b>麻烦在看不到真实状况与说到点就到点的尽调期。2026-07 起先安排尽调费交付，再约验房师进场。",c:"cross",m:7,u:"2026-12-22",tool:0,qa:1,k:"远程 海外 视频看房 电子签 RON 海牙 委托书 DDF Fort Bragg SL2026-54 时差"},
  {h:"/gift-funds",t:"父母汇首付，银行查不查？",a:"<b>会查，但不一定要存满 90 天。</b>看钱从哪来、怎么到、是不是借的；Gift Letter 早准备。",c:"cross",m:5,u:"2026-12-18",tool:0,qa:1,k:"父母 汇款 首付 资金来源 Gift Letter 3520 90天"},
- {h:"/h1b-mortgage",t:"H-1B 没绿卡没信用，能贷款吗？",a:"<b>能。</b>常规走非传统信用，走不通再匹配 Non-QM；DSCR 只用于投资房。",c:"loan",m:6,u:"2026-12-18",tool:0,qa:1,k:"H-1B 签证 绿卡 信用 FICO Non-QM DSCR 贷款 SSN"},
- {h:"/appraisal-gap",t:"估价低了必须自己补现金吗？",a:"补的是<b>首付比例那一块</b>；退出窗口只有尽调期，复议 ROV 通常只有一次。",c:"loan",m:5,u:"2026-12-18",tool:0,qa:1,k:"估价 appraisal 缺口 LTV ROV 复议 comp 首付"},
- {h:"/buy-before-sell",t:"旧房没卖，能先在 Cary 买吗？",a:"<b>能。</b>5(b) 只是披露不是退出权；重叠期现金流要先算上限。",c:"loan",m:5,u:"2026-12-18",tool:0,qa:1,k:"先买后卖 换房 重叠期 2A2-T 2A8-T departing residence"},
+ {h:"/h1b-mortgage",t:"H-1B 没绿卡没信用，能贷款吗？",a:"<b>能。</b>常规走非传统信用（DU 3 项、人工审核 4 项付款证明），走不通再 Non-QM；DSCR 只用于投资房。",c:"loan",m:6,u:"2026-12-18",tool:0,qa:1,k:"H-1B 签证 绿卡 信用 FICO Non-QM DSCR 贷款 SSN 非传统信用 DU"},
+ {h:"/appraisal-gap",t:"估价低了必须自己补现金吗？",a:"补的是<b>差额 × 贷款成数</b>那一块，不是全额差额；退出窗口只有尽调期，ROV 通常一次。",c:"loan",m:5,u:"2026-12-22",tool:0,qa:1,k:"估价 appraisal 缺口 LTV ROV 复议 comp 首付 贷款成数"},
+ {h:"/buy-before-sell",t:"旧房没卖，能先在 Cary 买吗？",a:"<b>能。</b>5(b) 只是披露不是退出权；contingency 须律师起草（<b>2A2-T 已于 2019-07 废止</b>）；重叠期现金流先算上限。",c:"loan",m:6,u:"2026-12-22",tool:0,qa:1,k:"先买后卖 换房 重叠期 2A2-T已废止 律师附加条款 2A8-T departing residence rent-back"},
  {h:"/school-assignment",t:"Cary 地址 = Davis Drive Middle？",a:"<b>不一定。</b>邮寄地址不绑定学校；按门牌＋入学学年＋容量查 WCPSS 官方工具。",c:"school",m:5,u:"2026-12-18",tool:0,qa:1,k:"学区 学校 WCPSS Davis Drive 邮编 27519 容量 GreatSchools"},
  {h:"/tools/rent-vs-buy",t:"以买代租四年对照器",a:"在校租金 vs 买房全周期净成本，<b>含毕业转租与卖出成本</b>，Duke/UNC 家长适用。",c:"school",m:4,u:"2026-12-15",tool:1,qa:0,k:"以买代租 留学生 家长 Duke UNC 四年 租金 对照"},
- {h:"/inspection-repairs",t:"验房漏水、地基裂缝，卖家必须修吗？",a:"<b>不必须。</b>310-T 签字才绑定；要报价不要口头承诺，分诊安全／结构 vs 表面。",c:"school",m:6,u:"2026-12-18",tool:0,qa:1,k:"验房 漏水 地基 裂缝 维修 310-T 4-T 分诊 handyman"},
- {h:"/tax-reassessment",t:"重估那年，房产税会暴涨吗？",a:"<b>估值涨 ≠ 税单同比例涨。</b>估值和税率是两套程序；Wake 2027 重估要留意申诉窗口。",c:"law",m:6,u:"2026-12-18",tool:0,qa:1,k:"重估 revaluation 房产税 税单 Wake 2027 申诉 BOER"},
- {h:"/laws",t:"北卡房产法规追踪",a:"SL 2026-54（2027-04-01 生效）、Wake 重估、Form 2-T 年度修订，<b>倒计时实时算</b>。",c:"law",m:4,u:"2026-12-18",tool:1,qa:0,k:"法规 SL 2026-54 外国买家 军事 50英里 Form 2-T 倒计时"},
+ {h:"/inspection-repairs",t:"验房漏水、地基裂缝，卖家必须修吗？",a:"<b>不必须。</b>310-T 签字才绑定；Form 2-T <b>¶8(m)</b> 要求 good &amp; workmanlike，交割前可复核。",c:"school",m:6,u:"2026-12-18",tool:0,qa:1,k:"验房 漏水 地基 裂缝 维修 310-T 4-T 分诊 handyman 8(m)"},
+ {h:"/tax-reassessment",t:"重估那年，房产税会暴涨吗？",a:"<b>估值涨 ≠ 税单同比例涨。</b>Wake 2027：通知 2 月起寄、计划 4/30 申诉截止，以县里公告为准。",c:"law",m:6,u:"2026-12-22",tool:0,qa:1,k:"重估 revaluation 房产税 税单 Wake 2027 申诉 BOER 4月30日"},
+ {h:"/laws",t:"北卡房产法规追踪",a:"SL 2026-54（2027-04-01 生效）、Wake 重估、Form 2-T 年度修订，<b>倒计时实时算</b>。",c:"law",m:4,u:"2026-12-18",tool:1,qa:0,k:"法规 SL 2026-54 外国买家 军事 50英里 Fort Bragg Form 2-T 倒计时"},
  {h:"/hoa-rental",t:"HOA 能限长租、禁 Airbnb 吗？",a:"<b>能。</b>限制写在 Amendment 里，不在口头承诺里；自住也要先看，以后想租就卡住。",c:"invest",m:5,u:"2026-12-18",tool:0,qa:1,k:"HOA 限租 短租 Airbnb Declaration Amendment 出租比例"},
  {h:"/tools/roi",t:"投资房回报率模拟器",a:"15 vs 30 年月供与现金流、CoC、持有 N 年 IRR，<b>附敏感表</b>，假设可改。",c:"invest",m:4,u:"2026-12-15",tool:1,qa:0,k:"投资 回报率 ROI CoC IRR 现金流 15年 30年 敏感表"},
- {h:"/town-radar",t:"六镇五维对比（2026-11 实测）",a:"可负担／流动性／宜居／社区／通勤，<b>五科一眼看完</b>，逐格标来源与取数日期。",c:"town",m:7,u:"2026-12-19",tool:1,qa:0,k:"六镇 五维 雷达 Cary Apex Raleigh Durham Chapel Hill Morrisville"},
+ {h:"/town-radar",t:"六镇五维对比（2026-11 实测）",a:"可负担／流动性／宜居／社区／通勤，<b>五科一眼看完</b>；六镇税率已补齐，逐格标来源。",c:"town",m:7,u:"2026-12-22",tool:1,qa:0,k:"六镇 五维 雷达 Cary Apex Raleigh Durham Chapel Hill Morrisville 税率"},
  {h:"/menu",t:"点菜式选镇（三画面）",a:"填预算看六镇：<b>好不好买卖／过去涨多少／变松变紧</b>，结论高亮＋静态数字表。",c:"town",m:4,u:"2026-12-19",tool:1,qa:0,k:"点菜 选镇 预算 DOM 库存 售挂比 涨跌 双向轴"},
  {h:"/life",t:"六问安家剧本",a:"不问预算，问<b>周末怎么过、白天吵不吵、邻居靠什么吃饭</b>，40 秒对出最像你的镇。",c:"town",m:3,u:"2026-12-22",tool:1,qa:0,k:"安家剧本 六题 生活方式 白天 夜间 人口 邻居 行业"},
  {h:"/data",t:"三角区数据快照（季度更新）",a:"中位价／库存／DOM，<b>RPR 与 Doorify 双源交叉</b>，口径差异已注明。",c:"town",m:5,u:"2026-12-18",tool:0,qa:0,k:"数据 快照 中位价 库存 DOM 季度 双源 Doorify RPR"},
- {h:"/cases",t:"海外远程怕出问题？六类难单",a:"远程时差／跨境首付／没信用签证／低估价／验房漏水／HOA 限租，<b>难点＋做法＋交付物</b>。",c:"trust",m:5,u:"2026-12-19",tool:0,qa:0,k:"难单 案例 方法 演示 远程 跨境 交付物"},
- {h:"/who",t:"该不该找 Alvin？谁适合、谁不适合",a:"<b>不转手、本人跟到底</b>；工作时间微信 6 小时内回是唯一写死的时限。附不适合客群。",c:"trust",m:5,u:"2026-12-19",tool:0,qa:1,k:"定位 谁适合 不转手 承诺 6小时 工作方式 四大服务"},
+ {h:"/cases",t:"海外远程怕出问题？六类难单",a:"远程时差／跨境首付／没信用签证／低估价／验房漏水／HOA 限租，<b>难点＋做法＋交付物</b>。",c:"trust",m:5,u:"2026-12-22",tool:0,qa:0,k:"难单 案例 方法 演示 远程 跨境 交付物 2A2-T已废止"},
+ {h:"/who",t:"该不该找 Alvin？谁适合、谁不适合",a:"<b>不转手、本人跟到底</b>；工作时间微信 6 小时内回是唯一写死的时限。附不适合客群。",c:"trust",m:5,u:"2026-12-22",tool:0,qa:1,k:"定位 谁适合 不转手 承诺 6小时 工作方式 四大服务"},
  {h:"/terms",t:"数据使用条款与版权",a:"个人参考许可，<b>禁止批量抓取与商用再分发</b>；引用须带来源与日期。",c:"trust",m:2,u:"2026-12-19",tool:0,qa:0,k:"条款 版权 license 引用 抓取 再分发"}
 ];
 var ORDER=["fee","cross","loan","school","law","invest","town","trust"];
 var S={q:"",cats:[],sort:"rel",mins:12,tool:false,qa:false,dense:false,list:false};
 try{var p=new URLSearchParams(location.search).get("cat");if(p&&CATS[p])S.cats=[p];}catch(e){}
-
 function toast(m){var t=$("toast");t.textContent=m;t.classList.add("show");clearTimeout(toast._t);toast._t=setTimeout(function(){t.classList.remove("show");},2200);}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
-
 function buildCats(){
   $("cats").innerHTML=ORDER.map(function(k){
     var n=DATA.filter(function(d){return d.c===k;}).length;

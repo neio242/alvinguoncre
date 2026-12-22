@@ -12,7 +12,7 @@ var DYN={year:String(Y),sy:syLabel(syStart),syNext:syLabel(syStart+1),taxYear:sy
 function fillDyn(){document.querySelectorAll("[data-dyn]").forEach(function(el){var k=el.getAttribute("data-dyn");if(DYN[k]!=null)el.textContent=DYN[k];});}
 fillDyn();
 function injectNav(){
-  var links=[["data.html","数据月报","Data"],["laws.html","法规追踪","Laws"]];
+  var links=[["/data","数据月报","Data"],["/laws","法规追踪","Laws"]];
   var desk=document.querySelector(".nav-links");
   var mob=document.getElementById("mobilePanel");
   var art=document.querySelector(".nav .back");
@@ -32,7 +32,7 @@ function injectNav(){
   });
 }
 injectNav();
-var TRUST={license:"297862",brokerage:"Cary Raleigh Realty",profile:"https://caryraleighrealty.com/agent/alvin-guo",zillow:"https://www.zillow.com/profile/alvin%20ncre",logo:"broker-logo.png"};
+var TRUST={license:"297862",brokerage:"Cary Raleigh Realty",profile:"https://caryraleighrealty.com/agent/alvin-guo",zillow:"https://www.zillow.com/profile/alvin%20ncre",logo:"/broker-logo.png"};
 function trustHTML(){
   return '<div class="trustline" style="margin-top:12px;padding-top:12px;border-top:1px solid rgba(14,58,45,.14);display:flex;gap:16px;flex-wrap:wrap;align-items:center;font-size:.84rem">'
   +'<span style="font-weight:700">NC 执照 '+TRUST.license+'</span>'
@@ -40,12 +40,15 @@ function trustHTML(){
   +'<a href="'+TRUST.zillow+'" target="_blank" rel="noopener" style="font-weight:700">Zillow 客户评价</a>'
   +'</div>';
 }
-document.querySelectorAll(".author,.contact-card,.c-card").forEach(function(box){
+document.querySelectorAll(".author,.contact-card,.c-card,.ccard2").forEach(function(box){
   if(box.querySelector(".trustline"))return;
   box.insertAdjacentHTML("beforeend",trustHTML());
 });
 document.querySelectorAll(".c-row").forEach(function(row){var k=row.querySelector(".k");if(k&&k.textContent.trim()==="执业资格")row.remove();});
-document.querySelectorAll('a[href*="ncrec.gov"]').forEach(function(a){var s=document.createElement("span");s.textContent=a.textContent;a.replaceWith(s);});
+document.querySelectorAll('a[href*="ncrec.gov"]').forEach(function(a){
+  a.setAttribute("target","_blank");a.setAttribute("rel","noopener");
+  if(!a.getAttribute("title"))a.setAttribute("title","在北卡房地产委员会官网核验执照");
+});
 if(location.pathname.indexOf("school-assignment")>-1){
   var eb=document.querySelector(".entrybar");
   if(eb&&!document.getElementById("officialLookup")){eb.insertAdjacentHTML("afterend",
@@ -84,9 +87,14 @@ if(mb&&mp){function closeMenu(){mp.classList.remove("open");mb.setAttribute("ari
   mp.addEventListener("click",function(e){if(e.target.tagName==="A")closeMenu();});
   document.addEventListener("keydown",function(e){if(e.key==="Escape")closeMenu();});
   window.addEventListener("resize",function(){if(window.innerWidth>900)closeMenu();});}
-var spies=document.querySelectorAll("[data-spy]");
-var secs=["audiences","data","first","index","tools","contact"].map(function(id){return document.getElementById(id);}).filter(Boolean);
-function spy(){var y=window.scrollY+120,cur="";secs.forEach(function(s){if(s&&s.offsetTop<=y)cur=s.id;});spies.forEach(function(a){a.classList.toggle("active",a.getAttribute("href")==="#"+cur);});}
+var spies=[].slice.call(document.querySelectorAll("[data-spy]"));
+var secs=spies.map(function(a){var h=a.getAttribute("href")||"";return h.charAt(0)==="#"?document.getElementById(h.slice(1)):null;});
+function spy(){
+  var navh=parseInt(getComputedStyle(document.documentElement).getPropertyValue("--nav-h"),10)||64;
+  var y=window.scrollY+navh+60,cur=-1;
+  secs.forEach(function(s,i){if(s&&s.getBoundingClientRect().top+window.scrollY<=y)cur=i;});
+  spies.forEach(function(a,i){a.classList.toggle("active",i===cur);});
+}
 var art2=document.getElementById("heroArt"),toTop=document.getElementById("toTop"),prog=document.getElementById("prog"),ticking=false;
 function onScroll(){if(ticking)return;ticking=true;requestAnimationFrame(function(){var y=window.scrollY;if(art2&&!reduced&&y<900)art2.style.transform="translate3d(0,"+(y*0.06)+"px,0)";if(toTop)toTop.classList.toggle("show",y>600);if(prog){var h=document.documentElement,max=h.scrollHeight-h.clientHeight;prog.style.width=(max>0?(y/max)*100:0)+"%";}spy();ticking=false;});}
 window.addEventListener("scroll",onScroll,{passive:true});onScroll();
@@ -99,5 +107,4 @@ setRow("brokerage",bro,"cBrokerage");
 var brEl=document.getElementById("cBrokerage");if(brEl)brEl.innerHTML='<a href="'+TRUST.profile+'" target="_blank" rel="noopener">'+bro+'</a>';
 var al=document.getElementById("aLicense");if(al)al.textContent=" 执照号 "+lic+"。";
 var ab=document.getElementById("aBrokerage");if(ab)ab.innerHTML=' 经纪公司：<a href="'+TRUST.profile+'" target="_blank" rel="noopener">'+bro+'</a>。';
-try{document.querySelectorAll('a[href*="ncrec.gov"]').forEach(function(a){var s=document.createElement("span");s.textContent=a.textContent;a.replaceWith(s);});}catch(e){}
 })();

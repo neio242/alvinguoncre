@@ -4,108 +4,233 @@
 <script>document.documentElement.classList.add('js');</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>银行估价比成交价低几万美元，必须自己补现金吗？| Alvin Guo</title>
-<meta name="description" content="不一定。Form 2-T 没有自动估价 contingency；补的是首付比例那块缺口，不是全额差价。含 LTV 缺口实时计算器、ROV 一次机会、DD 截止日唯一退出窗口、带链接来源。">
+<title>银行估价比成交价低，必须自己掏现金补差价吗？缺口＝差额×贷款成数 | Alvin Guo</title>
+<meta name="description" content="不必须补全额。银行按成交价与估价较低者算 LTV，额外现金＝差额×贷款成数（1−首付%）。附实时缺口计算器、ROV 一次机会、以及退出窗口只有尽调期（截止日下午5:00）。市场数据与数据快照同口径。">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://alvinguonc.com/appraisal-gap">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 26 24%27%3E%3Cpath d=%27M13 2 24 21H2Z%27 fill=%27none%27 stroke=%27%234F7059%27 stroke-width=%272.4%27 stroke-linejoin=%27round%27/%3E%3Ccircle cx=%2713%27 cy=%2714%27 r=%273%27 fill=%27%23D98E73%27/%3E%3C/svg%3E">
-<meta property="og:title" content="银行估价比成交价低几万美元，必须自己补现金吗？">
-<meta property="og:description" content="不一定；补的是首付比例那块缺口。退出窗口只有 DD 期。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 26 24%27%3E%3Cpath d=%27M13 2 24 21H2Z%27 fill=%27none%27 stroke=%27%234E8A6E%27 stroke-width=%272.4%27 stroke-linejoin=%27round%27/%3E%3Ccircle cx=%2713%27 cy=%2714%27 r=%273%27 fill=%27%23D99A2B%27/%3E%3C/svg%3E">
+<meta property="og:title" content="银行估价比成交价低，必须自己补现金吗？">
+<meta property="og:description" content="额外现金＝差额×贷款成数，不是全额差额。退出窗口只有尽调期。">
 <meta property="og:type" content="article">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600;800&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600;800&family=Noto+Sans+SC:wght@400;500;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 <script>const SITE={name:"Alvin Guo",license:"297862",brokerage:"Cary Raleigh Realty",wechat:"neio24",phone:"919-904-3912",email:"alvin.ncre@gmail.com"};</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://alvinguonc.com/"},{"@type":"ListItem","position":2,"name":"低估价","item":"https://alvinguonc.com/appraisal-gap"}]}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"估价低了，卖家必须降价吗？","acceptedAnswer":{"@type":"Answer","text":"不必须。除非合同有条款要求，降价是谈判不是义务。"}},{"@type":"Question","name":"我可以让银行重新估一次吗？","acceptedAnswer":{"@type":"Answer","text":"可以走 ROV，但每个 appraisal 最多一次，是否改值由估价师和贷款机构决定；不是换人重抽。"}},{"@type":"Question","name":"不想补差价，DD 期还没过可以直接走吗？","acceptedAnswer":{"@type":"Answer","text":"可以。DD 期内书面通知终止，earnest money 退、DD fee 不退；最后一天 5:01 p.m. 通知也算晚。"}},{"@type":"Question","name":"DD 期过了才发现估价低还有办法吗？","acceptedAnswer":{"@type":"Answer","text":"法律上已无无条件退出权；走人代价是 earnest money 加 DD fee，谈判地位也弱。估价报告要尽早拿。"}}]}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"北卡买房，银行估价比我的成交价低了几万美元，我必须自己掏现金补差价吗？","datePublished":"2026-12-15","dateModified":"2026-12-16","author":{"@type":"Person","@id":"https://alvinguonc.com/who#alvin","name":"Alvin Guo","url":"https://alvinguonc.com/"},"publisher":{"@type":"RealEstateAgent","@id":"https://alvinguonc.com/who#alvin","name":"Alvin Guo","url":"https://alvinguonc.com/"},"mainEntityOfPage":"https://alvinguonc.com/appraisal-gap"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://alvinguonc.com/"},{"@type":"ListItem","position":2,"name":"估价低了怎么办","item":"https://alvinguonc.com/appraisal-gap"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"北卡买房，银行估价比我的成交价低了几万美元，我必须自己掏现金补差价吗？","datePublished":"2026-12-16","dateModified":"2026-12-22","author":{"@id":"https://alvinguonc.com/who#alvin"},"publisher":{"@id":"https://alvinguonc.com/who#alvin"},"mainEntityOfPage":"https://alvinguonc.com/appraisal-gap"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"估价低了，我要补的是全额差额吗？","acceptedAnswer":{"@type":"Answer","text":"不是。银行按成交价与估价较低者算 LTV，所以额外现金约等于差额乘以贷款成数（1 减首付比例）。例如差额 25000、首付 20%（贷款成数 80%），额外现金约 20000。首付比例越高，缺口越小。"}},{"@type":"Question","name":"卖家必须降价吗？","acceptedAnswer":{"@type":"Answer","text":"不必须。除非合同有条款要求，降价是谈判不是义务。卖家可以不降，然后看你还愿不愿意补现金。"}},{"@type":"Question","name":"可以申请重新估价吗？","acceptedAnswer":{"@type":"Answer","text":"可以走 Reconsideration of Value（ROV），但每个 appraisal 通常最多一次，是否改值由估价师与贷款机构决定。ROV 不是换估价师重抽一次，而是让现有报告被复核。"}},{"@type":"Question","name":"估价低了能在尽调期内退出吗？","acceptedAnswer":{"@type":"Answer","text":"可以。尽调期内书面通知终止，诚意金通常退、尽调费不退。截止日是约定日期下午 5:00，晚一分钟也算过期；期后再退出通常构成买家违约。"}}]}</script>
+<style>
+:root{--pine-950:#0F332C;--pine-900:#16443B;--pine-700:#2A6355;--moss:#4E8A6E;--amber:#D99A2B;--amber-deep:#A8761F;--clay:#C05F3C;--teal:#2E8C93;--indigo:#3D5A8A;
+--bg:#EFE7D5;--surface:#F7F1E3;--inset:#E6DCC6;--line:#D8C9AC;--line-soft:#E2D6BC;--ink:#22322C;--soft:#5A6A62;--on-dark:#EDE4D2;--on-dark-soft:#A9BFB2;
+--serif:"Noto Serif SC",serif;--sans:"Noto Sans SC",system-ui,sans-serif}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink)}
+::-webkit-scrollbar{width:12px;height:10px}
+::-webkit-scrollbar-track{background:var(--inset)}
+::-webkit-scrollbar-thumb{background:#C4B08A;border-radius:8px;border:3px solid var(--inset)}
+::-webkit-scrollbar-thumb:hover{background:var(--amber-deep)}
+section[id],h2[id]{scroll-margin-top:calc(var(--nav-h) + 22px)}
+.bwrap{max-width:900px;margin:0 auto;padding:0 22px}
+.bhero{padding:calc(var(--nav-h) + 56px) 0 40px;background:linear-gradient(158deg,var(--pine-950),var(--pine-900) 52%,#1B4E43);color:var(--on-dark);position:relative;overflow:clip}
+.bhero::before{content:"";position:absolute;inset:0;opacity:.45;background:radial-gradient(660px 320px at 10% 0%,rgba(217,154,43,.22),transparent 62%),radial-gradient(560px 300px at 92% 100%,rgba(46,140,147,.22),transparent 62%)}
+.bhero .bwrap{position:relative}
+.crumb2{font-size:.78rem;color:var(--on-dark-soft);margin:0 0 12px}
+.crumb2 a{color:#C9D6CE}
+.bhero h1{font-family:var(--serif);font-size:clamp(1.7rem,4.2vw,2.5rem);font-weight:800;line-height:1.32;margin:0 0 14px}
+.bhero .direct{font-size:1rem;line-height:1.95;color:var(--on-dark-soft);margin:0;max-width:46em}
+.bhero .direct b{color:var(--amber)}
+.bmeta{display:flex;gap:14px;flex-wrap:wrap;font-size:.78rem;color:var(--on-dark-soft);margin:18px 0 0}
+.bmeta b{color:var(--on-dark)}
+.bbody{padding:38px 0 60px}
+.bbody h2{font-family:var(--serif);font-size:clamp(1.25rem,3vw,1.6rem);font-weight:800;color:var(--pine-950);margin:38px 0 10px;line-height:1.4}
+.bbody h2:first-of-type{margin-top:4px}
+.bbody p{font-size:.96rem;line-height:1.95;color:#33423B;margin:10px 0}
+.bbody ul{margin:10px 0 10px 22px;font-size:.95rem;line-height:1.95;color:#33423B}
+.bbody li{margin:7px 0}
+.bbody a{color:var(--pine-700);font-weight:700;text-decoration:none;border-bottom:1.5px solid rgba(217,154,43,.55)}
+.bbody a:hover{color:var(--amber-deep)}
+strong{color:var(--pine-950);font-weight:800}
+.calc2{background:var(--surface);border:1px solid var(--line-soft);border-top:5px solid var(--amber);border-radius:18px;padding:24px;margin:18px 0;box-shadow:0 8px 22px rgba(15,51,44,.07)}
+.calc2 h3{font-family:var(--serif);font-size:1.1rem;color:var(--pine-950);margin:0 0 4px}
+.calc2 .hint{font-size:.82rem;color:var(--soft);margin:0 0 16px}
+.cgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.cf2{display:flex;flex-direction:column;gap:5px}
+.cf2 label{font-size:.8rem;font-weight:800;color:var(--pine-950)}
+.cf2 input{border:1.5px solid var(--line);border-radius:11px;padding:10px 12px;font-size:.95rem;font-family:var(--sans);color:var(--ink);background:#fff;outline:none;font-variant-numeric:tabular-nums}
+.cf2 input:focus{border-color:var(--moss);box-shadow:0 0 0 3px rgba(78,138,110,.18)}
+.outs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0 0}
+.obox{background:var(--inset);border:1px solid var(--line-soft);border-radius:13px;padding:14px 15px}
+.obox.hi{background:rgba(192,95,60,.10);border-color:rgba(192,95,60,.35)}
+.obox .n{font-family:var(--serif);font-size:1.45rem;font-weight:800;color:var(--pine-950);line-height:1.1}
+.obox.hi .n{color:var(--clay)}
+.obox .l{font-size:.75rem;color:var(--soft);margin-top:5px;line-height:1.5}
+.formula{font-size:.86rem;color:#33423B;background:rgba(46,140,147,.10);border:1px solid rgba(46,140,147,.3);border-radius:11px;padding:12px 14px;margin:14px 0 0;line-height:1.9}
+.formula b{color:var(--teal)}
+.cacts{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 0}
+.cacts button{border:1.5px solid var(--moss);background:rgba(78,138,110,.10);color:var(--pine-700);border-radius:999px;padding:9px 18px;font-size:.84rem;font-weight:800;cursor:pointer;font-family:var(--sans)}
+.cacts button:hover{background:rgba(78,138,110,.2)}
+.cacts button.solid{background:linear-gradient(120deg,var(--pine-900),var(--pine-700));color:var(--on-dark);border:none}
+.warn2{background:rgba(192,95,60,.09);border:1px solid rgba(192,95,60,.32);border-left:5px solid var(--clay);border-radius:13px;padding:15px 17px;margin:16px 0;font-size:.9rem;line-height:1.9;color:#5A2E20}
+.warn2 b{color:var(--clay)}
+.note2{background:rgba(217,154,43,.11);border:1px solid rgba(168,118,31,.32);border-left:5px solid var(--amber-deep);border-radius:13px;padding:15px 17px;margin:16px 0;font-size:.9rem;line-height:1.9;color:#4A3B22}
+.note2 b{color:#7A5518}
+.tbl2{width:100%;border-collapse:collapse;font-size:.86rem;background:var(--surface);border:1px solid var(--line-soft);border-radius:13px;overflow:hidden;margin:16px 0}
+.tbl2 th{background:var(--pine-950);color:var(--on-dark);padding:11px 12px;text-align:left;font-size:.76rem}
+.tbl2 td{padding:10px 12px;border-bottom:1px solid var(--line-soft);vertical-align:top;color:#33423B}
+.tbl2 tr:last-child td{border-bottom:none}
+.tbl2 td:first-child{font-weight:800;color:var(--pine-950);white-space:nowrap}
+.tbl2 td.num{font-family:var(--serif);font-weight:800;text-align:right;white-space:nowrap}
+.srcs2{background:var(--inset);border-radius:14px;padding:16px 18px;font-size:.82rem;line-height:1.95;color:var(--soft);margin:20px 0}
+.srcs2 b{color:var(--pine-950)}
+.srcs2 ul{margin:8px 0 0;padding-left:20px}
+.srcs2 li{margin:6px 0}
+.rise{transition:opacity .55s ease,transform .55s ease}
+.js .rise{opacity:0;transform:translateY(16px)}
+.js .rise.in{opacity:1;transform:none}
+@media (max-width:720px){.cgrid,.outs{grid-template-columns:1fr}.bbody{padding:28px 0 48px}.bwrap{padding:0 16px}.tscroll{overflow-x:auto}.tscroll table{min-width:520px}}
+@media (prefers-reduced-motion:reduce){.js .rise{opacity:1;transform:none}}
+</style>
 </head>
 <body>
 <div id="prog"></div>
-<header><nav class="nav" aria-label="主导航"><a class="brand" href="/"><svg width="26" height="24" viewBox="0 0 26 24" aria-hidden="true"><path d="M13 2 24 21H2Z" fill="none" stroke="#F2B33D" stroke-width="2.2" stroke-linejoin="round"/><circle cx="13" cy="14" r="3" fill="#E4572E"/></svg>三角区 · Alvin Guo</a><a class="back" href="/">← 回首页</a><a class="nav-cta" href="#contact">免费 15 分钟</a></nav></header>
+<header><nav class="nav" aria-label="主导航">
+<a class="brand" href="/"><svg width="26" height="24" viewBox="0 0 26 24" aria-hidden="true"><path d="M13 2 24 21H2Z" fill="none" stroke="#D99A2B" stroke-width="2.2" stroke-linejoin="round"/><circle cx="13" cy="14" r="3" fill="#C05F3C"/></svg>三角区 · Alvin Guo</a>
+<div class="nav-links"><a href="/h1b-mortgage">H-1B 贷款</a><a href="/data">数据快照</a><a href="/buy-before-sell">先买后卖</a><a href="/articles">文章目录</a><a class="nav-cta" href="#contact">免费 15 分钟</a></div>
+<button id="menuBtn" aria-expanded="false" aria-controls="mobilePanel">菜单 ☰</button>
+</nav></header>
+<div id="mobilePanel"><a href="/h1b-mortgage">H-1B 贷款</a><a href="/data">数据快照</a><a href="/buy-before-sell">先买后卖</a><a href="/articles">文章目录</a><a href="#contact">免费 15 分钟 →</a></div>
 
-<section class="hero article"><div class="wrap narrow">
-<p class="crumb"><a href="/">首页</a> ／ 贷款 ／ 低估价</p>
-<h1>北卡买房，银行估价比我的成交价低了几万美元，我必须自己掏现金补差价吗？</h1>
-<p class="direct">不一定，但先别想着"估低了就能走"。北卡标准合同 <strong>Form 2-T 没有自动的贷款或估价 contingency</strong>，估价低不会让合同自动作废。你的退出窗口只有一个：<strong>Due Diligence 截止日之前书面通知</strong>。过了那个点，局面完全不一样。</p>
-<p class="src" lang="en" style="margin-top:10px">EN summary: A low appraisal does not void an NC Form 2-T contract. Lenders use the lower of price or appraised value for LTV, so your extra cash is the down-payment-share of the gap, not the full gap. You may request one reconsideration of value (ROV). Your only no-reason exit is written notice before the due-diligence deadline (5:00 PM); after it, walking away is typically buyer breach.</p>
-<div class="meta"><span>作者 <b>Alvin Guo · NC 持牌经纪人</b></span><span>更新 <b>2026-12-16</b></span><span>阅读 <b>约 5 分钟</b></span></div>
+<section class="bhero"><div class="bwrap">
+<p class="crumb2"><a href="/">首页</a> ／ 贷款与估价 ／ 估价低了怎么办</p>
+<h1>银行估价比我的成交价低了几万美元，我必须自己掏现金补差价吗？</h1>
+<p class="direct"><b>不必须补全额。</b>银行按成交价与估价<b>较低者</b>算 LTV，所以你多掏的约等于<b>差额 × 贷款成数（1 − 首付%）</b>。真正硬的限制不是钱，是时间：<b>无条件退出窗口只有尽调期</b>，截止日下午 5:00。</p>
+<div class="bmeta"><span>作者 <b>Alvin Guo · NC 执照 297862</b></span><span>更新 <b>2026-12-22</b></span><span>阅读 <b>约 5 分钟</b></span></div>
 </div></section>
 
-<article><div class="wrap narrow">
-<h2 class="rv">先算清楚银行少贷了多少，别把估价差额全当现金缺口</h2>
-<p class="rv">银行算 LTV 用的是<strong>成交价和估价里较低的那个</strong>。估价低了 $25,000，不代表你要多掏 $25,000——你多掏的是<strong>首付比例对应的那一块缺口</strong>。下面计算器改数字实时跳。</p>
-<div class="calc rv">
-<div class="frow">
-<div><label for="apPrice">成交价（美元）</label><input id="apPrice" type="number" value="500000" step="5000" min="0"></div>
-<div><label for="apAppr">银行估价（美元）</label><input id="apAppr" type="number" value="475000" step="5000" min="0"></div>
-<div><label for="apDown">首付比例（%）</label><input id="apDown" type="number" value="20" step="1" min="0" max="100"></div>
+<div class="bbody"><div class="bwrap">
+
+<h2 id="math">先算清楚银行少贷了多少，别把估价差额全当现金缺口</h2>
+<p>银行算 LTV 用的是<strong>成交价和估价里较低的那个</strong>。估价低了 $25,000，不代表你要多掏 $25,000——你多掏的是<strong>差额乘以贷款成数</strong>那一块。首付比例越高（贷款成数越低），缺口越小；低首付产品的缺口更接近全额差额。下面计算器改数字实时跳。</p>
+
+<div class="calc2 rise" id="calc">
+<h3>额外现金缺口计算器</h3>
+<p class="hint">默认：成交价 50 万、估价 47.5 万、首付 20%。三个数都能改。</p>
+<div class="cgrid">
+<div class="cf2"><label for="price">成交价（美元）</label><input id="price" type="number" value="500000" step="5000" min="0"></div>
+<div class="cf2"><label for="appr">银行估价（美元）</label><input id="appr" type="number" value="475000" step="5000" min="0"></div>
+<div class="cf2"><label for="down">首付比例（%）</label><input id="down" type="number" value="20" step="1" min="0" max="100"></div>
 </div>
-<div class="out">
-<div><p class="n" id="apLoanP">—</p><p class="l">按成交价可贷</p></div>
-<div><p class="n" id="apLoanA">—</p><p class="l">按估价可贷</p></div>
-<div><p class="n" id="apGap">—</p><p class="l">额外现金缺口</p></div>
+<div class="outs">
+<div class="obox"><p class="n" id="oByPrice">—</p><p class="l">按成交价可贷</p></div>
+<div class="obox"><p class="n" id="oByAppr">—</p><p class="l">按估价可贷<br>银行取较低者</p></div>
+<div class="obox hi"><p class="n" id="oGap">—</p><p class="l">额外现金缺口</p></div>
 </div>
-<p class="src" style="margin-top:10px">首付比例越高缺口越小；低首付产品缺口更接近全额差额。这就是谈判桌上要解决的数：卖家降价、双方分摊、卖家出 closing credit、或你自己补。</p>
-</div>
-
-<h2 class="rv">拿到报告先翻 Comparable Sales，看有没有硬伤</h2>
-<p class="rv">低估价有两种：真估低了，和"你觉得低但报告没毛病"。能申请 <strong>Reconsideration of Value（ROV）</strong>的理由通常是事实性错误：面积记错、卧室数不对、影响价值的特征漏了、用了不合适的可比成交。Fannie Mae 要求贷款机构有 borrower-initiated ROV 流程，但<strong>每个 appraisal 最多一次</strong>，改不改由估价师和贷款机构决定，不保证更高。ROV 值得试，但它是"让报告别带着明显错误进 underwriter"的机会，不是翻盘工具。</p>
-
-<h2 class="rv">谈判筹码看市场，不看情绪</h2>
-<p class="rv">2026 年 Wake County 整体往平衡走：库存同比 +20.9%、months of supply 约 4.4、sale-to-list 98–99%、中位 DOM 46 天。但 Cary、Apex、Holly Springs 这些 western Wake 好学区地段，好房子仍可能多 offer——<strong>同一个县里可以同时经历两种市场</strong>。买方市场区域你手里有牌，可谈降价/分摊/credit；卖方市场地段卖家不会因一个低估价自动让价，更多是"补现金 vs 走人"之间算账。<strong>过了 DD 期再拿低估价说事，谈判杠杆很弱</strong>，因为法律上你已无无条件退出权。</p>
-
-<h2 class="rv">最重要的日期只有 Due Diligence 截止日</h2>
-<p class="rv">Form 2-T 的设计：估价是你的作业，DD period 是处理作业结果的窗口。期内可以任何理由或不用理由书面终止，<strong>earnest money 退、DD fee 不退</strong>；期后再因低估价走人一般视为买家违约，卖家可留 earnest money 和 DD fee。想加估价保护条款，<strong>必须在签 offer 之前写进去</strong>；NC REALTORS 的立场是复杂估价附加条款应由律师起草，不是经纪人在空白处写两句就管用。</p>
-
-<h2 class="rv">常见问题</h2>
-<div class="faq rv">
-<div class="faq-item"><button class="faq-q" aria-expanded="false">估价低了，卖家必须降价吗？<span class="ic">＋</span></button><div class="faq-a"><div><p>不必须。除非合同有条款要求，降价是谈判不是义务。卖家可以不降，然后看你还愿不愿意补现金。</p></div></div></div>
-<div class="faq-item"><button class="faq-q" aria-expanded="false">我可以让银行重新估一次吗？<span class="ic">＋</span></button><div class="faq-a"><div><p>可以走 ROV，但每个 appraisal 最多一次，是否改值由估价师和贷款机构决定。ROV 不是"换估价师重抽一次"，是让现有报告被复核。</p></div></div></div>
-<div class="faq-item"><button class="faq-q" aria-expanded="false">不想补差价，DD 期还没过可以直接走吗？<span class="ic">＋</span></button><div class="faq-a"><div><p>可以。DD 期内书面通知终止，earnest money 退、DD fee 不退。这是北卡合同给你的窗口，但有截止时间：最后一天 5:01 p.m. 通知也算晚。</p></div></div></div>
-<div class="faq-item"><button class="faq-q" aria-expanded="false">DD 期过了才发现估价低还有办法吗？<span class="ic">＋</span></button><div class="faq-a"><div><p>法律上已无无条件退出权。这时走人代价是 earnest money 加 DD fee，谈判地位也弱很多。所以估价报告要尽早拿到，别等 DD 最后两天才看到。</p></div></div></div>
+<p class="formula" id="fLine">—</p>
+<div class="cacts"><button class="solid" type="button" id="copyCalc">复制这份测算</button><button type="button" id="resetCalc">回到默认</button></div>
 </div>
 
-<h2 class="rv">来源（带链接，可自行复核）</h2>
-<ul class="rv src">
-<li>Form 2-T ¶4(a) 无贷款/估价 contingency、DD 期内可无条件书面终止、期后退出通常构成违约：<a href="https://www.ncrealtors.org/" rel="noopener">NC REALTORS</a>（2025-07 版；2026-07-01 修订调整 DD fee 支付时间，基本结构未变；以你签署版本为准）</li>
+<p>这就是谈判桌上要解决的数：卖家降价、双方分摊、卖家出 closing credit、或你自己补。相关贷款路径见<a href="/h1b-mortgage">H-1B 与薄信用怎么贷</a>。</p>
+
+<h2 id="rov">拿到报告先翻 Comparable Sales，看有没有硬伤</h2>
+<p>低估价有两种：真估低了，和"你觉得低但报告没毛病"。能申请 <strong>Reconsideration of Value（ROV）</strong> 的理由通常是事实性错误：面积记错、卧室数不对、影响价值的特征漏了、用了不合适的可比成交。Fannie Mae 要求贷款机构有 borrower-initiated ROV 流程，但<strong>每个 appraisal 通常最多一次</strong>，改不改由估价师和贷款机构决定，不保证更高。ROV 值得试，但它是"让报告别带着明显错误进 underwriter"的机会，不是翻盘工具。</p>
+
+<h2 id="market">谈判筹码看市场，不看情绪</h2>
+<p>2026 年 Wake County 整体往平衡走。以下数字与<a href="/data">数据快照</a><strong>同口径同核对日</strong>，不再另用一套：</p>
+<div class="tscroll"><table class="tbl2">
+<tr><th>指标</th><th>数值</th><th>口径与来源</th></tr>
+<tr><td>活跃房源</td><td class="num">5,476</td><td>2026-10 · 同比 +7.5% · Redfin／Triangle MLS</td></tr>
+<tr><td>Months of supply</td><td class="num">3.9 月</td><td>2026-10 · 平衡区间 · Redfin／Triangle MLS</td></tr>
+<tr><td>中位 DOM</td><td class="num">53 天</td><td>2026-10 · Redfin</td></tr>
+<tr><td>中位 DOM</td><td class="num">56 天</td><td>2026-11 · 去年同期 48 天 · Redfin</td></tr>
+<tr><td>成交中位价</td><td class="num">$453,481</td><td>2026-11 · 同比 −5.3% · Redfin 三个月滚动</td></tr>
+</table></div>
+<p class="src" style="font-size:.82rem;color:var(--soft)">以上核对 2026-12-17。镇级售挂比另按 RPR 2026-11 单月口径：Cary 98.4%、Apex 98.1%、Raleigh 97.3%、Durham 97.5%、Chapel Hill 96.4%（取数 2026-12-16）。<strong>县均值与镇级单月不是同一口径，别混在一句话里。</strong></p>
+
+<div class="note2"><b>同一个县里可以同时经历两种市场。</b>Cary、Apex、Holly Springs 这些 western Wake 好学区地段，好房子仍可能多 offer。买方市场区域你手里有牌，可谈降价／分摊／credit；卖方市场地段卖家不会因一个低估价自动让价，更多是"补现金 vs 走人"之间算账。<strong>过了尽调期再拿低估价说事，谈判杠杆很弱</strong>，因为法律上你已无无条件退出权。想按镇看紧松，用<a href="/menu">点菜式选镇</a>。</div>
+
+<h2 id="deadline">最重要的日期只有尽调截止日</h2>
+<p>Form 2-T 的设计：估价是你的作业，尽调期是处理作业结果的窗口。期内可以任何理由或不用理由书面终止，<strong>诚意金退、尽调费不退</strong>；期后再因低估价走人一般视为买家违约，卖家可留诚意金和尽调费。想加估价保护条款，<strong>必须在签 offer 之前写进去</strong>；复杂估价附加条款应由北卡执业律师起草，不是经纪人在空白处写两句就管用。费用与协议怎么写见<a href="/commission">经纪人费用怎么算</a>。</p>
+
+<div class="warn2"><b>截止是下午 5:00，不是 5:01。</b>合同写明"时间至关重要"，晚一分钟也算过期，卖家没有义务延期。远程或跨时区买家换算见<a href="/remote-buy">远程买房</a>里的实时换算器。估价报告要尽早拿到，别等尽调最后两天才看到。</div>
+
+<h2>常见问题</h2>
+<div class="faq">
+<div class="faq-item"><button class="faq-q" aria-expanded="false">我要补的是全额差额吗？<span class="ic">＋</span></button><div class="faq-a"><div><p>不是。额外现金约等于差额 × 贷款成数（1 − 首付%）。差额 25,000、首付 20% 时约 20,000。首付越高缺口越小。</p></div></div></div>
+<div class="faq-item"><button class="faq-q" aria-expanded="false">卖家必须降价吗？<span class="ic">＋</span></button><div class="faq-a"><div><p>不必须。除非合同有条款要求，降价是谈判不是义务。卖家可以不降，然后看你还愿不愿意补现金。</p></div></div></div>
+<div class="faq-item"><button class="faq-q" aria-expanded="false">能申请重新估价吗？<span class="ic">＋</span></button><div class="faq-a"><div><p>可以走 ROV，但每个 appraisal 通常最多一次，是否改值由估价师和贷款机构决定。ROV 不是换估价师重抽一次，是让现有报告被复核。</p></div></div></div>
+<div class="faq-item"><button class="faq-q" aria-expanded="false">尽调期内能退出吗？<span class="ic">＋</span></button><div class="faq-a"><div><p>可以。期内书面通知终止，诚意金退、尽调费不退。截止是约定日期下午 5:00，晚一分钟也算晚。</p></div></div></div>
+<div class="faq-item"><button class="faq-q" aria-expanded="false">过了尽调期才发现估价低怎么办？<span class="ic">＋</span></button><div class="faq-a"><div><p>法律上已无无条件退出权。这时走人代价是诚意金加尽调费，谈判地位也弱很多。所以估价报告要尽早拿到。</p></div></div></div>
+</div>
+
+<div class="srcs2">
+<b>来源（带链接，可自行复核）</b>
+<ul>
+<li>Form 2-T：无贷款／估价 contingency、尽调期内可无条件书面终止、期后退出通常构成违约；2026-07-01 修订调整尽调费交付与实体进入：<a href="https://www.ncrealtors.org/legal-ethics/forms-contracts/document-library/" rel="noopener">NC REALTORS 表单库</a>（以你签署版本为准）</li>
+<li>尽调费何时可退：<a href="https://bulletins.ncrec.gov/due-diligence-fees-when-are-they-refunded/" rel="noopener">NCREC Bulletin</a></li>
 <li>LTV 按成交价或估价较低者；borrower-initiated ROV 每个 appraisal 最多一次：<a href="https://selling-guide.fanniemae.com/" rel="noopener">Fannie Mae Selling Guide</a></li>
-<li>2026 Wake 市场库存 +20.9%、supply 约 4.4、sale-to-list 98–99%、中位 DOM 46：<a href="https://www.redfin.com/county/2098/NC/Wake-County/housing-market" rel="noopener">Redfin Wake County</a></li>
+<li>Wake County 2026-10 活跃 5,476／+7.5%／DOM 53／3.9 月；2026-11 DOM 56、中位价 $453,481／−5.3%：<a href="https://www.redfin.com/county/2098/NC/Wake-County/housing-market" rel="noopener">Redfin · Wake County</a>，核对 2026-12-17，台账见<a href="/data">数据快照</a></li>
+<li>镇级售挂比（2026-11 单月）：RPR Neighborhood + Market Activity（会员工具，取数 2026-12-16）</li>
 </ul>
-<p class="src rv">数字核对日期：2026-12-16。以上为一般性信息不是法律意见；低估价后怎么走取决于你的合同版本、DD 截止日、贷款产品与那套房当下真实供需；涉及估价附加条款或 DD 期后退出，找北卡房地产律师看合同。</p>
+数字核对日期：2026-12-22。以上为一般性信息，不是法律意见；低估价后怎么走取决于你的合同版本、尽调截止日、贷款产品与那套房当下真实供需。涉及估价附加条款或尽调期后退出，找北卡房地产律师看合同。
+</div>
 
-<div class="author rv"><div class="avatar">AG</div><div><h3>Alvin Guo · 北卡三角区中文房地产经纪人</h3><p>自住房 · 投资房 · 商业租赁。NC 执照 297862。<span id="aLicense"></span><span id="aBrokerage"></span></p><div class="tags"><span class="tag">全程中文</span><span class="tag">贷款与估价</span><span class="tag">数据带来源</span></div></div></div>
-<div class="contact-card rv" id="contact"><h3>找到我</h3><div class="ct-grid">
-<figure><img src="wechat-qr.png" alt="Alvin Guo 个人微信二维码" onerror="this.parentElement.style.display='none'"><figcaption>扫码加个人微信</figcaption></figure>
-<figure><img src="gzh-qr.png" alt="微信公众号 北卡房产与生活 二维码" onerror="this.parentElement.style.display='none'"><figcaption>公众号：北卡房产与生活</figcaption></figure>
-<div class="ct-rows">
-<div class="c-row"><span class="k">微信号</span><span class="v">neio24 <button class="copybtn" data-copy="neio24">复制</button></span></div>
+<div class="author"><div class="avatar">AG</div><div><h3>Alvin Guo · 北卡三角区中文房地产经纪人</h3><p>自住房 · 投资房 · 商业租赁。NC 执照 297862。<span id="aLicense"></span><span id="aBrokerage"></span></p><div class="tags"><span class="tag">全程中文</span><span class="tag">不转手</span><span class="tag">数字带出处</span></div></div></div>
+
+<div class="contact-card" id="contact"><h3>找到我</h3><div class="ct-rows">
+<div class="c-row"><span class="k">微信</span><span class="v">neio24 <button class="copybtn" data-copy="neio24">复制</button></span></div>
 <div class="c-row"><span class="k">手机 / 短信</span><span class="v">919-904-3912 <button class="copybtn" data-copy="919-904-3912">复制</button></span></div>
-<div class="c-row"><span class="k">没接电话？</span><span class="v">请留短信，我看到就回</span></div>
-<div class="c-row"><span class="k">公众号</span><span class="v">北卡房产与生活</span></div>
 <div class="c-row"><span class="k">邮箱</span><span class="v">alvin.ncre@gmail.com <button class="copybtn" data-copy="alvin.ncre@gmail.com">复制</button></span></div>
-</div></div></div>
-<div class="cta-band rv"><div><h3>把估价报告发我，先聊 15 分钟。</h3><p>免费，不推销。我帮你看 Comparable Sales 有没有硬伤、缺口怎么谈。</p></div><div style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn pine" href="mailto:alvin.ncre@gmail.com?subject=%E4%BD%8E%E4%BC%B0%E4%BB%B7%E5%92%A8%E8%AF%A2">预约通话 →</a><button class="btn line" data-copy="neio24">复制微信号</button></div></div>
-<div class="related rv"><a href="remote-buy">远程买房，行不行？<span>DD 期与 DDF 同一套时间逻辑</span></a><a href="buy-before-sell">旧房没卖能先买吗？<span>5(b) 只是披露不是退出权</span></a></div>
-</div></article>
-<footer><div class="wrap narrow"><p>© <span data-dyn="year">2026</span> Alvin Guo · Cary Raleigh Realty。本页为一般性信息，不构成法律或贷款意见；以你的合同与贷款机构书面要求为准。更新于 2026-12-16。 · <a href="/">首页</a> · <a href="sitemap.xml">sitemap</a></p></div></footer>
+<div class="c-row"><span class="k">承诺</span><span class="v">不转手 · 本人跟到底 · 工作时间微信 6 小时内回</span></div>
+</div></div>
+
+<div class="cta-band"><div><h3>把估价报告发我，先聊 15 分钟。</h3><p>免费，不推销。我帮你看 Comparable Sales 有没有硬伤、缺口怎么谈。</p></div><div style="display:flex;gap:12px;flex-wrap:wrap"><button class="btn pine" data-copy="neio24">复制微信号</button><a class="btn line" href="/who#promise">看不转手承诺</a></div></div>
+
+<div class="related"><a href="/remote-buy">远程买房，行不行？<span>尽调期与 DDF 同一套时间逻辑</span></a><a href="/buy-before-sell">旧房没卖能先买吗？<span>5(b) 只是披露不是退出权</span></a><a href="/h1b-mortgage">H-1B 没信用能贷款吗？<span>常规／Non-QM／DSCR</span></a></div>
+
+</div></div>
+
+<footer><div class="wrap f-grid">
+<p>© <span data-dyn="year">2026</span> Alvin Guo · Cary Raleigh Realty · NC 执照 297862。本页为一般性信息，不构成法律或贷款意见。更新于 2026-12-22。</p>
+<p><a href="/">首页</a> · <a href="/articles">文章目录</a> · <a href="/data">数据快照</a> · <a href="/h1b-mortgage">H-1B 贷款</a> · <a href="/buy-before-sell">先买后卖</a> · <a href="/commission">经纪人费用</a> · <a href="/remote-buy">远程买房</a> · <a href="/who">谁适合</a> · <a href="/sitemap.xml">sitemap</a></p>
+</div></footer>
 <button id="toTop" aria-label="回到顶部">↑</button><div id="toast" role="status"></div>
-<script src="app.js"></script>
+<script src="app.js" defer onerror="window.__appJsFailed=true"></script>
 <script>
 (function(){
 "use strict";
-function $(id){return document.getElementById(id);}
+function $(i){return document.getElementById(i);}
+function num(i){var v=parseFloat($(i).value);return isFinite(v)?v:0;}
 function money(x){var s=Math.round(Math.abs(x)).toString().replace(/\B(?=(\d{3})+(?!\d))/g,",");return (x<0?"-$":"$")+s;}
+function toast(m){var t=$("toast");if(!t)return;t.textContent=m;t.classList.add("show");clearTimeout(toast._t);toast._t=setTimeout(function(){t.classList.remove("show");},2200);}
 function calc(){
-var p=parseFloat($("apPrice").value)||0,a=parseFloat($("apAppr").value)||0,d=parseFloat($("apDown").value)||0;
-var f=1-d/100,lp=p*f,la=Math.min(p,a)*f;
-$("apLoanP").textContent=money(lp);
-$("apLoanA").textContent=money(la);
-$("apGap").textContent=money(lp-la);
+  var p=num("price"),a=num("appr"),d=Math.min(100,Math.max(0,num("down")))/100;
+  var ltv=1-d;
+  var byP=p*ltv, byA=Math.min(p,a)*ltv;
+  var gap=Math.max(0,byP-byA);
+  var diff=Math.max(0,p-a);
+  $("oByPrice").textContent=money(byP);
+  $("oByAppr").textContent=money(byA);
+  $("oGap").textContent=money(gap);
+  $("fLine").innerHTML="<b>公式：</b>额外现金 ＝ 差额 × 贷款成数。本例差额 "+money(diff)+" × 贷款成数 "+(ltv*100).toFixed(0)+"%（首付 "+(d*100).toFixed(0)+"%）＝ <b>"+money(gap)+"</b>。"
+    +(a>=p?"估价不低于成交价，银行按成交价算，没有额外缺口。":"首付比例越高，缺口越小；低首付产品缺口更接近全额差额。")
+    +" 实际以 lender 书面 Loan Estimate 为准，本工具为算术演示。";
+  return {p:p,a:a,d:d,ltv:ltv,byP:byP,byA:byA,gap:gap,diff:diff};
 }
-["apPrice","apAppr","apDown"].forEach(function(id){$(id).addEventListener("input",calc);$(id).addEventListener("change",calc);});
+["price","appr","down"].forEach(function(i){$(i).addEventListener("input",calc);});
+$("resetCalc").addEventListener("click",function(){$("price").value=500000;$("appr").value=475000;$("down").value=20;calc();});
+$("copyCalc").addEventListener("click",function(){
+  var c=calc();
+  var txt="【估价缺口测算】成交价 "+money(c.p)+"，银行估价 "+money(c.a)+"，首付 "+(c.d*100).toFixed(0)+"%（贷款成数 "+(c.ltv*100).toFixed(0)+"%）。\n按成交价可贷 "+money(c.byP)+"；按估价可贷 "+money(c.byA)+"。\n额外现金缺口 "+money(c.gap)+" ＝ 差额 "+money(c.diff)+" × 贷款成数。\n退出窗口只有尽调期，截止日下午 5:00；期内退出诚意金退、尽调费不退。ROV 每个 appraisal 通常一次。\n算术演示非承诺，以 lender 书面文件为准。— Alvin Guo · NC 执照 297862 · alvinguonc.com/appraisal-gap";
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(function(){toast("已复制，去微信粘贴");},function(){toast("复制失败，请手动复制");});}else{toast("此浏览器不支持自动复制");}
+});
 calc();
+var rises=[].slice.call(document.querySelectorAll(".rise"));
+if("IntersectionObserver" in window){
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target);}});},{threshold:.1});
+  rises.forEach(function(el){io.observe(el);});
+}else{rises.forEach(function(el){el.classList.add("in");});}
+window.addEventListener("load",function(){setTimeout(function(){rises.forEach(function(el){if(el.getBoundingClientRect().top<window.innerHeight)el.classList.add("in");});},120);});
 })();
 </script>
 </body>

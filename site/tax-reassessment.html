@@ -4,117 +4,247 @@
 <script>document.documentElement.classList.add('js');</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Wake County 重估那年，房产税会暴涨吗？| Alvin Guo</title>
-<meta name="description" content="有可能涨，但估值涨不等于税单同比例涨。含在线申诉两条路、BOER 截止日口径、只打估值不对的理由、税差实时计算器与带链接来源。">
+<title>Wake County 2027 重估，房产税会暴涨吗？通知 2 月寄、计划 4/30 申诉截止 | Alvin Guo</title>
+<meta name="description" content="估值涨≠税单同比例涨。Wake 2027 重估官方节奏：2027-02-01 提交委员会、02-02 起寄估值通知、2 月任命 BoER、计划 2027-04-30 申诉截止。附估值变化对税单的算术演示与申诉两条路。">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://alvinguonc.com/tax-reassessment">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 26 24%27%3E%3Cpath d=%27M13 2 24 21H2Z%27 fill=%27none%27 stroke=%27%234F7059%27 stroke-width=%272.4%27 stroke-linejoin=%27round%27/%3E%3Ccircle cx=%2713%27 cy=%2714%27 r=%273%27 fill=%27%23D98E73%27/%3E%3C/svg%3E">
-<meta property="og:title" content="Wake County 重估那年，房产税会暴涨吗？">
-<meta property="og:description" content="估值涨≠税单同比例涨；申诉只打估值不对。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 26 24%27%3E%3Cpath d=%27M13 2 24 21H2Z%27 fill=%27none%27 stroke=%27%234E8A6E%27 stroke-width=%272.4%27 stroke-linejoin=%27round%27/%3E%3Ccircle cx=%2713%27 cy=%2714%27 r=%273%27 fill=%27%23D99A2B%27/%3E%3C/svg%3E">
+<meta property="og:title" content="Wake County 2027 重估，房产税会暴涨吗？">
+<meta property="og:description" content="通知 2027-02-02 起寄，计划 04-30 申诉截止；估值与税率是两套程序。">
 <meta property="og:type" content="article">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600;800&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600;800&family=Noto+Sans+SC:wght@400;500;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 <script>const SITE={name:"Alvin Guo",license:"297862",brokerage:"Cary Raleigh Realty",wechat:"neio24",phone:"919-904-3912",email:"alvin.ncre@gmail.com"};</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://alvinguonc.com/"},{"@type":"ListItem","position":2,"name":"房产税重估","item":"https://alvinguonc.com/tax-reassessment"}]}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"网上申诉到底简不简单？","acceptedAnswer":{"@type":"Answer","text":"简单。进 Tax Portal 找到 parcel，提交 Informal Review 或 Formal Appeal，上传可比成交与证据，状态在 portal 追踪；不需要本人去 Raleigh。截止日跟 BOER 休会日走，通常 4 月中下旬。"}},{"@type":"Question","name":"刚买的房，政府会按成交价估吗？","acceptedAnswer":{"@type":"Answer","text":"不一定。成交价是重要参考，但估值是批量 appraisal，看基准日的 fair market value，不是机械照抄某一次成交。"}},{"@type":"Question","name":"Cary 和 Apex 税差得多吗？","acceptedAnswer":{"@type":"Answer","text":"按 2026-27 综合税率 Cary 0.9046、Apex 0.9106，一套 50 万美元的房子一年差约 30 美元。真正变量是估值涨幅与预算季税率决定。"}},{"@type":"Question","name":"有没有减免可以申请？","acceptedAnswer":{"@type":"Answer","text":"州层面有老年人、完全永久残疾人和残疾退伍军人 homestead exclusion 等项目，资格与收入门槛硬性，大多数 Triangle 核心市场购房者不适用；符合条件者单独查规则与截止日。"}}]}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"刚搬到 Wake County 买房，重估那年会不会让我的房产税暴涨？","datePublished":"2026-12-15","dateModified":"2026-12-16","author":{"@type":"Person","@id":"https://alvinguonc.com/who#alvin","name":"Alvin Guo","url":"https://alvinguonc.com/"},"publisher":{"@type":"RealEstateAgent","@id":"https://alvinguonc.com/who#alvin","name":"Alvin Guo","url":"https://alvinguonc.com/"},"mainEntityOfPage":"https://alvinguonc.com/tax-reassessment"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"刚搬到 Wake County 买房，2027 年重新估价会让我的房产税暴涨吗？","datePublished":"2026-12-16","dateModified":"2026-12-22","author":{"@id":"https://alvinguonc.com/who#alvin"},"publisher":{"@id":"https://alvinguonc.com/who#alvin"},"mainEntityOfPage":"https://alvinguonc.com/tax-reassessment"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Wake County 2027 重估的估值通知什么时候寄？申诉什么时候截止？","acceptedAnswer":{"@type":"Answer","text":"按 Wake County 官方 2027 重估页：2027-02-01 向县委员会提交重估结果，2027-02-02 起业主开始收到估值通知，2 月任命 Board of Equalization and Review，计划申诉截止日为 2027-04-30，之后到 2027 年秋季审理已提交的申诉。法定窗口到 BoER 当年休会为止，最终日期以县里当年公告为准。"}},{"@type":"Question","name":"估值涨了，税单一定按同样比例涨吗？","acceptedAnswer":{"@type":"Answer","text":"不一定。重估改的是 assessed value，税率由县和市镇各自在预算程序里确定。估值上调 10% 不等于税单上调 10%；要把新估值和新税率放在一起算。"}},{"@type":"Question","name":"申诉能用「税太高」「涨幅大」当理由吗？","acceptedAnswer":{"@type":"Answer","text":"不能。申诉通道只处理 appraised value 是否反映 fair market value。可用理由是面积、建筑等级、房屋状况记错，同片区可比成交明显低于新估值，或基准日存在政府记录未反映的减值因素。"}},{"@type":"Question","name":"申诉要本人去 Raleigh 或先请律师吗？","acceptedAnswer":{"@type":"Answer","text":"都不需要。在 Tax Portal 找到你的 parcel，提交 Informal Review 或 Formal Appeal，上传可比成交与证据，状态在 portal 追踪。正式听证本人不必到场。"}}]}</script>
+<style>
+:root{--pine-950:#0F332C;--pine-900:#16443B;--pine-700:#2A6355;--moss:#4E8A6E;--amber:#D99A2B;--amber-deep:#A8761F;--clay:#C05F3C;--teal:#2E8C93;--indigo:#3D5A8A;
+--bg:#EFE7D5;--surface:#F7F1E3;--inset:#E6DCC6;--line:#D8C9AC;--line-soft:#E2D6BC;--ink:#22322C;--soft:#5A6A62;--on-dark:#EDE4D2;--on-dark-soft:#A9BFB2;
+--serif:"Noto Serif SC",serif;--sans:"Noto Sans SC",system-ui,sans-serif}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink)}
+::-webkit-scrollbar{width:12px;height:10px}
+::-webkit-scrollbar-track{background:var(--inset)}
+::-webkit-scrollbar-thumb{background:#C4B08A;border-radius:8px;border:3px solid var(--inset)}
+::-webkit-scrollbar-thumb:hover{background:var(--amber-deep)}
+section[id],h2[id]{scroll-margin-top:calc(var(--nav-h) + 22px)}
+.bwrap{max-width:900px;margin:0 auto;padding:0 22px}
+.bhero{padding:calc(var(--nav-h) + 56px) 0 40px;background:linear-gradient(158deg,var(--pine-950),var(--pine-900) 52%,#1B4E43);color:var(--on-dark);position:relative;overflow:clip}
+.bhero::before{content:"";position:absolute;inset:0;opacity:.45;background:radial-gradient(660px 320px at 10% 0%,rgba(217,154,43,.22),transparent 62%),radial-gradient(560px 300px at 92% 100%,rgba(61,90,138,.24),transparent 62%)}
+.bhero .bwrap{position:relative}
+.crumb2{font-size:.78rem;color:var(--on-dark-soft);margin:0 0 12px}
+.crumb2 a{color:#C9D6CE}
+.bhero h1{font-family:var(--serif);font-size:clamp(1.7rem,4.2vw,2.6rem);font-weight:800;line-height:1.32;margin:0 0 14px}
+.bhero .direct{font-size:1rem;line-height:1.95;color:var(--on-dark-soft);margin:0;max-width:46em}
+.bhero .direct b{color:var(--amber)}
+.bmeta{display:flex;gap:14px;flex-wrap:wrap;font-size:.78rem;color:var(--on-dark-soft);margin:18px 0 0}
+.bmeta b{color:var(--on-dark)}
+.bbody{padding:38px 0 60px}
+.bbody h2{font-family:var(--serif);font-size:clamp(1.25rem,3vw,1.6rem);font-weight:800;color:var(--pine-950);margin:38px 0 10px;line-height:1.4}
+.bbody h2:first-of-type{margin-top:4px}
+.bbody p{font-size:.96rem;line-height:1.95;color:#33423B;margin:10px 0}
+.bbody a{color:var(--pine-700);font-weight:700;text-decoration:none;border-bottom:1.5px solid rgba(217,154,43,.55)}
+.bbody a:hover{color:var(--amber-deep)}
+strong{color:var(--pine-950);font-weight:800}
+.tl{background:var(--surface);border:1px solid var(--line-soft);border-left:5px solid var(--indigo);border-radius:16px;padding:20px 22px;margin:18px 0}
+.tl h3{font-family:var(--serif);font-size:1.08rem;color:var(--pine-950);margin:0 0 4px}
+.tl .src{font-size:.78rem;color:var(--soft);margin:0 0 14px}
+.tl ol{list-style:none;margin:0;padding:0;counter-reset:t}
+.tl li{counter-increment:t;position:relative;padding:11px 0 11px 118px;border-bottom:1px dashed var(--line-soft);font-size:.9rem;line-height:1.75;color:#33423B}
+.tl li:last-child{border-bottom:none}
+.tl li::before{content:attr(data-d);position:absolute;left:0;top:11px;width:104px;font-family:var(--serif);font-weight:800;font-size:.82rem;color:var(--indigo)}
+.tl li.key::before{color:var(--clay)}
+.tl li.key{background:rgba(192,95,60,.07);border-radius:9px;padding-left:118px}
+.calc2{background:var(--surface);border:1px solid var(--line-soft);border-top:5px solid var(--amber);border-radius:18px;padding:24px;margin:18px 0;box-shadow:0 8px 22px rgba(15,51,44,.07)}
+.calc2 h3{font-family:var(--serif);font-size:1.1rem;color:var(--pine-950);margin:0 0 4px}
+.calc2 .hint{font-size:.82rem;color:var(--soft);margin:0 0 16px}
+.cgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.cf2{display:flex;flex-direction:column;gap:5px}
+.cf2 label{font-size:.8rem;font-weight:800;color:var(--pine-950)}
+.cf2 .sub{font-size:.72rem;color:var(--soft);font-weight:400}
+.cf2 input{border:1.5px solid var(--line);border-radius:11px;padding:10px 12px;font-size:.95rem;font-family:var(--sans);color:var(--ink);background:#fff;outline:none;font-variant-numeric:tabular-nums}
+.cf2 input:focus{border-color:var(--moss);box-shadow:0 0 0 3px rgba(78,138,110,.18)}
+.outs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0 0}
+.obox{background:var(--inset);border:1px solid var(--line-soft);border-radius:13px;padding:14px 15px}
+.obox.hi{background:rgba(217,154,43,.14);border-color:rgba(168,118,31,.35)}
+.obox .n{font-family:var(--serif);font-size:1.45rem;font-weight:800;color:var(--pine-950);line-height:1.1}
+.obox.hi .n{color:var(--amber-deep)}
+.obox .l{font-size:.75rem;color:var(--soft);margin-top:5px;line-height:1.5}
+.cnote{font-size:.83rem;color:var(--soft);line-height:1.85;margin:14px 0 0;background:var(--inset);border-radius:11px;padding:12px 14px}
+.cnote b{color:var(--pine-950)}
+.cacts{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 0}
+.cacts button{border:1.5px solid var(--moss);background:rgba(78,138,110,.10);color:var(--pine-700);border-radius:999px;padding:9px 18px;font-size:.84rem;font-weight:800;cursor:pointer;font-family:var(--sans)}
+.cacts button:hover{background:rgba(78,138,110,.2)}
+.cacts button.solid{background:linear-gradient(120deg,var(--pine-900),var(--pine-700));color:var(--on-dark);border:none}
+.warn2{background:rgba(192,95,60,.09);border:1px solid rgba(192,95,60,.32);border-left:5px solid var(--clay);border-radius:13px;padding:15px 17px;margin:16px 0;font-size:.9rem;line-height:1.9;color:#5A2E20}
+.warn2 b{color:var(--clay)}
+.note2{background:rgba(217,154,43,.11);border:1px solid rgba(168,118,31,.32);border-left:5px solid var(--amber-deep);border-radius:13px;padding:15px 17px;margin:16px 0;font-size:.9rem;line-height:1.9;color:#4A3B22}
+.note2 b{color:#7A5518}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0}
+.two .c{background:var(--surface);border:1px solid var(--line-soft);border-top:4px solid var(--teal);border-radius:14px;padding:16px 18px}
+.two .c:nth-child(2){border-top-color:var(--indigo)}
+.two .c b{display:block;font-family:var(--serif);font-size:1rem;color:var(--pine-950);margin-bottom:6px}
+.two .c p{margin:0;font-size:.87rem;line-height:1.85;color:var(--soft)}
+.srcs2{background:var(--inset);border-radius:14px;padding:16px 18px;font-size:.82rem;line-height:1.95;color:var(--soft);margin:20px 0}
+.srcs2 b{color:var(--pine-950)}
+.srcs2 ul{margin:8px 0 0;padding-left:20px}
+.srcs2 li{margin:6px 0}
+.rise{transition:opacity .55s ease,transform .55s ease}
+.js .rise{opacity:0;transform:translateY(16px)}
+.js .rise.in{opacity:1;transform:none}
+@media (max-width:720px){.cgrid,.outs,.two{grid-template-columns:1fr}.bbody{padding:28px 0 48px}.bwrap{padding:0 16px}.tl li,.tl li.key{padding-left:0;padding-top:30px}.tl li::before{top:8px;width:auto}}
+@media (prefers-reduced-motion:reduce){.js .rise{opacity:1;transform:none}}
+</style>
 </head>
 <body>
 <div id="prog"></div>
-<header><nav class="nav" aria-label="主导航"><a class="brand" href="/"><svg width="26" height="24" viewBox="0 0 26 24" aria-hidden="true"><path d="M13 2 24 21H2Z" fill="none" stroke="#F2B33D" stroke-width="2.2" stroke-linejoin="round"/><circle cx="13" cy="14" r="3" fill="#E4572E"/></svg>三角区 · Alvin Guo</a><a class="back" href="/">← 回首页</a><a class="nav-cta" href="#contact">免费 15 分钟</a></nav></header>
+<header><nav class="nav" aria-label="主导航">
+<a class="brand" href="/"><svg width="26" height="24" viewBox="0 0 26 24" aria-hidden="true"><path d="M13 2 24 21H2Z" fill="none" stroke="#D99A2B" stroke-width="2.2" stroke-linejoin="round"/><circle cx="13" cy="14" r="3" fill="#C05F3C"/></svg>三角区 · Alvin Guo</a>
+<div class="nav-links"><a href="/moving-cost-600k">养房月账</a><a href="/hoa-rental">HOA 限租</a><a href="/commission">经纪人费用</a><a href="/articles">文章目录</a><a class="nav-cta" href="#contact">免费 15 分钟</a></div>
+<button id="menuBtn" aria-expanded="false" aria-controls="mobilePanel">菜单 ☰</button>
+</nav></header>
+<div id="mobilePanel"><a href="/moving-cost-600k">养房月账</a><a href="/hoa-rental">HOA 限租</a><a href="/commission">经纪人费用</a><a href="/articles">文章目录</a><a href="#contact">免费 15 分钟 →</a></div>
 
-<section class="hero article"><div class="wrap narrow">
-<p class="crumb"><a href="/">首页</a> ／ 持有成本 ／ 房产税重估</p>
-<h1>刚搬到 Wake County 买房，<span data-dyn="reassessNext">2027</span> 年重新估价会让我的房产税暴涨吗？</h1>
-<p class="direct">有可能涨，但<strong>估值涨了不等于税单按同比例涨</strong>。重估改的是 Assessed Value；税率是县和 Cary、Apex、Raleigh 各自在预算季另外定的。<strong>两条线不在同一个程序里走。</strong></p>
-<p class="src" lang="en" style="margin-top:10px">EN summary: A Wake County reassessment raises your assessed value, not your tax rate. Rates are set separately in the county/town budget season. Appeal online via the Tax Portal (informal review or formal BOER appeal); the deadline follows the BOER adjournment date, usually mid-to-late April. Appeals challenge value, not the tax bill.</p>
-<div class="meta"><span>作者 <b>Alvin Guo · NC 持牌经纪人</b></span><span>更新 <b>2026-12-16</b></span><span>阅读 <b>约 6 分钟</b></span></div>
+<section class="bhero"><div class="bwrap">
+<p class="crumb2"><a href="/">首页</a> ／ 税与法规 ／ 房产税重估</p>
+<h1>刚搬到 Wake County 买房，2027 年重新估价会让我的房产税暴涨吗？</h1>
+<p class="direct"><b>估值涨 ≠ 税单同比例涨。</b>重估改的是 assessed value，税率由县和市镇各自在预算程序里定，是两套程序。2027 重估基准日 <b>2027-01-01</b>；官方节奏是 <b>2 月 1 日提交委员会、2 月 2 日起寄通知、计划 4 月 30 日申诉截止</b>。</p>
+<div class="bmeta"><span>作者 <b>Alvin Guo · NC 执照 297862</b></span><span>更新 <b>2026-12-22</b></span><span>阅读 <b>约 6 分钟</b></span></div>
 </div></section>
 
-<article><div class="wrap narrow">
-<h2 class="rv">别拿卖家的旧税单当基准</h2>
-<p class="rv">2026 年成交的房子，卖家手里的税单大概率还是 <strong>2024 年 1 月 1 日</strong>的估值。<span data-dyn="reassessNext">2027</span> 年 1 月 1 日是新基准日，新估值反映那个时间点的市场。中间隔了三年，<strong>直接对标旧税单会低估你的税基</strong>。</p>
+<div class="bbody"><div class="bwrap">
 
-<h2 class="rv">收到通知后两条路，都能网上走</h2>
-<p class="rv">以 <span data-dyn="reassessNext">2027</span> 年为例：1 月 19 日重估结果提交县委员会，1 月 22 日左右 Assessed Value Notice 开始寄出（具体以当年公告为准）。收到后 Wake County 的申诉框架里有两条路，都在 <strong>Tax Portal</strong> 提交：</p>
-<ol class="rv">
-<li><strong>Informal Review（非正式审查）</strong>：Tax Administration 的估价师直接看你的材料，可能电话问几句再决定改不改。不涉及听证，成本最低；接受就结束，不接受还能往上走正式 BOER。</li>
-<li><strong>Formal Appeal to BOER（正式申诉）</strong>：可以跳过非正式审查直接提交给 Board of Equalization and Review。听证是正式程序但<strong>本人不需要到场</strong>，决定 30 天内寄出。入口同样是 Tax Portal，不是另开系统。</li>
+<h2 id="old-bill">别拿卖家的旧税单当基准</h2>
+<p>2026 年成交的房子，卖家手里的税单大概率还是 <strong>2024 年 1 月 1 日</strong> 的估值。2027 年 1 月 1 日是新基准日，新估值反映那个时间点的市场。中间隔了三年，<strong>直接对标旧税单会低估你的税基</strong>。</p>
+
+<div class="tl rise">
+<h3>2027 重估官方节奏（Wake County 公布）</h3>
+<p class="src">来源：Wake County「Revaluation 2027」页 What's Next；页首另写明估值通知将在 <strong>2027-02-01 那一周</strong>寄出。核对 2026-12-22。</p>
+<ol>
+<li data-d="2026 秋">继续分析与质量控制，确认各片区估值与市场一致。</li>
+<li data-d="2027-02-01">向县委员会（Board of Commissioners）提交 2027 重估结果。</li>
+<li data-d="2027-02-02">业主开始收到 Notice of Assessed Value（估值通知）。</li>
+<li data-d="2027 年 2 月">县委员会任命 2027 年 Board of Equalization and Review 成员。</li>
+<li class="key" data-d="2027-04-30"><strong>计划申诉截止日</strong>：向 Board of Equalization and Review 提交申诉。</li>
+<li data-d="至 2027 秋">BoER 审理所有按时提交的申诉。</li>
 </ol>
-
-<h2 class="rv">截止日跟 BOER 休会日走，不是固定 4 月 30</h2>
-<p class="rv">申诉每年 1 月 1 日开放，<strong>截止日是 BOER 当年休会那一天</strong>，通常落在 4 月中。2026 年 BOER 4 月 8 日开会、4 月 22 日定最后提交日；<span data-dyn="reassessNext">2027</span> 年的具体日期等开会后公布。节奏大致是 <strong>1 月收通知、4 月中下旬收口</strong>。收到通知先看估值明细再决定要不要动，别等到 4 月才翻材料。</p>
-
-<h2 class="rv">申诉只打"估值不对"，不能打"税太高"</h2>
-<p class="rv">Tax Portal 的申诉通道只处理 <strong>appraised value 是否反映 fair market value</strong>。能用的理由：面积、建筑等级、房屋状况被记错；同片区可比成交明显低于你的新估值；基准日存在政府记录没反映的减值因素。拿<strong>"涨幅大""邻居涨得少""交不起"</strong>去申诉，过不了。</p>
-
-<h2 class="rv">涨幅大概率比上轮温和，但不保证落到你头上</h2>
-<p class="rv">2024 那轮中位数涨了约 <strong>51%</strong>，因为上一次重估是 2020、隔了四年。<span data-dyn="reassessNext">2027</span> 距 2024 只有三年，<strong>2029 年起改每两年一轮</strong>，单次跳幅理论上收窄。但估值按 <strong>neighborhood 批量</strong>做，同县不同社区可以差很远，<strong>邻居的涨幅不能直接套到你身上</strong>。</p>
-
-<h2 class="rv">算一笔账：估值涨 6 万，税单涨多少？</h2>
-<p class="rv">下面计算器用<strong>固定税率</strong>做算术演示：改估值或税率，右边实时跳。它不预测预算季后的税率。</p>
-<div class="calc rv">
-<div class="frow">
-<div><label for="oldVal">旧估值（美元）</label><input id="oldVal" type="number" value="450000" step="5000" min="0"></div>
-<div><label for="newVal">新估值（美元）</label><input id="newVal" type="number" value="510000" step="5000" min="0"></div>
-<div><label for="ratePct">综合税率（%）</label><input id="ratePct" type="number" value="0.9046" step="0.01" min="0" max="5"><span class="src">2026-27 Cary 口径 0.9046，可改</span></div>
-</div>
-<div class="out">
-<div><p class="n" id="oldTax">—</p><p class="l">旧估值年税</p></div>
-<div><p class="n" id="newTax">—</p><p class="l">新估值年税</p></div>
-<div><p class="n" id="diffTax">—</p><p class="l">年差额 / 月差额</p></div>
-</div>
-<p class="src" style="margin-top:10px">预算季通过后税率会重新定：税率下调则实际涨幅小于估值涨幅；不变或上调则接近上面的数。Escrow 那边贷款机构每年做一次 Analysis，托管余额不够覆盖新税单时会<strong>一次性调高月供</strong>、还可能要求补差；多收超过 $50 的部分应在 30 天内退还（12 CFR 1024.17）。但"先多收再退"和"按月平滑"是两种现金流体验，<strong>准备的时候按前者算</strong>。</p>
 </div>
 
-<h2 class="rv">常见问题</h2>
-<div class="faq rv">
-<div class="faq-item"><button class="faq-q" aria-expanded="false">网上申诉到底简不简单？<span class="ic">＋</span></button><div class="faq-a"><div><p>简单。进 Tax Portal 找到你的 parcel，提交 Informal Review 或 Formal Appeal，上传可比成交和证据，状态在 portal 追踪。不需要本人去 Raleigh，不需要先找律师。唯一注意：截止日跟 BOER 休会日走，通常 4 月中下旬，别拖过。</p></div></div></div>
-<div class="faq-item"><button class="faq-q" aria-expanded="false">2026 年刚买的房，政府会按成交价估吗？<span class="ic">＋</span></button><div class="faq-a"><div><p>不一定。成交价是重要参考，但估值是批量 appraisal 的结果，看基准日的 fair market value，不是机械照抄某一次成交。买得高估值可能靠近成交价；买得低于周边可比，估值也可能反映那个低点。</p></div></div></div>
-<div class="faq-item"><button class="faq-q" aria-expanded="false">Cary 和 Apex 税差得多吗？<span class="ic">＋</span></button><div class="faq-a"><div><p>按 2026-27 综合税率，Cary 0.9046、Apex 0.9106，一套 $500,000 的房子一年差约 $30。真正的变量是估值涨幅和预算季的税率决定，不是镇与镇之间那零点几个 cent。</p></div></div></div>
-<div class="faq-item"><button class="faq-q" aria-expanded="false">有没有减免可以申请？<span class="ic">＋</span></button><div class="faq-a"><div><p>州层面有老年人、完全永久残疾人和残疾退伍军人的 homestead exclusion 等项目，资格和收入门槛是硬性的，大多数 Triangle 核心市场购房者不适用。符合条件的话申请规则和截止日单独查，不要假设重估会自动触发。</p></div></div></div>
+<div class="warn2"><b>更正一条旧说法。</b>本页早期版本写过"1 月 19 日提交、1 月 22 日左右寄通知、截止日通常 4 月中"。那是更早的计划与非重估年的规律。<strong>县里现已公布 2 月 1 日提交、2 月 2 日起寄通知、计划 4 月 30 日截止</strong>。重估年的时间线比平常年份更晚，别按"4 月中"去掐自己的准备节奏。</div>
+
+<h2 id="two-ways">收到通知后两条路，都能网上走</h2>
+<div class="two">
+<div class="c"><b>① Informal Review 非正式审查</b><p>Tax Administration 的估价师直接看你的材料，可能电话问几句再决定改不改。不涉及听证，成本最低；接受就结束，不接受还能往上走正式 BoER。</p></div>
+<div class="c"><b>② Formal Appeal to BoER 正式申诉</b><p>可以跳过非正式审查直接提交给 Board of Equalization and Review。听证是正式程序但<strong>本人不需要到场</strong>，决定 30 天内寄出。入口同样是 Tax Portal，不是另开系统。</p></div>
 </div>
 
-<h2 class="rv">来源（带链接，可自行复核）</h2>
-<ul class="rv src">
-<li>申诉开放/截止、只针对 assessed value：<a href="https://taxhelp.wake.gov/" rel="noopener">taxhelp.wake.gov</a></li>
+<h2 id="deadline">申诉窗口到 BoER 休会为止；2027 官方计划截止 4 月 30 日</h2>
+<p>法定机制是：申诉每年 1 月 1 日开放，<strong>窗口开到 BoER 当年休会那一天</strong>，所以它不是一个永久固定的日历日。非重估年通常收口在 4 月中（例如 2026 年 BoER 4 月 8 日开会、4 月 22 日定最后提交日）；<strong>重估年会更晚</strong>——2027 年县里公布的计划截止日是 <strong>4 月 30 日</strong>。</p>
+<p>实务上怎么做：收到 2 月的通知先看估值明细，别等到 4 月才翻材料；<strong>提交前再回县里页面确认当年公告</strong>，因为休会日可能调整。本页会跟着更新，但你签字和提交那一刻的依据应当是县里的公告。</p>
+
+<h2 id="grounds">申诉只打「估值不对」，不能打「税太高」</h2>
+<p>Tax Portal 的申诉通道只处理 <strong>appraised value 是否反映 fair market value</strong>。能用的理由：面积、建筑等级、房屋状况被记错；同片区可比成交明显低于你的新估值；基准日存在政府记录没反映的减值因素。拿 <strong>"涨幅大""邻居涨得少""交不起"</strong> 去申诉，过不了。</p>
+
+<h2 id="magnitude">涨幅大概率比上轮温和，但不保证落到你头上</h2>
+<p>2024 那轮中位数涨了约 <strong>51%</strong>，因为上一次重估是 2020、隔了四年。2027 距 2024 只有三年，<strong>2029 年起改每两年一轮</strong>，单次跳幅理论上收窄。但估值按 <strong>neighborhood 批量</strong> 做，同县不同社区可以差很远，<strong>邻居的涨幅不能直接套到你身上</strong>。</p>
+
+<h2 id="calc-h">算一笔账：估值涨 6 万，税单涨多少？</h2>
+<div class="calc2 rise" id="calc">
+<h3>固定税率下的算术演示</h3>
+<p class="hint">改估值或税率，右边实时跳。它<strong>不预测</strong>预算季后的税率，只演示"估值变化 × 给定税率"的算术。</p>
+<div class="cgrid">
+<div class="cf2"><label for="ov">旧估值（美元）</label><input id="ov" type="number" value="450000" step="5000" min="0"></div>
+<div class="cf2"><label for="nv">新估值（美元）</label><input id="nv" type="number" value="510000" step="5000" min="0"></div>
+<div class="cf2"><label for="rt">综合税率（%） <span class="sub">2026-27 Cary 口径 0.9046，可改</span></label><input id="rt" type="number" value="0.9046" step="0.01" min="0" max="5"></div>
+</div>
+<div class="outs">
+<div class="obox"><p class="n" id="oOld">—</p><p class="l">旧估值年税</p></div>
+<div class="obox"><p class="n" id="oNew">—</p><p class="l">新估值年税</p></div>
+<div class="obox hi"><p class="n" id="oDiff">—</p><p class="l">年差额 / 月差额</p></div>
+</div>
+<p class="cnote" id="cNote">—</p>
+<div class="cacts"><button class="solid" type="button" id="copyCalc">复制这份测算</button><button type="button" id="resetCalc">回到默认</button></div>
+</div>
+
+<div class="note2"><b>预算季与 escrow 是两个变量。</b>预算季通过后税率会重新定：税率下调则实际涨幅小于估值涨幅；不变或上调则接近上面的数。Escrow 那边贷款机构每年做一次 Analysis，托管余额不够覆盖新税单时会<strong>一次性调高月供</strong>、还可能要求补差；多收超过 $50 的部分应在 30 天内退还（12 CFR 1024.17）。但"先多收再退"和"按月平滑"是两种现金流体验，<strong>准备的时候按前者算</strong>。把税单放进整体持有成本一起看：<a href="/moving-cost-600k">60 万每月养房账</a>。</div>
+
+<h2>常见问题</h2>
+<div class="faq">
+<div class="faq-item"><button class="faq-q" aria-expanded="false">通知什么时候寄？申诉什么时候截止？<span class="ic">＋</span></button><div class="faq-a"><div><p>按县里 2027 重估页：2027-02-01 提交委员会、02-02 起寄估值通知、2 月任命 BoER、<strong>计划 2027-04-30 申诉截止</strong>，之后到秋季审理。法定窗口到 BoER 当年休会为止，最终以县里当年公告为准。</p></div></div></div>
+<div class="faq-item"><button class="faq-q" aria-expanded="false">申诉麻烦吗？要本人去 Raleigh 或先请律师吗？<span class="ic">＋</span></button><div class="faq-a"><div><p>都不需要。进 Tax Portal 找到你的 parcel，提交 Informal Review 或 Formal Appeal，上传可比成交和证据，状态在 portal 追踪。正式听证本人不必到场。</p></div></div></div>
+<div class="faq-item"><button class="faq-q" aria-expanded="false">买得高，估值就一定照抄成交价吗？<span class="ic">＋</span></button><div class="faq-a"><div><p>不一定。成交价是重要参考，但估值是批量 appraisal 的结果，看基准日的 fair market value，不是机械照抄某一次成交。买得低于周边可比，估值也可能反映那个低点。</p></div></div></div>
+<div class="faq-item"><button class="faq-q" aria-expanded="false">Cary 和 Apex 的税差值得为它选镇吗？<span class="ic">＋</span></button><div class="faq-a"><div><p>按 2026-27 综合税率，Cary 0.9046%、Apex 0.9106%，一套 $500,000 的房子一年差约 $30。真正的变量是估值涨幅和预算季的税率决定，不是镇与镇之间那零点几个 cent。</p></div></div></div>
+<div class="faq-item"><button class="faq-q" aria-expanded="false">有没有减免项目能自动套上？<span class="ic">＋</span></button><div class="faq-a"><div><p>州层面有老年人、完全永久残疾人和残疾退伍军人的 homestead exclusion 等项目，资格和收入门槛是硬性的，大多数 Triangle 核心市场购房者不适用。符合条件的话申请规则和截止日单独查，不要假设重估会自动触发。</p></div></div></div>
+</div>
+
+<div class="srcs2">
+<b>来源（带链接，可自行复核）</b>
+<ul>
+<li>2027 重估节奏：2027-02-01 提交委员会、02-02 起寄通知、2 月任命 BoER、<strong>计划 2027-04-30 申诉截止</strong>、至秋季审理；通知在 02-01 那一周寄出：<a href="https://www.wake.gov/departments-government/tax-administration/real-estate/revaluation-2027" rel="noopener">Wake County · Revaluation 2027</a></li>
+<li>申诉开放／截止机制、只针对 assessed value：<a href="https://taxhelp.wake.gov/" rel="noopener">taxhelp.wake.gov</a></li>
 <li>Informal Review / Formal Appeal 在线提交入口：<a href="https://services.wake.gov/TaxPortal" rel="noopener">services.wake.gov/TaxPortal</a></li>
-<li>重估基准日、1 月 19 日提交、1 月 22 日寄通知、2024 中位 +51%、两年一轮：<a href="https://wake.legistar.com/" rel="noopener">Wake County Legistar</a> / <a href="https://www.wake.gov/departments-government/comprehensive-planning/census-demographics/growth-and-population-trends" rel="noopener">Wake County</a></li>
-<li>2026-27 综合税率 Wake 0.5371 / Cary 0.9046 / Apex 0.9106：<a href="https://www.ncdor.gov/" rel="noopener">NC DOR</a></li>
-<li>Escrow cushion 与 surplus 退还：<a href="https://www.ecfr.gov/current/title-12/chapter-X/part-1024/subpart-B/section-1024.17" rel="noopener">12 CFR 1024.17</a></li>
+<li>重估怎样影响房产税、2024 中位 +51%、两年一轮：<a href="https://taxhelp.wake.gov/hc/en-us/articles/53629664487060-How-does-revaluation-impact-property-taxes" rel="noopener">Wake County Tax Administration</a></li>
+<li>2026-27 综合税率 Wake 0.5371 / Cary 0.9046 / Apex 0.9106：<a href="https://www.ncdor.gov/" rel="noopener">NC DOR</a>；逐镇明细见<a href="/moving-cost-600k">养房月账</a></li>
+<li>Escrow cushion 与 surplus 退还：<a href="https://www.consumerfinance.gov/rules-policy/regulations/1024/17/" rel="noopener">12 CFR 1024.17</a></li>
 </ul>
-<p class="src rv">数字核对日期：2026-12-16。以上为一般性信息，不是税务或法律意见；估值明细、可比成交与 Escrow 条款要单独核对。</p>
+数字与日期核对：2026-12-22。以上为一般性信息，不是税务或法律意见；估值明细、可比成交、当年申诉截止日与 Escrow 条款要单独核对。
+</div>
 
-<div class="author rv"><div class="avatar">AG</div><div><h3>Alvin Guo · 北卡三角区中文房地产经纪人</h3><p>自住房 · 投资房 · 商业租赁。NC 执照 297862。<span id="aLicense"></span><span id="aBrokerage"></span></p><div class="tags"><span class="tag">全程中文</span><span class="tag">持有成本</span><span class="tag">数据带来源</span></div></div></div>
-<div class="contact-card rv" id="contact"><h3>找到我</h3><div class="ct-grid">
-<figure><img src="wechat-qr.png" alt="Alvin Guo 个人微信二维码" onerror="this.parentElement.style.display='none'"><figcaption>扫码加个人微信</figcaption></figure>
-<figure><img src="gzh-qr.png" alt="微信公众号 北卡房产与生活 二维码" onerror="this.parentElement.style.display='none'"><figcaption>公众号：北卡房产与生活</figcaption></figure>
-<div class="ct-rows">
-<div class="c-row"><span class="k">微信号</span><span class="v">neio24 <button class="copybtn" data-copy="neio24">复制</button></span></div>
+<div class="author"><div class="avatar">AG</div><div><h3>Alvin Guo · 北卡三角区中文房地产经纪人</h3><p>自住房 · 投资房 · 商业租赁。NC 执照 297862。<span id="aLicense"></span><span id="aBrokerage"></span></p><div class="tags"><span class="tag">全程中文</span><span class="tag">不转手</span><span class="tag">数字带出处</span></div></div></div>
+
+<div class="contact-card" id="contact"><h3>找到我</h3><div class="ct-rows">
+<div class="c-row"><span class="k">微信</span><span class="v">neio24 <button class="copybtn" data-copy="neio24">复制</button></span></div>
 <div class="c-row"><span class="k">手机 / 短信</span><span class="v">919-904-3912 <button class="copybtn" data-copy="919-904-3912">复制</button></span></div>
-<div class="c-row"><span class="k">没接电话？</span><span class="v">请留短信，我看到就回</span></div>
-<div class="c-row"><span class="k">公众号</span><span class="v">北卡房产与生活</span></div>
 <div class="c-row"><span class="k">邮箱</span><span class="v">alvin.ncre@gmail.com <button class="copybtn" data-copy="alvin.ncre@gmail.com">复制</button></span></div>
-</div></div></div>
-<div class="cta-band rv"><div><h3>把估值通知发我，先聊 15 分钟。</h3><p>免费，不推销。我帮你看估值明细和可比成交，再决定要不要申诉。</p></div><div style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn pine" href="mailto:alvin.ncre@gmail.com?subject=%E9%87%8D%E4%BC%B0%E7%A8%8E%E5%8D%95%E5%92%A8%E8%AF%A2">预约通话 →</a><button class="btn line" data-copy="neio24">复制微信号</button></div></div>
-<div class="related rv"><a href="tools/roi">回报率模拟器<span>把税单放进持有成本一起算</span></a><a href="hoa-rental">HOA 能限租、禁 Airbnb 吗？<span>限制住在 Amendment 里</span></a></div>
-</div></article>
-<footer><div class="wrap narrow"><p>© <span data-dyn="year">2026</span> Alvin Guo · Cary Raleigh Realty。本页为一般性信息，不构成税务或法律意见；估值与税率以官方当年公布为准。更新于 2026-12-16。 · <a href="/">首页</a> · <a href="sitemap.xml">sitemap</a></p></div></footer>
+<div class="c-row"><span class="k">承诺</span><span class="v">不转手 · 本人跟到底 · 工作时间微信 6 小时内回</span></div>
+</div></div>
+
+<div class="cta-band"><div><h3>把估值通知发我，先聊 15 分钟。</h3><p>免费，不推销。我帮你看估值明细和可比成交，再决定要不要申诉。</p></div><div style="display:flex;gap:12px;flex-wrap:wrap"><button class="btn pine" data-copy="neio24">复制微信号</button><a class="btn line" href="/who#promise">看不转手承诺</a></div></div>
+
+<div class="related"><a href="/moving-cost-600k">60 万每月养房账<span>把税单放进持有成本一起算</span></a><a href="/hoa-rental">HOA 能限租、禁 Airbnb 吗？<span>限制住在 Amendment 里</span></a><a href="/laws">法规追踪<span>SL 2026-54 / 重估 / Form 2-T</span></a></div>
+
+</div></div>
+
+<footer><div class="wrap f-grid">
+<p>© <span data-dyn="year">2026</span> Alvin Guo · Cary Raleigh Realty · NC 执照 297862。本页为一般性信息，不构成税务或法律意见；当年申诉截止日以县里公告为准。更新于 2026-12-22。</p>
+<p><a href="/">首页</a> · <a href="/articles">文章目录</a> · <a href="/moving-cost-600k">养房月账</a> · <a href="/commission">经纪人费用</a> · <a href="/hoa-rental">HOA</a> · <a href="/laws">法规追踪</a> · <a href="/data">数据快照</a> · <a href="/who">谁适合</a> · <a href="/sitemap.xml">sitemap</a></p>
+</div></footer>
 <button id="toTop" aria-label="回到顶部">↑</button><div id="toast" role="status"></div>
-<script src="app.js"></script>
+<script src="app.js" defer onerror="window.__appJsFailed=true"></script>
 <script>
 (function(){
 "use strict";
-function $(id){return document.getElementById(id);}
+function $(i){return document.getElementById(i);}
+function num(i){var v=parseFloat($(i).value);return isFinite(v)?v:0;}
 function money(x){var s=Math.round(Math.abs(x)).toString().replace(/\B(?=(\d{3})+(?!\d))/g,",");return (x<0?"-$":"$")+s;}
-function calc(){var o=parseFloat($("oldVal").value)||0,n=parseFloat($("newVal").value)||0,r=parseFloat($("ratePct").value)||0;
-var ot=o*r/100,nt=n*r/100,d=nt-ot;
-$("oldTax").textContent=money(ot);$("newTax").textContent=money(nt);
-$("diffTax").textContent=money(d)+" / 年 · "+money(d/12)+" / 月";}
-["oldVal","newVal","ratePct"].forEach(function(id){$(id).addEventListener("input",calc);$(id).addEventListener("change",calc);});
+function toast(m){var t=$("toast");if(!t)return;t.textContent=m;t.classList.add("show");clearTimeout(toast._t);toast._t=setTimeout(function(){t.classList.remove("show");},2200);}
+function calc(){
+  var ov=num("ov"),nv=num("nv"),rt=num("rt")/100;
+  var a=ov*rt,b=nv*rt,d=b-a;
+  $("oOld").textContent=money(a);
+  $("oNew").textContent=money(b);
+  $("oDiff").textContent=money(d)+" / 年 · "+money(d/12)+" / 月";
+  var pct=ov>0?((nv-ov)/ov*100):0;
+  $("cNote").innerHTML="<b>口径：</b>估值 "+money(ov)+" → "+money(nv)+"（"+(pct>=0?"+":"")+pct.toFixed(1)+"%），税率固定按 "+(rt*100).toFixed(4)+"% 计算。这是算术演示，<b>不预测预算季后的税率</b>；税率下调则实际涨幅更小，不变或上调则接近上面的数。未含消防、学区、特别服务区与固定费用。";
+  return {ov:ov,nv:nv,rt:rt,a:a,b:b,d:d,pct:pct};
+}
+["ov","nv","rt"].forEach(function(i){$(i).addEventListener("input",calc);});
+$("resetCalc").addEventListener("click",function(){$("ov").value=450000;$("nv").value=510000;$("rt").value=0.9046;calc();});
+$("copyCalc").addEventListener("click",function(){
+  var c=calc();
+  var txt="【重估对税单的算术演示】估值 "+money(c.ov)+" → "+money(c.nv)+"（"+(c.pct>=0?"+":"")+c.pct.toFixed(1)+"%），税率固定 "+(c.rt*100).toFixed(4)+"%。\n旧估值年税 "+money(c.a)+"；新估值年税 "+money(c.b)+"；差额 "+money(c.d)+"/年 · "+money(c.d/12)+"/月。\nWake 2027 重估：2027-02-01 提交委员会、02-02 起寄通知、计划 2027-04-30 申诉截止（以县里当年公告为准）。\n固定税率演示，不预测预算季后税率。— Alvin Guo · NC 执照 297862 · alvinguonc.com/tax-reassessment";
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(function(){toast("已复制，去微信粘贴");},function(){toast("复制失败，请手动复制");});}else{toast("此浏览器不支持自动复制");}
+});
 calc();
+var rises=[].slice.call(document.querySelectorAll(".rise"));
+if("IntersectionObserver" in window){
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target);}});},{threshold:.1});
+  rises.forEach(function(el){io.observe(el);});
+}else{rises.forEach(function(el){el.classList.add("in");});}
+window.addEventListener("load",function(){setTimeout(function(){rises.forEach(function(el){if(el.getBoundingClientRect().top<window.innerHeight)el.classList.add("in");});},120);});
 })();
 </script>
 </body>
