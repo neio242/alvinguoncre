@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<script>document.documentElement.classList.add('js');</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>落地北卡 90 天倒计时：按你的落地日算出每项截止日 | Alvin Guo</title>
+<meta name="description" content="填落地日期，按颜色分三级算出该办的事：红色是法定硬截止（NCDMV 60 天换驾照与车辆登记，且须先办 NC 车险），琥珀色是会卡住生活的时间窗，绿色可延后。附北卡个税分年表。清单可复制。">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://alvinguonc.com/landing-90">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 26 24%27%3E%3Cpath d=%27M13 2 24 21H2Z%27 fill=%27none%27 stroke=%27%234E8A6E%27 stroke-width=%272.4%27 stroke-linejoin=%27round%27/%3E%3Ccircle cx=%2713%27 cy=%2714%27 r=%273%27 fill=%27%23D99A2B%27/%3E%3C/svg%3E">
+<meta property="og:title" content="落地北卡 90 天倒计时">
+<meta property="og:description" content="按落地日算截止日；红黄绿三级分权重，清单可复制。">
+<meta property="og:type" content="article">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600;800&family=Noto+Sans+SC:wght@400;500;700;800&display=swap" rel="stylesheet">
+<script>const SITE={name:"Alvin Guo",license:"297862",brokerage:"Cary Raleigh Realty",wechat:"neio24",phone:"919-904-3912",email:"alvin.ncre@gmail.com"};</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://alvinguonc.com/"},{"@type":"ListItem","position":2,"name":"落地 90 天","item":"https://alvinguonc.com/landing-90"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"搬到北卡后多久必须换驾照和车辆登记？","acceptedAnswer":{"@type":"Answer","text":"NCDMV 官方口径：建立永久居住后 60 天内，若要开车须取得北卡驾照；车辆所有权与登记同样有 60 天要求。州内搬家也适用同一时限。"}},{"@type":"Question","name":"外州车险能直接用来上北卡牌照吗？","acceptedAnswer":{"@type":"Answer","text":"不能。要先办北卡的车险，再办牌照。顺序错了会白跑一趟。"}},{"@type":"Question","name":"北卡个人所得税税率是多少？","acceptedAnswer":{"@type":"Answer","text":"2026 税年 3.99%；按 NCDOR 2027 年预扣税表，2027 税年为 3.49%（Session Law 2026-41）。2028 及以后有进一步下调的立法路径，具体以当年官方公告为准。税率下调不等于每个家庭都省税，要看扣除与来源州抵免。"}}]}</script>
+<style>
+:root{
+--forest-900:#0F332C;--forest-800:#16443B;--forest-600:#2A6355;--moss:#4E8A6E;
+--amber:#D99A2B;--amber-deep:#A8761F;--clay:#C05F3C;--teal:#2E8C93;--indigo:#3D5A8A;
+--bg:#EFE7D5;--surface:#F7F1E3;--inset:#E6DCC6;--line:#D8C9AC;--line-soft:#E2D6BC;
+--ink:#22322C;--soft:#5A6A62;--on-dark:#EDE4D2;--on-dark-soft:#A9BFB2;
+--serif:"Noto Serif SC",serif;--sans:"Noto Sans SC",system-ui,sans-serif;--nav-h:62px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);background:var(--bg);color:var(--ink);line-height:1.75;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;background:
+radial-gradient(760px 420px at 6% -8%,rgba(192,95,60,.14),transparent 62%),
+radial-gradient(680px 400px at 96% 2%,rgba(217,154,43,.15),transparent 62%),
+radial-gradient(700px 420px at 50% 108%,rgba(78,138,110,.12),transparent 62%)}
+body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.28;mix-blend-mode:multiply;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='.2'/%3E%3C/svg%3E")}
+::-webkit-scrollbar{width:12px;height:10px}
+::-webkit-scrollbar-track{background:var(--inset)}
+::-webkit-scrollbar-thumb{background:#C4B08A;border-radius:8px;border:3px solid var(--inset)}
+::-webkit-scrollbar-thumb:hover{background:var(--amber-deep)}
+::selection{background:rgba(217,154,43,.32)}
+#prog{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--clay),var(--amber),var(--moss));z-index:70}
+header{position:fixed;inset:0 0 auto;height:var(--nav-h);z-index:60;background:rgba(239,231,213,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav{max-width:1000px;margin:0 auto;height:100%;display:flex;align-items:center;gap:12px;padding:0 20px}
+.brand{display:flex;align-items:center;gap:9px;font-family:var(--serif);font-weight:800;color:var(--forest-800);text-decoration:none;font-size:1rem;white-space:nowrap}
+.nav-links{margin-left:auto;display:flex;align-items:center;gap:4px}
+.nav-links a{color:var(--soft);text-decoration:none;font-size:.84rem;font-weight:700;padding:7px 11px;border-radius:999px;transition:.18s}
+.nav-links a:hover{color:var(--forest-800);background:rgba(78,138,110,.12)}
+.nav-cta{border:none;cursor:pointer;background:linear-gradient(120deg,var(--amber-deep),var(--amber));color:#2A1D05;font-family:var(--sans);font-weight:800;font-size:.82rem;border-radius:999px;padding:9px 16px}
+#menuBtn{display:none;margin-left:auto;border:1.5px solid var(--line);background:var(--surface);color:var(--forest-800);border-radius:10px;padding:7px 12px;font-family:var(--sans);font-weight:700;cursor:pointer}
+#mobilePanel{position:fixed;top:var(--nav-h);left:0;right:0;z-index:59;background:var(--surface);border-bottom:1px solid var(--line);display:none;flex-direction:column;padding:8px 20px 14px}
+#mobilePanel.open{display:flex}
+#mobilePanel a{color:var(--forest-800);text-decoration:none;font-weight:700;padding:10px 0;border-bottom:1px dashed var(--line-soft);font-size:.9rem}
+.wrap{max-width:1000px;margin:0 auto;padding:0 20px}
+.hero{padding:calc(var(--nav-h) + 48px) 0 32px;background:linear-gradient(158deg,var(--forest-900),var(--forest-800) 52%,#1B4E43);color:var(--on-dark);position:relative;overflow:clip}
+.hero::before{content:"";position:absolute;inset:0;opacity:.48;background:radial-gradient(640px 320px at 10% 0%,rgba(192,95,60,.24),transparent 62%),radial-gradient(600px 320px at 92% 100%,rgba(217,154,43,.2),transparent 62%)}
+.hero .wrap{position:relative}
+.kick{display:inline-flex;align-items:center;gap:9px;border:1px solid rgba(237,228,210,.26);background:rgba(237,228,210,.07);border-radius:999px;padding:6px 15px;font-size:.75rem;font-weight:700}
+.kick i{width:6px;height:6px;border-radius:50%;background:var(--clay);font-style:normal}
+.hero h1{font-family:var(--serif);font-size:clamp(1.8rem,4.6vw,2.8rem);font-weight:800;line-height:1.28;margin:16px 0 12px;letter-spacing:-.015em}
+.hero h1 em{font-style:normal;color:var(--amber)}
+.hero p{max-width:40em;color:var(--on-dark-soft);font-size:.97rem;line-height:1.9;margin:0}
+.hero p b{color:var(--on-dark)}
+.legend{display:flex;gap:9px;flex-wrap:wrap;margin:20px 0 0}
+.lgi{display:inline-flex;align-items:center;gap:7px;border:1px solid rgba(237,228,210,.22);background:rgba(237,228,210,.06);border-radius:999px;padding:5px 13px;font-size:.75rem;font-weight:700}
+.lgi i{width:9px;height:9px;border-radius:3px;font-style:normal}
+.deck{position:sticky;top:var(--nav-h);z-index:50;background:rgba(247,241,227,.96);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);transition:box-shadow .25s}
+.deck.stuck{box-shadow:0 10px 26px rgba(15,51,44,.10)}
+.deck-in{max-width:1000px;margin:0 auto;padding:12px 20px}
+.ctrls{display:grid;grid-template-columns:1.1fr 1fr 1fr;gap:10px}
+.cf{display:flex;flex-direction:column;gap:4px}
+.cf label{font-size:.75rem;font-weight:800;color:var(--forest-800)}
+.cf input,.cf select{border:1.5px solid var(--line);border-radius:10px;padding:9px 11px;font-size:.88rem;font-family:var(--sans);color:var(--ink);background:#fff;outline:none}
+.cf input:focus,.cf select:focus{border-color:var(--moss);box-shadow:0 0 0 3px rgba(78,138,110,.16)}
+.tgs{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0 0}
+.tg{display:inline-flex;align-items:center;gap:7px;border:1.5px solid var(--line);background:var(--surface);border-radius:999px;padding:6px 13px;font-size:.78rem;font-weight:700;color:var(--soft);cursor:pointer;font-family:var(--sans);transition:.16s;user-select:none}
+.tg .sw{width:26px;height:15px;border-radius:999px;background:var(--inset);position:relative;transition:.2s;flex:0 0 auto}
+.tg .sw::after{content:"";position:absolute;top:2px;left:2px;width:11px;height:11px;border-radius:50%;background:#fff;transition:.2s}
+.tg.on{color:var(--forest-800);border-color:var(--moss);background:rgba(78,138,110,.12)}
+.tg.on .sw{background:var(--moss)}
+.tg.on .sw::after{left:13px}
+.btn{border:1.5px solid var(--line);background:var(--surface);color:var(--forest-800);border-radius:11px;padding:8px 16px;font-size:.82rem;font-weight:800;cursor:pointer;font-family:var(--sans);transition:.18s;white-space:nowrap}
+.btn:hover{border-color:var(--amber-deep);color:var(--amber-deep)}
+.btn.solid{background:linear-gradient(120deg,var(--forest-800),var(--forest-600));color:var(--on-dark);border:none}
+.count{font-size:.78rem;color:var(--soft);margin-left:auto}
+.count b{font-family:var(--serif);font-size:1rem;color:var(--clay)}
+.body{padding:26px 0 52px}
+.grp{margin:0 0 22px}
+.gh{display:flex;align-items:center;gap:10px;margin:0 0 10px}
+.gh i{width:11px;height:11px;border-radius:3px;font-style:normal;flex:0 0 auto}
+.gh h2{font-family:var(--serif);font-size:1.12rem;font-weight:800;color:var(--forest-900);margin:0}
+.gh span{font-size:.76rem;color:var(--soft);font-weight:700}
+.items{display:grid;gap:9px}
+.it{background:var(--surface);border:1px solid var(--line-soft);border-left:5px solid var(--ic);border-radius:12px;padding:13px 16px;display:grid;grid-template-columns:1fr auto;gap:14px;align-items:center;transition:transform .18s,box-shadow .18s}
+.it:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(15,51,44,.08)}
+.it.done{opacity:.55}
+.it .ib{min-width:0}
+.it b{display:block;font-size:.96rem;color:var(--forest-900);line-height:1.45}
+.it p{margin:3px 0 0;font-size:.83rem;line-height:1.75;color:var(--soft)}
+.it p a{color:var(--forest-600);font-weight:700;text-decoration:none;border-bottom:1px solid rgba(217,154,43,.5)}
+.it .due{text-align:right;flex:0 0 auto}
+.it .dd{font-family:var(--serif);font-size:.95rem;font-weight:800;color:var(--ic);white-space:nowrap}
+.it .dl{font-size:.7rem;color:var(--soft);margin-top:2px}
+.chk{display:block;margin:6px 0 0;border:1.5px solid var(--line);background:var(--bg);border-radius:999px;padding:3px 11px;font-size:.7rem;font-weight:800;color:var(--soft);cursor:pointer;font-family:var(--sans)}
+.chk:hover{border-color:var(--moss);color:var(--forest-600)}
+.it.done .chk{background:var(--moss);border-color:var(--moss);color:#fff}
+.tax{background:var(--inset);border-radius:14px;padding:16px 18px;margin:0 0 22px}
+.tax h2{font-family:var(--serif);font-size:1.05rem;color:var(--forest-900);margin:0 0 4px}
+.tax .ts{font-size:.78rem;color:var(--soft);margin:0 0 11px}
+.ttb{width:100%;border-collapse:collapse;font-size:.86rem;background:var(--surface);border:1px solid var(--line-soft);border-radius:11px;overflow:hidden}
+.ttb th{background:var(--forest-800);color:var(--on-dark);padding:9px 11px;text-align:left;font-size:.75rem}
+.ttb td{padding:9px 11px;border-bottom:1px solid var(--line-soft);color:#33423B}
+.ttb tr:last-child td{border-bottom:none}
+.ttb td:first-child{font-weight:800;color:var(--forest-900);white-space:nowrap}
+.ttb td.num{font-family:var(--serif);font-weight:800;color:var(--amber-deep);white-space:nowrap}
+.tax .tn{font-size:.78rem;color:var(--soft);line-height:1.8;margin:10px 0 0}
+.tax .tn b{color:var(--forest-900)}
+.tax .tn a{color:var(--forest-600);font-weight:700}
+.linkbar{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:0 0 22px}
+.lb{background:var(--surface);border:1px solid var(--line-soft);border-left:4px solid var(--lc,var(--teal));border-radius:13px;padding:14px 16px;text-decoration:none;color:inherit;transition:.18s}
+.lb:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(15,51,44,.1)}
+.lb b{display:block;font-family:var(--serif);font-size:.94rem;color:var(--forest-900);margin-bottom:4px}
+.lb span{font-size:.79rem;color:var(--soft);line-height:1.7}
+.srcs{background:var(--inset);border-radius:14px;padding:16px 18px;font-size:.8rem;line-height:1.95;color:var(--soft)}
+.srcs b{color:var(--forest-900)}
+.srcs a{color:var(--forest-600);font-weight:700}
+.srcs ul{margin:8px 0 0;padding-left:20px}
+.srcs li{margin:5px 0}
+footer{background:var(--forest-900);color:var(--on-dark-soft);padding:34px 0 28px;font-size:.8rem}
+.vrow{display:flex;gap:8px;flex-wrap:wrap;padding-bottom:14px;border-bottom:1px solid rgba(237,228,210,.14)}
+.vrow a,.vrow span{display:inline-flex;align-items:center;gap:6px;border:1px solid rgba(237,228,210,.2);border-radius:999px;padding:5px 12px;font-size:.76rem;font-weight:700;color:var(--on-dark);text-decoration:none}
+.vrow i{width:5px;height:5px;border-radius:50%;background:var(--moss);font-style:normal}
+.idx{margin:14px 0 0;line-height:2;font-size:.77rem}
+.idx a{color:var(--on-dark-soft);text-decoration:none;border-bottom:1px solid rgba(169,191,178,.26)}
+.idx a:hover{color:var(--amber);border-color:var(--amber)}
+.cr{margin:14px 0 0;font-size:.74rem;line-height:1.85;color:#7E968A}
+#toTop{position:fixed;right:18px;bottom:18px;width:42px;height:42px;border-radius:50%;border:none;background:var(--forest-800);color:var(--on-dark);font-size:1.05rem;cursor:pointer;opacity:0;pointer-events:none;transition:.25s;z-index:55}
+#toTop.show{opacity:1;pointer-events:auto}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(16px);background:var(--forest-900);color:var(--on-dark);border-radius:999px;padding:10px 22px;font-size:.85rem;opacity:0;pointer-events:none;transition:.28s;z-index:80}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+@media (max-width:820px){.ctrls{grid-template-columns:1fr 1fr}.linkbar{grid-template-columns:1fr}.it{grid-template-columns:1fr}.it .due{text-align:left;display:flex;gap:10px;align-items:center}}
+@media (max-width:640px){.nav-links{display:none}#menuBtn{display:block}.ctrls{grid-template-columns:1fr}.wrap,.deck-in{padding-left:16px;padding-right:16px}.count{margin-left:0;width:100%}}
+</style>
+</head>
+<body>
+<div id="prog"></div>
+<header>
+  <nav class="nav">
+    <a class="brand" href="/"><svg width="24" height="22" viewBox="0 0 26 24" aria-hidden="true"><path d="M13 2 24 21H2Z" fill="none" stroke="#2A6355" stroke-width="2.2" stroke-linejoin="round"/><circle cx="13" cy="14" r="3" fill="#C05F3C"/></svg>三角区 · Alvin Guo</a>
+    <div class="nav-links">
+      <a href="/">首页</a><a href="/articles">文章目录</a><a href="/rent-first-or-buy">先租还是买</a><a href="/tools/relocation-check">落地 10 问</a>
+      <button class="nav-cta" type="button" data-cp="neio24">复制微信</button>
+    </div>
+    <button id="menuBtn" aria-expanded="false" aria-controls="mobilePanel">菜单 ☰</button>
+  </nav>
+</header>
+<div id="mobilePanel"><a href="/">首页</a><a href="/articles">文章目录</a><a href="/rent-first-or-buy">先租还是买</a><a href="/tools/relocation-check">落地 10 问</a><a href="/#contact">联系</a></div>
+
+<section class="hero">
+  <div class="wrap">
+    <span class="kick"><i></i>填一个日期，算出你的截止日</span>
+    <h1>落地北卡 <em>90 天</em>，什么时候必须办完什么。</h1>
+    <p>只有三级：<b>红色是法定硬截止</b>，琥珀色会卡住生活，绿色可以往后放。不写办证攻略，只写规则要求的时间点和官方入口。</p>
+    <div class="legend">
+      <span class="lgi"><i style="background:#C05F3C"></i>法定硬截止</span>
+      <span class="lgi"><i style="background:#D99A2B"></i>会卡住生活</span>
+      <span class="lgi"><i style="background:#4E8A6E"></i>可以往后放</span>
+    </div>
+  </div>
+</section>
+
+<div class="deck" id="deck">
+  <div class="deck-in">
+    <div class="ctrls">
+      <div class="cf"><label for="land">落地日期</label><input id="land" type="date"></div>
+      <div class="cf"><label for="from">从哪里搬</label><select id="from"><option value="out">美国其他州</option><option value="in">北卡州内</option><option value="intl">海外</option></select></div>
+      <div class="cf"><label for="house">先租还是已买</label><select id="house"><option value="rent">先租</option><option value="buy">已买房</option><option value="undecided">还没定</option></select></div>
+    </div>
+    <div class="tgs">
+      <button class="tg on" id="tgCar" type="button" aria-pressed="true"><span class="sw"></span>有车要开</button>
+      <button class="tg on" id="tgKid" type="button" aria-pressed="true"><span class="sw"></span>孩子要入学</button>
+      <button class="btn" id="reset" type="button">重置</button>
+      <button class="btn solid" id="copy" type="button">复制我的清单</button>
+      <span class="count">硬截止还剩 <b id="days">—</b> 天</span>
+    </div>
+  </div>
+</div>
+
+<div class="body">
+  <div class="wrap">
+    <div id="groups"></div>
+
+    <div class="tax">
+      <h2>顺带一件税务的事：北卡个税分年在降</h2>
+      <p class="ts">别把某一年的税率当成"以后一直这样"。</p>
+      <table class="ttb">
+        <tr><th>税年</th><th>税率</th><th>依据</th></tr>
+        <tr><td>2026</td><td class="num">3.99%</td><td>NCDOR 税率表：2025 之后的税年为 3.99%</td></tr>
+        <tr><td>2027</td><td class="num">3.49%</td><td>NCDOR 2027 预扣税表，Session Law 2026-41</td></tr>
+        <tr><td>2028 及以后</td><td class="num">待官方公告</td><td>有进一步下调的立法路径，生效状态以当年 NCDOR 公告为准</td></tr>
+      </table>
+      <p class="tn"><b>注意：</b>税率下调不等于每个家庭都省税。要看你的扣除、收入结构，以及来源州的抵免规则。跨境与跨州税务请咨询持牌 CPA。相关：<a href="https://www.ncdor.gov/taxes-forms/individual-income-tax/tax-rate-schedules" rel="noopener">NCDOR 税率表</a></p>
+    </div>
+
+    <div class="linkbar">
+      <a class="lb" style="--lc:#C05F3C" href="/school-assignment"><b>学区按门牌查</b><span>邮编不等于学区；入学学年与容量一起看。</span></a>
+      <a class="lb" style="--lc:#7A5C8E" href="/remote-buy"><b>人还没到怎么买</b><span>时差、签字、尽调期截止日下午 5:00。</span></a>
+      <a class="lb" style="--lc:#D99A2B" href="/rent-first-or-buy"><b>先租还是直接买</b><span>六题给倾向；四种情况我建议先租。</span></a>
+      <a class="lb" style="--lc:#2E8C93" href="/tools/relocation-check"><b>要准备多少现金</b><span>落地清单＋预算区间，浏览器里算。</span></a>
+      <a class="lb" style="--lc:#4E8A6E" href="/moving-cost-600k"><b>每月养房多少钱</b><span>地税＋保险＋HOA＋维护，六镇对比。</span></a>
+      <a class="lb" style="--lc:#3D5A8A" href="/inspection-repairs"><b>验房问题谁负责</b><span>卖家无法定维修义务；310-T 签字才绑定。</span></a>
+    </div>
+
+    <div class="srcs">
+      <b>来源与免责</b>
+      <ul>
+        <li>建立永久居住后 60 天内须取得北卡驾照（若要开车）：<a href="https://www.ncdot.gov/dmv/help/moving/Pages/new-residents.aspx" rel="noopener">NCDMV · Moving to North Carolina</a></li>
+        <li>搬来北卡或州内搬家，60 天内换证与车辆登记：<a href="https://www.ncdot.gov/dmv/help/moving/Pages/default.aspx" rel="noopener">NCDMV · Moving Information</a></li>
+        <li>2026 税年 3.99%、2025 之后适用：<a href="https://www.ncdor.gov/taxes-forms/individual-income-tax/tax-rate-schedules" rel="noopener">NCDOR 税率表</a>；2027 为 3.49%（SL 2026-41）：<a href="https://www.ncdor.gov/income-tax-withholding-tables-and-instructions-employers/open" rel="noopener">NCDOR 2027 预扣税表</a></li>
+      </ul>
+      核对日期 2026-12-22。红色项为官方公布的时限；琥珀与绿色项是<strong>我的建议节奏，不是法定期限</strong>。车辆登记另有就业、州际互惠等可能提前触发的条件，个案以 NCDMV 与你的保单为准。本页不构成法律或税务意见。
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="wrap">
+    <div class="vrow">
+      <a href="https://www.ncrec.gov/" target="_blank" rel="noopener"><i></i>NC 执照 297862 · 可核验</a>
+      <a href="https://caryraleighrealty.com/agent/alvin-guo" target="_blank" rel="noopener"><i></i>Cary Raleigh Realty 档案</a>
+      <a href="https://www.zillow.com/profile/alvin%20ncre" target="_blank" rel="noopener"><i></i>Zillow 5.0★</a>
+      <span><i></i>不转手 · 本人跟到底</span>
+    </div>
+    <p class="idx"><a href="/">首页</a> · <a href="/articles">文章目录</a> · <a href="/rent-first-or-buy">先租还是买</a> · <a href="/tools/relocation-check">落地 10 问</a> · <a href="/moving-cost-600k">养房月账</a> · <a href="/remote-buy">远程买房</a> · <a href="/school-assignment">学区核验</a> · <a href="/inspection-repairs">验房维修</a> · <a href="/commission">经纪人费用</a> · <a href="/who">谁适合</a> · <a href="/sitemap.xml">sitemap</a></p>
+    <p class="cr">© <span id="yr">2026</span> Alvin Guo · Cary Raleigh Realty · NC 执照 297862。更新于 2026-12-22。</p>
+  </div>
+</footer>
+<button id="toTop" aria-label="回到顶部">↑</button><div id="toast" role="status"></div>
+
+<script>
+(function(){
+"use strict";
+function $(i){return document.getElementById(i);}
+function toast(m){var t=$("toast");t.textContent=m;t.classList.add("show");clearTimeout(toast._t);toast._t=setTimeout(function(){t.classList.remove("show");},2200);}
+function pad(n){return String(n).padStart(2,"0");}
+function fmt(d){return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());}
+function addDays(d,n){var x=new Date(d.getTime());x.setDate(x.getDate()+n);return x;}
+var S={car:true,kid:true,done:{}};
+var ITEMS=[
+ {id:"ins",lv:0,t:"先办北卡车险",p:"外州保单不能用来上北卡牌照。顺序错了会白跑。",off:0,offLabel:"落地即办",need:"car",link:["https://www.ncdot.gov/dmv/help/moving/Pages/new-residents.aspx","NCDMV"]},
+ {id:"dl",lv:0,t:"换北卡驾照",p:"建立永久居住后 60 天内。州内搬家同样适用。",off:60,need:"car",link:["https://www.ncdot.gov/dmv/help/moving/Pages/new-residents.aspx","NCDMV"]},
+ {id:"reg",lv:0,t:"车辆所有权与登记",p:"同样 60 天。另有就业、州际互惠等可能提前触发的条件。",off:60,need:"car",link:["https://www.ncdot.gov/dmv/help/moving/Pages/default.aspx","NCDMV"]},
+ {id:"sch",lv:1,t:"学区地址核验＋入学注册",p:"先按门牌查对口学校与容量，再约注册。邮编不算。",off:14,need:"kid",link:["/school-assignment","学区核验页"]},
+ {id:"util",lv:1,t:"水电网开户＋住址证明",p:"没有住址证明，后面换证和注册都会卡。",off:14,need:"always"},
+ {id:"addr",lv:1,t:"银行、雇主、保险地址更新",p:"账单地址不一致会让审核和理赔变慢。",off:30,need:"always"},
+ {id:"buy",lv:1,t:"若已买房：确认尽调与过户截止日",p:"尽调期截止是约定日下午 5:00，卖家无义务延期。",off:0,offLabel:"按合同",need:"buy",link:["/remote-buy","远程买房页"]},
+ {id:"med",lv:2,t:"家庭医生／牙医建档",p:"不急，但别等到生病才找。",off:60,need:"always"},
+ {id:" insp",lv:2,t:"新房主：建立维护基线",p:"记下屋顶、HVAC、热水器年份，后面预算才准。",off:90,need:"buy",link:["/moving-cost-600k","养房月账"]},
+ {id:"lib",lv:2,t:"图书馆卡／社区中心",p:"带娃熟悉社区最省钱的一步。",off:90,need:"always"}
+];
+var LV=[{n:"法定硬截止",c:"#C05F3C",s:"官方公布的时限"},{n:"会卡住生活",c:"#D99A2B",s:"我的建议节奏，非法定"},{n:"可以往后放",c:"#4E8A6E",s:"我的建议节奏，非法定"}];
+function landDate(){
+  var v=$("land").value;
+  if(!v)return null;
+  var a=v.split("-");
+  return new Date(+a[0],+a[1]-1,+a[2]);
+}
+function visible(it){
+  if(it.need==="car"&&!S.car)return false;
+  if(it.need==="kid"&&!S.kid)return false;
+  if(it.need==="buy"&&$("house").value!=="buy")return false;
+  return true;
+}
+function render(){
+  var d=landDate(),html="";
+  for(var lv=0;lv<3;lv++){
+    var list=ITEMS.filter(function(it){return it.lv===lv&&visible(it);});
+    if(!list.length)continue;
+    html+='<div class="grp"><div class="gh"><i style="background:'+LV[lv].c+'"></i><h2>'+LV[lv].n+'</h2><span>'+LV[lv].s+' · '+list.length+' 项</span></div><div class="items">';
+    list.forEach(function(it){
+      var dd="—",dl=it.offLabel||("落地后 "+it.off+" 天内");
+      if(d){
+        if(it.offLabel==="按合同"){dd="按合同";}
+        else{dd=fmt(addDays(d,it.off));}
+      }
+      var link=it.link?' <a href="'+it.link[0]+'"'+(it.link[0].indexOf("http")===0?' target="_blank" rel="noopener"':'')+'>'+it.link[1]+' →</a>':'';
+      var isDone=!!S.done[it.id];
+      html+='<div class="it'+(isDone?" done":"")+'" style="--ic:'+LV[lv].c+'"><div class="ib"><b>'+it.t+'</b><p>'+it.p+link+'</p></div>'
+        +'<div class="due"><div class="dd">'+dd+'</div><div class="dl">'+dl+'</div><button class="chk" type="button" data-id="'+it.id+'">'+(isDone?"已完成":"标记完成")+'</button></div></div>';
+    });
+    html+='</div></div>';
+  }
+  $("groups").innerHTML=html;
+  $("groups").querySelectorAll(".chk").forEach(function(b){
+    b.addEventListener("click",function(){
+      var id=b.getAttribute("data-id");
+      if(S.done[id])delete S.done[id];else S.done[id]=1;
+      render();
+    });
+  });
+  if(d&&S.car){
+    var due=addDays(d,60),today=new Date();
+    today.setHours(0,0,0,0);
+    var left=Math.ceil((due-today)/86400000);
+    $("days").textContent=left>=0?left:0;
+  }else{$("days").textContent="—";}
+}
+function initDate(){
+  var t=new Date();t.setDate(t.getDate()+30);
+  $("land").value=fmt(t);
+}
+["land","from","house"].forEach(function(i){$(i).addEventListener("change",render);$(i).addEventListener("input",render);});
+[["tgCar","car"],["tgKid","kid"]].forEach(function(p){
+  $(p[0]).addEventListener("click",function(){
+    S[p[1]]=!S[p[1]];
+    $(p[0]).classList.toggle("on",S[p[1]]);
+    $(p[0]).setAttribute("aria-pressed",S[p[1]]?"true":"false");
+    render();
+  });
+});
+$("reset").addEventListener("click",function(){S={car:true,kid:true,done:{}};$("tgCar").classList.add("on");$("tgKid").classList.add("on");$("tgCar").setAttribute("aria-pressed","true");$("tgKid").setAttribute("aria-pressed","true");$("from").value="out";$("house").value="rent";initDate();render();});
+$("copy").addEventListener("click",function(){
+  var d=landDate();
+  var fromTxt={out:"美国其他州",in:"北卡州内",intl:"海外"}[$("from").value];
+  var houseTxt={rent:"先租",buy:"已买房",undecided:"还没定"}[$("house").value];
+  var L=["【落地北卡 90 天 · 我的清单】","落地日："+(d?fmt(d):"未填")+"｜从"+fromTxt+"搬来｜"+houseTxt];
+  for(var lv=0;lv<3;lv++){
+    var list=ITEMS.filter(function(it){return it.lv===lv&&visible(it);});
+    if(!list.length)continue;
+    L.push("");L.push("〔"+LV[lv].n+"〕"+(lv===0?"官方法定时限":"建议节奏，非法定"));
+    list.forEach(function(it){
+      var dd="";
+      if(d){dd=it.offLabel==="按合同"?"按合同":fmt(addDays(d,it.off));}
+      L.push((S.done[it.id]?"✓ ":"· ")+it.t+(dd?"（"+dd+"）":"")+" — "+it.p);
+    });
+  }
+  L.push("");L.push("北卡个税：2026 税年 3.99%，2027 税年 3.49%（SL 2026-41），2028 及以后以官方公告为准。税率降低不等于每个家庭都省税。");
+  L.push("红色项为官方时限；其余为建议节奏。个案以 NCDMV 与你的保单为准。");
+  L.push("— Alvin Guo · NC 执照 297862 · alvinguonc.com/landing-90");
+  var txt=L.join("\n");
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(function(){toast("已复制，去微信粘贴");},function(){toast("复制失败，请手动选择");});}else{toast("此浏览器不支持自动复制");}
+});
+document.querySelectorAll("[data-cp]").forEach(function(b){b.addEventListener("click",function(){var v=b.getAttribute("data-cp");if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(v).then(function(){toast("已复制微信 "+v);},function(){toast("微信号："+v);});}else{toast("微信号："+v);}});});
+var mb=$("menuBtn"),mp=$("mobilePanel");
+mb.addEventListener("click",function(){var o=mp.classList.toggle("open");mb.setAttribute("aria-expanded",o?"true":"false");});
+mp.querySelectorAll("a").forEach(function(a){a.addEventListener("click",function(){mp.classList.remove("open");mb.setAttribute("aria-expanded","false");});});
+var tt=$("toTop"),deck=$("deck");
+window.addEventListener("scroll",function(){
+  var h=document.documentElement,d=h.scrollHeight-h.clientHeight;
+  $("prog").style.width=(d>0?h.scrollTop/d*100:0)+"%";
+  tt.classList.toggle("show",h.scrollTop>520);
+  deck.classList.toggle("stuck",deck.getBoundingClientRect().top<=62+1);
+},{passive:true});
+tt.addEventListener("click",function(){window.scrollTo({top:0,behavior:"smooth"});});
+$("yr").textContent=new Date().getFullYear();
+initDate();render();
+})();
+</script>
+</body>
+</html>
