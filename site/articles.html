@@ -147,6 +147,7 @@ header{position:fixed;inset:0 0 auto;height:var(--nav-h);z-index:60;background:r
 .askin .txt{position:relative}
 .askin h2{font-family:var(--serif);font-size:1.2rem;margin:0 0 6px;color:var(--on-dark)}
 .askin p{margin:0;font-size:.88rem;color:var(--on-dark-soft);line-height:1.8}
+.askin p b{color:var(--on-dark)}
 .askbtns{position:relative;display:flex;gap:10px;flex-wrap:wrap}
 .askbtns button,.askbtns a{border:none;cursor:pointer;text-decoration:none;font-family:var(--sans);font-weight:800;font-size:.88rem;border-radius:999px;padding:12px 24px;white-space:nowrap}
 .askbtns .p{background:linear-gradient(120deg,var(--amber-deep),var(--amber));color:#2A1D05;box-shadow:0 10px 24px rgba(217,154,43,.24)}
@@ -154,6 +155,7 @@ header{position:fixed;inset:0 0 auto;height:var(--nav-h);z-index:60;background:r
 footer{background:var(--forest-900);color:var(--on-dark-soft);padding:40px 0 30px;font-size:.82rem}
 .verify{display:flex;gap:9px;flex-wrap:wrap;padding-bottom:16px;border-bottom:1px solid rgba(237,228,210,.14)}
 .verify a,.verify span{display:inline-flex;align-items:center;gap:7px;border:1px solid rgba(237,228,210,.2);border-radius:999px;padding:6px 13px;font-size:.77rem;font-weight:700;color:var(--on-dark);text-decoration:none}
+.verify a:hover{border-color:var(--moss)}
 .verify i{width:5px;height:5px;border-radius:50%;background:var(--moss);font-style:normal}
 .idxline{margin:16px 0 0;line-height:2.05;font-size:.78rem}
 .idxline a{color:var(--on-dark-soft);text-decoration:none;border-bottom:1px solid rgba(169,191,178,.28)}
@@ -184,14 +186,14 @@ footer{background:var(--forest-900);color:var(--on-dark-soft);padding:40px 0 30p
   <nav class="nav" aria-label="主导航">
     <a class="brand" href="/"><svg width="25" height="23" viewBox="0 0 26 24" aria-hidden="true"><path d="M13 2 24 21H2Z" fill="none" stroke="#2A6355" stroke-width="2.2" stroke-linejoin="round"/><circle cx="13" cy="14" r="3" fill="#D99A2B"/></svg>三角区 · Alvin Guo</a>
     <div class="nav-links">
-      <a href="/">首页</a><a href="/articles" class="on">文章目录</a><a href="/rent-first-or-buy">先租还是买</a><a href="/landing-90">落地 90 天</a><a href="/who#promise">不转手承诺</a>
+      <a href="/">首页</a><a href="/articles" class="on">文章目录</a><a href="/agent-interview">面试经纪人</a><a href="/rent-first-or-buy">先租还是买</a><a href="/landing-90">落地 90 天</a>
       <button class="nav-cta" type="button" data-cp="neio24">复制微信 neio24</button>
     </div>
     <button id="menuBtn" aria-expanded="false" aria-controls="mobilePanel">菜单 ☰</button>
   </nav>
 </header>
 <div id="mobilePanel">
-  <a href="/">首页</a><a href="/articles">文章目录</a><a href="/rent-first-or-buy">先租还是买</a><a href="/landing-90">落地 90 天</a><a href="/who#promise">不转手承诺</a><a href="/#contact">联系 / 免费 15 分钟</a>
+  <a href="/">首页</a><a href="/articles">文章目录</a><a href="/agent-interview">面试经纪人 6 问</a><a href="/rent-first-or-buy">先租还是买</a><a href="/landing-90">落地 90 天</a><a href="/#contact">联系 / 免费 15 分钟</a>
 </div>
 
 <section class="hero">
@@ -264,11 +266,12 @@ footer{background:var(--forest-900);color:var(--on-dark-soft);padding:40px 0 30p
   <div class="askin">
     <div class="txt">
       <h2>没找到你要的那一条？</h2>
-      <p>直接说你的情况：人在哪、预算多少、什么时候搬。我先告诉你需要查什么、不需要查什么。免费 15 分钟，不推销。</p>
+      <p>直接说你的情况：人在哪、预算多少、什么时候搬。我先告诉你需要查什么、不需要查什么。<b>免费 15 分钟，不推销。</b>微信 neio24 · 电话/短信 919-904-3912。</p>
     </div>
     <div class="askbtns">
       <button class="p" type="button" data-cp="neio24">复制微信 neio24</button>
-      <a class="s" href="/#contact">看联系方式</a>
+      <a class="s" href="tel:+19199043912">打 919-904-3912</a>
+      <a class="s" href="/#contact">看全部联系方式</a>
     </div>
   </div>
 </div>
@@ -279,12 +282,14 @@ footer{background:var(--forest-900);color:var(--on-dark-soft);padding:40px 0 30p
       <a href="https://www.ncrec.gov/" target="_blank" rel="noopener"><i></i>NC 执照 297862 · 可核验</a>
       <a href="https://caryraleighrealty.com/agent/alvin-guo" target="_blank" rel="noopener"><i></i>Cary Raleigh Realty 官方档案</a>
       <a href="https://www.zillow.com/profile/alvin%20ncre" target="_blank" rel="noopener"><i></i>Zillow 5.0★ 客户评价</a>
+      <a href="tel:+19199043912"><i></i>电话/短信 919-904-3912</a>
+      <span><i></i>微信 neio24</span>
       <span><i></i>REALTOR® · Doorify MLS</span>
     </div>
     <p class="idxline">
       <a href="/">首页</a> · <a href="/agent-interview">面试经纪人 6 问</a> · <a href="/rent-first-or-buy">先租还是买</a> · <a href="/landing-90">落地 90 天</a> · <a href="/who#promise">不转手承诺</a> · <a href="/commission">经纪人费用</a> · <a href="/moving-cost-600k">60万养房月账</a> · <a href="/menu">点菜式选镇</a> · <a href="/life">六问安家剧本</a> · <a href="/town-radar">六镇五维对比</a> · <a href="/cases">六类难单</a> · <a href="/remote-buy">远程买房</a> · <a href="/gift-funds">父母汇首付</a> · <a href="/h1b-mortgage">H-1B 贷款</a> · <a href="/school-assignment">学区地址核验</a> · <a href="/tax-reassessment">房产税重估</a> · <a href="/hoa-rental">HOA 限租</a> · <a href="/appraisal-gap">估价低了怎么办</a> · <a href="/buy-before-sell">先买后卖</a> · <a href="/inspection-repairs">验房维修</a> · <a href="/who">谁适合找 Alvin</a> · <a href="/data">数据快照</a> · <a href="/laws">法规追踪</a> · <a href="/tools/relocation-check">落地现金 10 问</a> · <a href="/tools/roi">回报率模拟器</a> · <a href="/tools/rent-vs-buy">以买代租</a> · <a href="/terms">数据条款</a> · <a href="/sitemap.xml">sitemap</a>
     </p>
-    <p class="cr">© <span id="yr">2026</span> Alvin Guo · Cary Raleigh Realty · NC 执照 297862。目录内每篇均附来源与核对日期；内容为一般性信息，不构成法律、税务、贷款建议，也不构成报价或回报承诺。更新于 2026-12-22。</p>
+    <p class="cr">© <span id="yr">2026</span> Alvin Guo · Cary Raleigh Realty · NC 执照 297862 · 微信 neio24 · 电话/短信 919-904-3912 · alvin.ncre@gmail.com。目录内每篇均附来源与核对日期；内容为一般性信息，不构成法律、税务、贷款建议，也不构成报价或回报承诺。更新于 2026-12-22。</p>
   </div>
 </footer>
 <button id="toTop" aria-label="回到顶部">↑</button><div id="toast" role="status"></div>
@@ -316,12 +321,12 @@ var DATA=[
  {h:"/appraisal-gap",t:"估价低了必须自己补现金吗？",a:"补的是<b>差额 × 贷款成数</b>那一块，不是全额差额；退出窗口只有尽调期，ROV 通常一次。",c:"loan",m:5,u:"2026-12-22",tool:0,qa:1,k:"估价 appraisal 缺口 LTV ROV 复议 comp 首付 贷款成数"},
  {h:"/buy-before-sell",t:"旧房没卖，能先在 Cary 买吗？",a:"<b>能。</b>5(b) 只是披露不是退出权；contingency 须律师起草（<b>2A2-T 已于 2019-07 废止</b>）；重叠期现金流先算上限。",c:"loan",m:6,u:"2026-12-22",tool:0,qa:1,k:"先买后卖 换房 重叠期 2A2-T已废止 律师附加条款 2A8-T departing residence rent-back"},
  {h:"/school-assignment",t:"Cary 地址 = Davis Drive Middle？",a:"<b>不一定。</b>邮寄地址不绑定学校；按门牌＋入学学年＋容量查 WCPSS 官方工具。",c:"school",m:5,u:"2026-12-18",tool:0,qa:1,k:"学区 学校 WCPSS Davis Drive 邮编 27519 容量 GreatSchools"},
- {h:"/tools/rent-vs-buy",t:"以买代租四年对照器",a:"在校租金 vs 买房全周期净成本，<b>含毕业转租与卖出成本</b>，Duke/UNC 家长适用。",c:"school",m:4,u:"2026-12-15",tool:1,qa:0,k:"以买代租 留学生 家长 Duke UNC 四年 租金 对照"},
+ {h:"/tools/rent-vs-buy",t:"以买代租四年对照器",a:"在校租金 vs 买房全周期净成本，<b>含毕业转租与卖出</b>。默认示例与持有年限、房价涨幅两张敏感表。",c:"school",m:6,u:"2026-12-22",tool:1,qa:1,k:"以买代租 留学生 家长 Duke UNC NC State 四年 租金 对照 转租 敏感表"},
  {h:"/inspection-repairs",t:"验房漏水、地基裂缝，卖家必须修吗？",a:"<b>不必须。</b>310-T 签字才绑定。我的做法：<b>要修理 invoice 或报价，再谈 credit</b>。问题按代价分档，个案判断。",c:"school",m:6,u:"2026-12-22",tool:0,qa:1,k:"验房 漏水 地基 裂缝 维修 310-T invoice 报价 credit 代价分档 爬行空间 白蚁 氡 radon 化粪池 水井 洪水 加建报批"},
  {h:"/tax-reassessment",t:"重估那年，房产税会暴涨吗？",a:"<b>估值涨 ≠ 税单同比例涨。</b>Wake 2027：通知 2 月起寄、计划 4/30 申诉截止，以县里公告为准。",c:"law",m:6,u:"2026-12-22",tool:0,qa:1,k:"重估 revaluation 房产税 税单 Wake 2027 申诉 BOER 4月30日"},
  {h:"/laws",t:"北卡房产法规追踪",a:"SL 2026-54（2027-04-01 生效）、Wake 重估、Form 2-T 年度修订，<b>倒计时实时算</b>。",c:"law",m:4,u:"2026-12-22",tool:1,qa:0,k:"法规 SL 2026-54 外国买家 军事 50英里 Fort Bragg Form 2-T 倒计时 2A2-T已废止"},
  {h:"/hoa-rental",t:"HOA 能限长租、禁 Airbnb 吗？",a:"<b>能。</b>限制写在 Amendment 里，不在口头承诺里；自住也要先看，以后想租就卡住。",c:"invest",m:5,u:"2026-12-18",tool:0,qa:1,k:"HOA 限租 短租 Airbnb Declaration Amendment 出租比例"},
- {h:"/tools/roi",t:"投资房回报率模拟器",a:"15 vs 30 年月供与现金流、CoC、持有 N 年 IRR，<b>附敏感表</b>，假设可改。",c:"invest",m:4,u:"2026-12-15",tool:1,qa:0,k:"投资 回报率 ROI CoC IRR 现金流 15年 30年 敏感表"},
+ {h:"/tools/roi",t:"投资房回报率模拟器",a:"15 vs 30 年月供与现金流、CoC、持有 N 年 IRR，<b>附敏感表</b>，假设可改。",c:"invest",m:5,u:"2026-12-22",tool:1,qa:0,k:"投资 回报率 ROI CoC IRR 现金流 15年 30年 敏感表"},
  {h:"/town-radar",t:"六镇五维对比（2026-11 实测）",a:"可负担／流动性／宜居／社区／通勤，<b>五科一眼看完</b>；六镇税率已补齐，逐格标来源。",c:"town",m:7,u:"2026-12-22",tool:1,qa:0,k:"六镇 五维 雷达 Cary Apex Raleigh Durham Chapel Hill Morrisville 税率"},
  {h:"/menu",t:"点菜式选镇（三画面）",a:"填预算看六镇：<b>好不好买卖／过去涨多少／变松变紧</b>，结论高亮＋静态数字表。",c:"town",m:4,u:"2026-12-19",tool:1,qa:0,k:"点菜 选镇 预算 DOM 库存 售挂比 涨跌 双向轴"},
  {h:"/life",t:"六问安家剧本",a:"不问预算，问<b>周末怎么过、白天吵不吵、邻居靠什么吃饭</b>，40 秒对出最像你的镇。",c:"town",m:3,u:"2026-12-22",tool:1,qa:0,k:"安家剧本 六题 生活方式 白天 夜间 人口 邻居 行业"},
@@ -440,7 +445,7 @@ $("copyList").addEventListener("click",function(){
   if(!list.length){toast("当前没有内容可复制");return;}
   var txt="【北卡三角区买房 · 我的阅读清单】共 "+list.length+" 篇\n"+list.map(function(d,i){
     return (i+1)+". ["+CATS[d.c].n+"] "+d.t+"\n   "+d.a.replace(/<[^>]+>/g,"")+"\n   https://alvinguonc.com"+d.h;
-  }).join("\n")+"\n\n— Alvin Guo · NC 执照 297862 · Cary Raleigh Realty · 微信 neio24";
+  }).join("\n")+"\n\n— Alvin Guo · NC 执照 297862 · Cary Raleigh Realty · 微信 neio24 · 919-904-3912";
   if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(function(){toast("已复制 "+list.length+" 篇，去微信粘贴");},function(){toast("复制失败，请手动选择");});}
   else{toast("此浏览器不支持自动复制");}
 });
