@@ -1,22 +1,22 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
+<script>document.documentElement.classList.add('js');</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>三角区出租房回报率模拟器：15年 vs 30年房贷 | Alvin Guo</title>
 <meta name="description" content="输入房价、首付、利率、租金与持有成本，实时对比15年与30年贷款的月供、现金流、现金回报率CoC，以及持有1/3/5/7/10年的总利润与年化IRR。所有默认值可改、标口径。">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://alvinguonc.com/tools/roi">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 26 24%27%3E%3Cpath d=%27M13 2 24 21H2Z%27 fill=%27none%27 stroke=%27%234F7059%27 stroke-width=%272.4%27 stroke-linejoin=%27round%27/%3E%3Ccircle cx=%2713%27 cy=%2714%27 r=%273%27 fill=%27%23D98E73%27/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 26 24%27%3E%3Cpath d=%27M13 2 24 21H2Z%27 fill=%27none%27 stroke=%27%234E8A6E%27 stroke-width=%272.4%27 stroke-linejoin=%27round%27/%3E%3Ccircle cx=%2713%27 cy=%2714%27 r=%273%27 fill=%27%23D99A2B%27/%3E%3C/svg%3E">
 <meta property="og:title" content="投资房回报率模拟器（15 vs 30 年）｜Alvin Guo">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://alvinguonc.com/tools/roi">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600;800&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
-<script type="application/ld+json">
-{"@context":"https://schema.org","@type":"SoftwareApplication","name":"三角区出租房回报率模拟器","applicationCategory":"FinanceApplication","operatingSystem":"Any (web)","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"对比15年与30年贷款下出租房的月供、现金流、CoC与持有N年IRR。"}
-</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"三角区出租房回报率模拟器","applicationCategory":"FinanceApplication","operatingSystem":"Any (web)","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"对比15年与30年贷款下出租房的月供、现金流、CoC与持有N年IRR。"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"15 年和 30 年贷款，哪个回报更好？","acceptedAnswer":{"@type":"Answer","text":"取决于持有多久。15 年月供高、现金流紧，但本金累积快；短持有（1–3 年）两者 IRR 都常为负（卖出成本摊不开），长持有（7–10 年）15 年慢慢反超。看持有年限敏感表。"}},{"@type":"Question","name":"为什么短持有 IRR 是负的？","acceptedAnswer":{"@type":"Answer","text":"卖出成本（佣金+closing 约 7–8%）在短持有时摊到的年份少，加上前期月供主要是利息、本金还得慢，所以 1–3 年卖出常常亏。这不是模型错误，是真实成本结构。"}},{"@type":"Question","name":"CoC 和 IRR 有什么区别？","acceptedAnswer":{"@type":"Answer","text":"CoC（现金回报率）= 年现金流 ÷ 初始现金投入，只看当年现金；IRR 把持有期全部现金流和卖出净额、贷款余额一起折现，反映整段持有的年化回报。"}},{"@type":"Question","name":"默认数字是承诺吗？","acceptedAnswer":{"@type":"Answer","text":"不是。税率、保险、HOA、维护、空置、涨幅均为经验默认或演示假设，可改；实际以贷款报价单、县税单、保险报价与市场为准。未计所得税、折旧与 1031。"}}]}</script>
 <style>
 :root{
   --pine-950:#081F18; --pine-900:#0E3A2D; --pine-700:#175E45; --pine-500:#2E8B6A;
@@ -57,9 +57,6 @@ main{padding:44px 0 30px}
 .field .sub{display:block;font-size:.72rem;color:var(--muted);font-weight:400;margin-top:2px}
 .field input,.field select{width:100%;border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;font-size:.95rem;font-family:var(--sans);background:#fff;color:var(--ink);transition:border-color .2s}
 .field input:focus,.field select:focus{border-color:var(--pine-500);outline:none}
-.seg{display:flex;gap:8px;margin-bottom:14px}
-.seg button{flex:1;border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:10px;font-weight:700;font-family:var(--sans);cursor:pointer;color:var(--muted);transition:all .2s}
-.seg button.on{background:var(--pine-700);border-color:var(--pine-700);color:var(--paper)}
 .out{border-radius:14px;padding:20px;margin-bottom:16px;border:1px solid}
 .out.good{background:#EAF5EF;border-color:rgba(46,139,106,.4)}
 .out.bad{background:#FBEAE5;border-color:rgba(198,71,46,.4)}
@@ -82,6 +79,20 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
 .btn.line{background:transparent;border:2px solid var(--pine-900);color:var(--pine-900)}
 .btn.line:hover{transform:translateY(-2px)}
 .src{font-size:.78rem;color:var(--muted)}
+.faq{margin:18px 0;display:grid;gap:9px}
+details.qa{background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+details.qa>summary{list-style:none;cursor:pointer;padding:13px 16px;font-size:.92rem;font-weight:700;color:var(--pine-900);display:flex;justify-content:space-between;gap:12px;align-items:center}
+details.qa>summary::-webkit-details-marker{display:none}
+details.qa>summary::after{content:"＋";color:var(--clay);font-size:1.05rem;flex:0 0 auto}
+details.qa[open]>summary::after{content:"−"}
+details.qa>div{padding:0 16px 14px;font-size:.88rem;line-height:1.9;color:var(--muted)}
+.contact{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px;margin:18px 0}
+.contact h3{font-size:1.05rem;color:var(--pine-900);margin-bottom:10px}
+.crow{display:flex;gap:14px;align-items:center;padding:8px 0;border-bottom:1px dashed var(--line);font-size:.9rem}
+.crow:last-child{border-bottom:none}
+.crow .k{color:var(--muted);min-width:88px;font-size:.84rem}
+.crow .v{font-weight:600}
+.cp{border:1px solid var(--pine-500);background:rgba(46,139,106,.12);color:var(--pine-700);border-radius:999px;padding:3px 12px;font-size:.74rem;cursor:pointer;margin-left:6px}
 footer{background:var(--pine-950);color:#9FB4A8;padding:34px 0 44px;font-size:.82rem}
 footer a{color:var(--amber)}
 #toast{position:fixed;left:50%;bottom:30px;transform:translate(-50%,20px);z-index:1300;background:var(--pine-900);color:var(--paper);border:1px solid var(--amber);border-radius:12px;padding:12px 22px;font-size:.9rem;opacity:0;pointer-events:none;transition:opacity .3s,transform .3s}
@@ -93,17 +104,17 @@ footer a{color:var(--amber)}
 <body>
 <header>
   <nav class="nav" aria-label="主导航">
-    <a class="brand" href="../index.html">
+    <a class="brand" href="/">
       <svg width="26" height="24" viewBox="0 0 26 24" aria-hidden="true"><path d="M13 2 24 21H2Z" fill="none" stroke="#F2B33D" stroke-width="2.2" stroke-linejoin="round"/><circle cx="13" cy="14" r="3" fill="#E4572E"/></svg>
       三角区 · Alvin Guo
     </a>
-    <a class="back" href="../index.html">← 回首页</a>
+    <a class="back" href="/">← 回首页</a>
   </nav>
 </header>
 
 <section class="hero">
   <div class="wrap">
-    <p class="crumb"><a href="../index.html">首页</a> ／ 工具 ／ 回报率模拟器</p>
+    <p class="crumb"><a href="/">首页</a> ／ 工具 ／ 回报率模拟器</p>
     <h1>三角区出租房回报率模拟器：15 年 vs 30 年，持有几年算几年</h1>
     <p>月供前几年 mostly 在还利息、本金还得慢，所以持有 3 年和持有 10 年的回报不一样。改左边的数，右边实时算给你看。所有默认值都是经验区间，可改，非承诺。</p>
   </div>
@@ -186,14 +197,30 @@ footer a{color:var(--amber)}
         <button class="btn pine" id="copyBtn">复制结果发微信</button>
         <a class="btn line" href="mailto:alvin.ncre@gmail.com?subject=%E5%9B%9E%E6%8A%A5%E7%8E%87%E6%B5%8B%E7%AE%97%E5%92%A8%E8%AF%A2">拿真实报价单复核 →</a>
       </div>
-      <p class="src">口径说明：月供按等额本息摊销公式；IRR 按月度现金流（含第 N 年末卖出净额与贷款余额）用二分法求解的年化内部收益率，为近似值；未计所得税、折旧与 1031。默认值为经验区间，非承诺；以你的贷款报价单、县税务官账单与保险报价为准。本页不构成投资建议。</p>
+      <p class="src">口径说明：月供按等额本息摊销公式；IRR 按月度现金流（含第 N 年末卖出净额与贷款余额）用二分法求解的年化内部收益率，为近似值；未计所得税、折旧与 1031。默认值为经验区间，非承诺；以你的贷款报价单、县税务官账单与保险报价为准。本页不构成投资建议。数字核对日期：2026-12-22。</p>
+
+      <h3 class="serif" style="margin:22px 0 6px">常见问题</h3>
+      <div class="faq">
+        <details class="qa"><summary>15 年和 30 年，哪个回报更好？</summary><div>取决于持有多久。15 年月供高、现金流紧但本金累积快；短持有（1–3 年）两者 IRR 常为负（卖出成本摊不开），长持有（7–10 年）15 年慢慢反超。看上面持有年限敏感表。</div></details>
+        <details class="qa"><summary>为什么短持有 IRR 是负的？</summary><div>卖出成本（佣金+closing 约 7–8%）在短持有时摊到的年份少，加上前期月供主要是利息、本金还得慢，所以 1–3 年卖出常常亏。这是真实成本结构，不是模型错误。</div></details>
+        <details class="qa"><summary>CoC 和 IRR 有什么区别？</summary><div>CoC＝年现金流÷初始现金投入，只看当年现金；IRR 把持有期全部现金流、卖出净额与贷款余额一起折现，反映整段持有的年化回报。</div></details>
+        <details class="qa"><summary>默认数字是承诺吗？</summary><div>不是。税率、保险、HOA、维护、空置、涨幅均为经验默认或演示假设，可改；实际以贷款报价单、县税单、保险报价与市场为准。未计所得税、折旧与 1031。</div></details>
+      </div>
+
+      <div class="contact" id="contact">
+        <h3>拿真实报价单，我帮你复核</h3>
+        <div class="crow"><span class="k">微信</span><span class="v">neio24 <button class="cp" type="button" data-cp="neio24">复制</button></span></div>
+        <div class="crow"><span class="k">手机 / 短信</span><span class="v">919-904-3912 <button class="cp" type="button" data-cp="919-904-3912">复制</button></span></div>
+        <div class="crow"><span class="k">邮箱</span><span class="v">alvin.ncre@gmail.com <button class="cp" type="button" data-cp="alvin.ncre@gmail.com">复制</button></span></div>
+        <div class="crow"><span class="k">承诺</span><span class="v">不转手 · 本人跟到底 · 工作时间微信 6 小时内回</span></div>
+      </div>
     </section>
   </div>
 </main>
 
 <footer>
   <div class="wrap">
-    <p>© 2026 Alvin Guo · 北卡三角区中文房地产经纪人 · Cary Raleigh Realty · NC 执照 297862 · 微信 neio24。更新于 2026-12-15。 · <a href="../index.html">首页</a> · <a href="../remote-buy.html">第一问</a> · <a href="../sitemap.xml">sitemap</a></p>
+    <p>© 2026 Alvin Guo · 北卡三角区中文房地产经纪人 · Cary Raleigh Realty · NC 执照 297862 · 微信 neio24 · 电话/短信 919-904-3912。更新于 2026-12-22。 · <a href="/">首页</a> · <a href="/remote-buy">远程买房</a> · <a href="/tools/rent-vs-buy">以买代租</a> · <a href="/sitemap.xml">sitemap</a></p>
   </div>
 </footer>
 <div id="toast" role="status"></div>
@@ -211,10 +238,7 @@ function irrMonthly(flows){
   function npv(r){var s=0; for(var i=0;i<flows.length;i++){ s+=flows[i]/Math.pow(1+r,i); } return s; }
   var lo=-0.3, hi=0.5;
   var flo=npv(lo), fhi=npv(hi);
-  if(flo*fhi>0){ // 扩界
-    lo=-0.9; hi=1.0; flo=npv(lo); fhi=npv(hi);
-    if(flo*fhi>0) return null;
-  }
+  if(flo*fhi>0){ lo=-0.9; hi=1.0; flo=npv(lo); fhi=npv(hi); if(flo*fhi>0) return null; }
   for(var it=0; it<90; it++){
     var mid=(lo+hi)/2, fm=npv(mid);
     if(fm===0) return mid;
@@ -291,14 +315,15 @@ var toast=$("toast"), tT=null;
 function showToast(m){ toast.textContent=m; toast.classList.add("show"); clearTimeout(tT); tT=setTimeout(function(){toast.classList.remove("show");},2200); }
 $("copyBtn").addEventListener("click",function(){
   var L=window.__last; if(!L) return;
-  var txt="【三角区出租房测算】房价 "+money(L.inp.price)+"，首付 "+L.inp.down+"%，利率 "+L.inp.rate+"%，月租 "+money(L.inp.rent)+"。\n"
+  var txt="【三角区出租房·测算】房价 "+money(L.inp.price)+"，首付 "+L.inp.down+"%，利率 "+L.inp.rate+"%，月租 "+money(L.inp.rent)+"。\n"
     +"15年：月供 "+money(L.t15.pmt)+"，月现金流 "+money(L.t15.mcf)+"，CoC "+pct(L.t15.coc)+"；持有"+L.N+"年总利润 "+money(L.h15.profit)+"，年化IRR "+pct(L.h15.irr)+"。\n"
     +"30年：月供 "+money(L.t30.pmt)+"，月现金流 "+money(L.t30.mcf)+"，CoC "+pct(L.t30.coc)+"；持有"+L.N+"年总利润 "+money(L.h30.profit)+"，年化IRR "+pct(L.h30.irr)+"。\n"
-    +"默认值为经验区间，非承诺；以真实报价单为准。— Alvin Guo · NC 执照 297862 · Cary Raleigh Realty · 微信 neio24";
+    +"默认值为经验区间，非承诺；以真实报价单为准。— Alvin Guo · NC 执照 297862 · Cary Raleigh Realty · 微信 neio24 · 919-904-3912";
   if(navigator.clipboard && navigator.clipboard.writeText){
     navigator.clipboard.writeText(txt).then(function(){showToast("已复制，去微信粘贴");},function(){showToast("复制失败，请手动选择");});
   } else { showToast("浏览器不支持，请截图"); }
 });
+document.querySelectorAll("[data-cp]").forEach(function(b){b.addEventListener("click",function(){var v=b.getAttribute("data-cp");if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(v).then(function(){showToast("已复制 "+v);},function(){showToast("请手动复制："+v);});}else{showToast("请手动复制："+v);}});});
 })();
 </script>
 </body>
