@@ -17,7 +17,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600;800&family=Noto+Sans+SC:wght@400;500;700;800&display=swap" rel="stylesheet">
 <script>const SITE={name:"Alvin Guo",license:"297862",brokerage:"Cary Raleigh Realty",wechat:"neio24",phone:"919-904-3912",email:"alvin.ncre@gmail.com"};</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://alvinguonc.com/"},{"@type":"ListItem","position":2,"name":"先租还是先买","item":"https://alvinguonc.com/rent-first-or-buy"}]}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"怎么一眼看出租和买哪个划算？","acceptedAnswer":{"@type":"Answer","text":"看交叉年：租的总代价线与买的净总代价线（扣除本金积累与房价增长）在第 X 年相交。住得比 X 久，买更省；住不到 X，租更省。默认值（60 万、首付 20%、利率 6.5%、月租约房价 0.5%、租金与房价年涨 3%）下 X 约为 4。"}},{"@type":"Question","name":"什么情况下你会建议暂缓买房？","acceptedAnswer":{"@type":"Answer","text":"五种硬障碍：工作还没落实；现金连首付加成交费都紧；没有维修与空置缓冲；片区完全没概念也没实地看过；预计持有不到两年。每种给一个具体下一步，而不是笼统说先租。"}},{"@type":"Question","name":"房价涨幅设成 0 会怎样？","acceptedAnswer":{"@type":"Answer","text":"交叉年会后移甚至消失，页面会直接告诉你「不假设涨价时买不占优」。这是诚实的结果：买的优势一部分来自净值积累与长期名义增长，不来自魔法。"}},{"@type":"Question","name":"这个工具会预测房价吗？","acceptedAnswer":{"@type":"Answer","text":"不会。涨幅是可调假设（默认 3%，可设 0），不是预测。利率、租金、持有成本都按你填的数算。"}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"怎么一眼看出租和买哪个划算？","acceptedAnswer":{"@type":"Answer","text":"看交叉年：租的总代价线与买的净总代价线（扣除本金积累与房价增长）在第 X 年相交。住得比 X 久，买更省；住不到 X，租更省。默认值（60 万、首付 20%、利率 6.5%、月租约房价 0.5%、租金与房价年涨 3%）下 X 约为 4。"}},{"@type":"Question","name":"什么情况下你会建议暂缓买房？","acceptedAnswer":{"@type":"Answer","text":"五种硬障碍：工作还没落实；现金连首付加成交费都紧；没有维修与空置缓冲；片区完全没概念也没实地看过；预计持有不到交叉年。每种给一个具体下一步，而不是笼统说先租。"}},{"@type":"Question","name":"房价涨幅设成 0 会怎样？","acceptedAnswer":{"@type":"Answer","text":"交叉年会后移甚至消失，页面会直接告诉你「不假设涨价时买不占优」。这是诚实的结果：买的优势一部分来自净值积累与长期名义增长，不来自魔法。"}},{"@type":"Question","name":"这个工具会预测房价吗？","acceptedAnswer":{"@type":"Answer","text":"不会。涨幅是可调假设（默认 3%，可设 0），不是预测。利率、租金、持有成本都按你填的数算。"}}]}</script>
 <style>
 :root{
 --forest-900:#0F332C;--forest-800:#16443B;--forest-600:#2A6355;--moss:#4E8A6E;
@@ -81,39 +81,6 @@ header{position:fixed;inset:0 0 auto;height:var(--nav-h);z-index:60;background:r
 .hint{font-size:.78rem;color:var(--soft);margin-left:auto}
 .hint b{color:var(--amber-deep);font-family:var(--serif);font-size:1rem}
 .body{padding:26px 0 54px}
-.chartcard{background:var(--surface);border:1px solid var(--line-soft);border-radius:20px;padding:24px;box-shadow:0 12px 30px rgba(15,51,44,.09);margin:0 0 20px}
-.chartcard h2{font-family:var(--serif);font-size:clamp(1.2rem,3vw,1.55rem);color:var(--forest-900);margin:0 0 4px}
-.chartcard .cs{font-size:.85rem;color:var(--soft);margin:0 0 14px;line-height:1.8}
-.chartcard .cs b{color:var(--forest-900)}
-.bigrow{display:grid;grid-template-columns:auto 1fr auto;gap:20px;align-items:center;margin:0 0 16px}
-.cross{ text-align:center}
-.cross .n{font-family:var(--serif);font-size:clamp(2.6rem,7vw,4rem);font-weight:800;line-height:1;color:var(--forest-600)}
-.cross .n.warn{color:var(--clay)}
-.cross .l{font-size:.78rem;font-weight:800;color:var(--soft);letter-spacing:.06em;margin-top:6px}
-.vs{display:grid;gap:10px}
-.vsrow{display:grid;grid-template-columns:92px 1fr auto;gap:12px;align-items:center}
-.vsrow .lab{font-size:.8rem;font-weight:800;color:var(--soft)}
-.vsrow .bar{height:26px;border-radius:8px;background:var(--inset);overflow:hidden;position:relative}
-.vsrow .bar i{display:block;height:100%;border-radius:8px;transition:width .5s cubic-bezier(.4,0,.2,1)}
-.vsrow.rent .bar i{background:linear-gradient(90deg,#D9765A,var(--clay))}
-.vsrow.buy .bar i{background:linear-gradient(90deg,var(--moss),var(--forest-600))}
-.vsrow .val{font-family:var(--serif);font-weight:800;font-size:1.05rem;color:var(--forest-900);white-space:nowrap}
-.vsrow.win .val{color:var(--forest-600)}
-.vsrow.win .val::after{content:"更省";font-family:var(--sans);font-size:.66rem;font-weight:800;color:#fff;background:var(--moss);border-radius:999px;padding:2px 8px;margin-left:7px;vertical-align:2px}
-svg#chart{width:100%;height:auto;display:block}
-.clegend{display:flex;gap:16px;flex-wrap:wrap;margin:10px 0 0;font-size:.78rem;color:var(--soft)}
-.clegend span{display:inline-flex;align-items:center;gap:6px;font-weight:700}
-.clegend i{width:14px;height:4px;border-radius:2px;display:inline-block}
-.cin{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:16px 0 0}
-.cf{display:flex;flex-direction:column;gap:4px}
-.cf label{font-size:.72rem;font-weight:800;color:var(--forest-800)}
-.cf input{border:1.5px solid var(--line);border-radius:9px;padding:8px 10px;font-size:.88rem;font-family:var(--sans);color:var(--ink);background:#fff;outline:none;font-variant-numeric:tabular-nums}
-.cf input:focus{border-color:var(--moss);box-shadow:0 0 0 3px rgba(78,138,110,.16)}
-.cf.range{grid-column:span 2}
-.cf.range input{accent-color:var(--amber-deep)}
-.cf .rv{font-family:var(--serif);font-weight:800;color:var(--amber-deep);font-size:.85rem}
-.cnote{font-size:.8rem;color:var(--soft);line-height:1.8;margin:12px 0 0;background:var(--inset);border-radius:10px;padding:11px 14px}
-.cnote b{color:var(--forest-900)}
 .verdict{background:var(--surface);border:1px solid var(--line-soft);border-radius:18px;padding:22px;position:relative;overflow:hidden;margin:0 0 20px}
 .verdict::before{content:"";position:absolute;inset:0 0 auto;height:5px;background:var(--vc,var(--moss))}
 .vhead{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
@@ -131,6 +98,39 @@ svg#chart{width:100%;height:auto;display:block}
 .next{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 0}
 .next a{border:1.5px solid var(--line);background:var(--bg);border-radius:999px;padding:8px 15px;font-size:.82rem;font-weight:800;color:var(--forest-600);text-decoration:none;transition:.18s}
 .next a:hover{border-color:var(--amber-deep);color:var(--amber-deep);transform:translateY(-1px)}
+.chartcard{background:var(--surface);border:1px solid var(--line-soft);border-radius:20px;padding:24px;box-shadow:0 12px 30px rgba(15,51,44,.09);margin:0 0 20px}
+.chartcard h2{font-family:var(--serif);font-size:clamp(1.2rem,3vw,1.55rem);color:var(--forest-900);margin:0 0 4px}
+.chartcard .cs{font-size:.85rem;color:var(--soft);margin:0 0 14px;line-height:1.8}
+.chartcard .cs b{color:var(--forest-900)}
+.cin{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:0 0 16px}
+.cf{display:flex;flex-direction:column;gap:4px}
+.cf label{font-size:.72rem;font-weight:800;color:var(--forest-800)}
+.cf input{border:1.5px solid var(--line);border-radius:9px;padding:8px 10px;font-size:.88rem;font-family:var(--sans);color:var(--ink);background:#fff;outline:none;font-variant-numeric:tabular-nums}
+.cf input:focus{border-color:var(--moss);box-shadow:0 0 0 3px rgba(78,138,110,.16)}
+.cf.range{grid-column:span 2}
+.cf.range input{accent-color:var(--amber-deep)}
+.cf .rv{font-family:var(--serif);font-weight:800;color:var(--amber-deep);font-size:.85rem}
+svg#chart{width:100%;height:auto;display:block}
+.clegend{display:flex;gap:16px;flex-wrap:wrap;margin:10px 0 14px;font-size:.78rem;color:var(--soft)}
+.clegend span{display:inline-flex;align-items:center;gap:6px;font-weight:700}
+.clegend i{width:14px;height:4px;border-radius:2px;display:inline-block}
+.bigrow{display:grid;grid-template-columns:auto 1fr auto;gap:20px;align-items:center;border-top:1px dashed var(--line);padding-top:16px}
+.cross{text-align:center}
+.cross .n{font-family:var(--serif);font-size:clamp(2.4rem,6.4vw,3.6rem);font-weight:800;line-height:1;color:var(--forest-600)}
+.cross .n.warn{color:var(--clay)}
+.cross .l{font-size:.76rem;font-weight:800;color:var(--soft);letter-spacing:.06em;margin-top:6px}
+.vs{display:grid;gap:10px}
+.vsrow{display:grid;grid-template-columns:118px 1fr auto;gap:12px;align-items:center}
+.vsrow .lab{font-size:.8rem;font-weight:800;color:var(--soft)}
+.vsrow .bar{height:26px;border-radius:8px;background:var(--inset);overflow:hidden}
+.vsrow .bar i{display:block;height:100%;border-radius:8px;transition:width .5s cubic-bezier(.4,0,.2,1)}
+.vsrow.rent .bar i{background:linear-gradient(90deg,#D9765A,var(--clay))}
+.vsrow.buy .bar i{background:linear-gradient(90deg,var(--moss),var(--forest-600))}
+.vsrow .val{font-family:var(--serif);font-weight:800;font-size:1.05rem;color:var(--forest-900);white-space:nowrap}
+.vsrow.win .val{color:var(--forest-600)}
+.vsrow.win .val::after{content:"更省";font-family:var(--sans);font-size:.66rem;font-weight:800;color:#fff;background:var(--moss);border-radius:999px;padding:2px 8px;margin-left:7px;vertical-align:2px}
+.cnote{font-size:.8rem;color:var(--soft);line-height:1.8;margin:14px 0 0;background:var(--inset);border-radius:10px;padding:11px 14px}
+.cnote b{color:var(--forest-900)}
 h2.sec{font-family:var(--serif);font-size:clamp(1.2rem,3vw,1.55rem);font-weight:800;color:var(--forest-900);margin:32px 0 6px;line-height:1.4}
 p.sec{font-size:.93rem;color:var(--soft);line-height:1.9;margin:0 0 14px;max-width:46em}
 .four{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
@@ -193,7 +193,7 @@ footer{background:var(--forest-900);color:var(--on-dark-soft);padding:34px 0 28p
 .js .rise{opacity:0;transform:translateY(14px)}
 .js .rise.in{opacity:1;transform:none}
 @media (max-width:900px){.qrow{grid-template-columns:1fr 1fr}.four,.linkbar{grid-template-columns:1fr}.cin{grid-template-columns:1fr 1fr}.cf.range{grid-column:span 2}.bigrow{grid-template-columns:1fr}.cross{text-align:left;display:flex;gap:14px;align-items:baseline}.cross .l{margin:0}}
-@media (max-width:640px){.nav-links{display:none}#menuBtn{display:block}.qrow,.cin{grid-template-columns:1fr}.cf.range{grid-column:span 1}.wrap,.deck-in{padding-left:16px;padding-right:16px}.hint{margin-left:0;width:100%}.chartcard{padding:18px}}
+@media (max-width:640px){.nav-links{display:none}#menuBtn{display:block}.qrow,.cin{grid-template-columns:1fr}.cf.range{grid-column:span 1}.wrap,.deck-in{padding-left:16px;padding-right:16px}.hint{margin-left:0;width:100%}.chartcard{padding:18px}.vsrow{grid-template-columns:1fr}.vsrow .bar{order:3}}
 @media (prefers-reduced-motion:reduce){.js .rise{opacity:1;transform:none}.vsrow .bar i{transition:none}}
 </style>
 </head>
@@ -234,19 +234,19 @@ footer{background:var(--forest-900);color:var(--on-dark-soft);padding:34px 0 28p
 <div class="body">
   <div class="wrap">
 
-    <div class="chartcard rise">
-      <h2>两条线：租的总代价 vs 买的净总代价</h2>
-      <p class="cs"><b>只看三样：</b>① 中间的大数字＝交叉年；② 两条柱＝你选的持有年数下各自总代价，绿的更省；③ 图里红线一直在涨（租金每年涨），绿线越往后越平（房贷本息固定＋本金在攒）。</p>
-      <div class="bigrow">
-        <div class="cross"><div class="n" id="crossN">—</div><div class="l" id="crossL">交叉年 · 住满此起买更省</div></div>
-        <div class="vs">
-          <div class="vsrow rent" id="rowRent"><span class="lab">租 <b id="vsY">5</b> 年总代价</span><span class="bar"><i id="barRent" style="width:0%"></i></span><span class="val" id="valRent">—</span></div>
-          <div class="vsrow buy" id="rowBuy"><span class="lab">买 <b id="vsY2">5</b> 年净总代价</span><span class="bar"><i id="barBuy" style="width:0%"></i></span><span class="val" id="valBuy">—</span></div>
-        </div>
-        <div class="cross"><div class="n" id="saveN" style="font-size:clamp(1.4rem,3.4vw,2rem)">—</div><div class="l" id="saveL">持有期内差额</div></div>
+    <div class="verdict rise" id="verdict">
+      <div class="vhead">
+        <span class="vbadge" id="vbadge">先答六题</span>
+        <h2 id="vtitle">上面六题选完，这里先给你结论；账在下面自己算。</h2>
       </div>
-      <svg id="chart" viewBox="0 0 640 300" role="img" aria-label="租与买累计代价对比图，含交叉年"></svg>
-      <div class="clegend"><span><i style="background:var(--clay)"></i>租 · 总代价（租金逐年涨）</span><span><i style="background:var(--moss)"></i>买 · 净总代价（扣本金与涨幅）</span><span><i style="background:var(--amber)"></i>交叉年</span></div>
+      <p class="vsub" id="vsub">结论只看你的处境：有没有硬障碍、住多久、确定度够不够。下面的图和填表负责把账算给你看。</p>
+      <div class="hits" id="hits"></div>
+      <div class="next" id="next"></div>
+    </div>
+
+    <div class="chartcard rise" id="chartcard">
+      <h2>租买账：先填你的数，图立刻变</h2>
+      <p class="cs"><b>三步：</b>① 在下面的填表里改你的数字；② 看图——红线租、绿线买，琥珀虚线是交叉年；③ 看交叉年和两条柱，绿的更省。</p>
       <div class="cin">
         <div class="cf"><label for="price">房价（美元）</label><input id="price" type="number" value="600000" step="10000" min="50000"></div>
         <div class="cf"><label for="down">首付（%）</label><input id="down" type="number" value="20" step="5" min="0" max="90"></div>
@@ -257,17 +257,17 @@ footer{background:var(--forest-900);color:var(--on-dark-soft);padding:34px 0 28p
         <div class="cf"><label for="carry">月持有 税+险+HOA+维护</label><input id="carry" type="number" value="927" step="25" min="0"></div>
         <div class="cf range"><label for="years">你打算住几年：<span class="rv" id="yearsV">5 年</span></label><input id="years" type="range" min="1" max="15" step="1" value="5"></div>
       </div>
-      <p class="cnote" id="cnote">—</p>
-    </div>
-
-    <div class="verdict rise" id="verdict">
-      <div class="vhead">
-        <span class="vbadge" id="vbadge">先答六题</span>
-        <h2 id="vtitle">上面六题选完，这里把图和你的情况对上。</h2>
+      <svg id="chart" viewBox="0 0 640 300" role="img" aria-label="租与买累计代价对比图，含交叉年"></svg>
+      <div class="clegend"><span><i style="background:var(--clay)"></i>租 · 总代价（租金逐年涨）</span><span><i style="background:var(--moss)"></i>买 · 净总代价（扣本金与涨幅）</span><span><i style="background:var(--amber)"></i>交叉年</span></div>
+      <div class="bigrow">
+        <div class="cross"><div class="n" id="crossN">—</div><div class="l" id="crossL">交叉年 · 住满此起买更省</div></div>
+        <div class="vs">
+          <div class="vsrow rent" id="rowRent"><span class="lab">租 <b id="vsY">5</b> 年总代价</span><span class="bar"><i id="barRent" style="width:0%"></i></span><span class="val" id="valRent">—</span></div>
+          <div class="vsrow buy" id="rowBuy"><span class="lab">买 <b id="vsY2">5</b> 年净总代价</span><span class="bar"><i id="barBuy" style="width:0%"></i></span><span class="val" id="valBuy">—</span></div>
+        </div>
+        <div class="cross"><div class="n" id="saveN" style="font-size:clamp(1.4rem,3.4vw,2rem)">—</div><div class="l" id="saveL">持有期内差额</div></div>
       </div>
-      <p class="vsub" id="vsub">图是通用算术；六题决定它适不适合你现在的处境。有硬障碍我会直接说先解决什么。</p>
-      <div class="hits" id="hits"></div>
-      <div class="next" id="next"></div>
+      <p class="cnote" id="cnote">—</p>
     </div>
 
     <h2 class="sec">五种情况，暂缓买房，先解决这件事</h2>
@@ -313,7 +313,7 @@ footer{background:var(--forest-900);color:var(--on-dark-soft);padding:34px 0 28p
     <details class="qa"><summary>怎么一眼看出哪个划算？</summary><div>看交叉年：住得比它久买更省，住不到租更省。再看两条柱：你选的年数下谁绿谁更省。其余都是解释，可以不看。</div></details>
     <details class="qa"><summary>房价涨幅设 0 会怎样？</summary><div>交叉年会后移甚至消失，页面会直说「不假设涨价时买不占优」。买的优势一部分来自主动攒本金、一部分来自长期名义增长；把后者关掉，结论就该变——这是诚实，不是bug。</div></details>
     <details class="qa"><summary>买的净总代价里扣了什么、没扣什么？</summary><div>扣了：累计本金（变成你的资产）与房价增长。没扣：首付的机会成本、买卖之外的装修投入。加了：买入 2.5% 与卖出 7% 交易成本、累计利息、累计持有成本。租金侧加了逐年上涨。</div></details>
-    <details class="qa"><summary>你会直接建议先租一年吗？</summary><div>很少。租约是工具不是结论：住不满交叉年或障碍短期解不了时，按你真正需要的时间租（考察两周就短住或月租），不必默认一年。多数情况我给的是「暂缓买房，先解决某件事」。</div></details>
+    <details class="qa"><summary>你会直接建议先租一年吗？</summary><div>很少。租约是工具不是结论：住不满交叉年或障碍短期解不了时，按你真正需要的时间租（短住／月租），不必默认一年。多数情况我给的是「暂缓买房，先解决某件事」。</div></details>
 
     <div class="srcs">
       <b>口径与免责：</b>月供按 30 年等额本息、以你填的利率计算；累计利息与本金按月循环累加。买入交易成本 2.5%、卖出 7% 为经验区间。月持有默认 $927 取自<a href="/moving-cost-600k">60 万 Cary 月账</a>。月租默认 $3,000 为占位（约房价 0.5%/月），租金年涨 3% 与房价年涨 3% 均为<strong>可调假设，非预测</strong>。交叉年为 1–15 年内首个「买净总代价 ≤ 租总代价」的整数年。本页为一般性信息，不构成税务、法律、贷款或投资建议。核对日期 2026-12-22。
@@ -330,7 +330,7 @@ footer{background:var(--forest-900);color:var(--on-dark-soft);padding:34px 0 28p
       <span><i></i>不转手 · 本人跟到底</span>
     </div>
     <p class="idx"><a href="/">首页</a> · <a href="/articles">文章目录</a> · <a href="/landing-90">落地 90 天</a> · <a href="/moving-cost-600k">养房月账</a> · <a href="/remote-buy">远程买房</a> · <a href="/buy-before-sell">先买后卖</a> · <a href="/tools/rent-vs-buy">以买代租</a> · <a href="/commission">经纪人费用</a> · <a href="/who">谁适合</a> · <a href="/sitemap.xml">sitemap</a></p>
-    <p class="cr2">© <span id="yr">2026</span> Alvin Guo · Cary Raleigh Realty · NC 执照 297862。更新于 2026-12-22 · v12-22g（图表版）。</p>
+    <p class="cr2">© <span id="yr">2026</span> Alvin Guo · Cary Raleigh Realty · NC 执照 297862。更新于 2026-12-22 · v12-22h（顺序修正）。</p>
   </div>
 </footer>
 <button id="toTop" aria-label="回到顶部">↑</button><div id="toast" role="status"></div>
@@ -402,8 +402,7 @@ function render(){
   var mx=Math.max(rY,bY,1);
   $("barRent").style.width=(rY/mx*100)+"%";$("barBuy").style.width=(bY/mx*100)+"%";
   $("rowRent").classList.toggle("win",rY<bY);$("rowBuy").classList.toggle("win",bY<=rY);
-  var save=Math.abs(rY-bY);
-  $("saveN").textContent=money(save);
+  $("saveN").textContent=money(Math.abs(rY-bY));
   $("saveL").textContent=(bY<=rY?"买比租省 ":"租比买省 ")+"· "+v.Y+" 年合计";
   if(s.cross){$("crossN").textContent="第 "+s.cross+" 年";$("crossN").classList.remove("warn");
     $("crossL").textContent="交叉年 · 住满此起买更省";
@@ -412,7 +411,7 @@ function render(){
     $("crossL").textContent="15 年内未翻正（当前假设下）";
     $("heroChip").innerHTML="按当前数字：15 年内租更省 <small>· 把房价涨幅或持有年调一下再看</small>";}
   var g0=(+$("appr").value===0);
-  $("cnote").innerHTML="<b>三句话读懂：</b>① 租金每年涨 "+(v.re*100).toFixed(1)+"%，房贷本息 30 年不变，所以红线越来越陡、绿线越来越平。② 买的净总代价已扣掉你攒下的本金（约 "+money(s.buy[v.Y-1]!==undefined?(v.P*(1-v.dn)-0):0)+" 见柱）与房价增长 "+(v.g*100).toFixed(1)+"%/年"+(g0?"（你设了 0，所以没扣增长）":"")+"。③ 只住 1–2 年时买卖交易成本摊不平，租更省——这就是交叉年存在的原因。"
+  $("cnote").innerHTML="<b>三句话读懂：</b>① 租金每年涨 "+(v.re*100).toFixed(1)+"%，房贷本息 30 年不变，所以红线越来越陡、绿线越来越平。② 买的净总代价已扣掉你攒下的本金与房价增长 "+(v.g*100).toFixed(1)+"%/年"+(g0?"（你设了 0，所以没扣增长）":"")+"。③ 只住 1–2 年时买卖交易成本摊不平，租更省——这就是交叉年存在的原因。"
    +(g0?"<b>提醒：</b>涨幅设 0 是保守口径；历史上三角区长期名义涨幅高于 0，但任何年份都不保证。":"");
   LAST={v:v,s:s,rY:rY,bY:bY};
   verdict(v,s);
@@ -445,8 +444,8 @@ function verdict(v,s){
   var badge=$("vbadge"),title=$("vtitle"),sub=$("vsub"),V=$("verdict"),html="";
   var mode,color;
   if(n<4){mode="info";color="#3D5A8A";badge.textContent="信息不足";
-    title.textContent="先答至少 4 题，我再把图和你的处境对上。";
-    sub.innerHTML="图是通用算术：<b>住满第 "+(s.cross||"15+")+" 年起买更省</b>。但适不适合现在买，取决于你的工作、片区、现金和住多久。";
+    title.textContent="先答至少 4 题，我再给倾向。";
+    sub.innerHTML="通用算术先给你：<b>住满第 "+(s.cross||"15+")+" 年起买更省</b>（下面填表可改）。适不适合现在买，取决于你的工作、片区、现金和住多久。";
     var miss=Q.filter(function(q){return !A[q.k];}).map(function(q){return q.t;});
     html='<div class="hit" style="background:rgba(61,90,138,.09);border-color:rgba(61,90,138,.3);border-left-color:#3D5A8A;color:#2C3E5C"><b style="color:#3D5A8A">还缺：</b>'+miss.join("、")+'。上面点选即可。</div>';
   }else if(bl.length){mode="solve";color="#C05F3C";badge.textContent="暂缓买房";
@@ -462,11 +461,11 @@ function verdict(v,s){
     gd.forEach(function(t){html+='<div class="hit good"><b>支持：</b>'+t+'</div>';});
   }else if(hr){mode="edge";color="#D99A2B";badge.textContent="卡在交叉年边上";
     title.textContent="你的年数正好卡在交叉年附近，两条路都开。";
-    sub.innerHTML="预计住 <b>"+hr[0]+"–"+hr[1]+" 年</b>，交叉年第 <b>"+(s.cross||"15+")+"</b> 年。差一两年就翻正——这时决定因素不是算术，是<b>工作稳定性和片区确定度</b>。把第 2、3 题答实，或把滑块拖到你真能接受的年数看差额。";
+    sub.innerHTML="预计住 <b>"+hr[0]+"–"+hr[1]+" 年</b>，交叉年第 <b>"+(s.cross||"15+")+"</b> 年。差一两年就翻正——这时决定因素不是算术，是<b>工作稳定性和片区确定度</b>。把第 2、3 题答实，或拖「住几年」滑块看差额怎么翻。";
     gd.forEach(function(t){html+='<div class="hit good"><b>支持：</b>'+t+'</div>';});
   }else{mode="ask";color="#3D5A8A";badge.textContent="还差一个输入";
     title.textContent="还差一个关键输入：你打算住多久。";
-    sub.innerHTML="其余没有硬障碍。住多久直接决定落在交叉年哪一边——<b>把第 5 题答了</b>，或拖动图里的「打算住几年」滑块看差额怎么翻。";
+    sub.innerHTML="其余没有硬障碍。住多久直接决定落在交叉年哪一边——<b>把第 5 题答了</b>，或拖动填表里的「住几年」滑块看差额怎么翻。";
   }
   V.style.setProperty("--vc",color);
   $("hits").innerHTML=html;
