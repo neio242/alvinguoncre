@@ -15,60 +15,43 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600;800&family=Noto+Sans+SC:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
 <script>const SITE={name:"Alvin Guo",license:"297862",brokerage:"Cary Raleigh Realty",wechat:"neio24",phone:"919-904-3912",email:"alvin.ncre@gmail.com"};</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"三角区落地现金自测","applicationCategory":"FinanceApplication","operatingSystem":"Any (web)","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"10 题免登记自测，生成落地清单、现金准备峰值与最终净支出。默认不上传；结果下方可选留言。"}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"落地要准备哪四笔钱？","acceptedAnswer":{"@type":"Answer","text":"过户结算费约房价 2–3%；尽调费 DDF 约 0.5–2%，通常不退；诚意金 EM 约房价 1%，尽调期内退出通常可退；持有期房产税按 Cary 2026–27 综合税率 0.9046% 估。"}},{"@type":"Question","name":"尽调费和诚意金能简单加进总成本吗？","acceptedAnswer":{"@type":"Answer","text":"不能当净支出。两者最终都抵扣房款，所以要区分要准备的现金峰值与最终净支出。但若尽调期后违约退出，DDF 归卖家、诚意金卖家可留，那时才是真实损失。"}},{"@type":"Question","name":"这个自测会收集我的邮箱或电话吗？","acceptedAnswer":{"@type":"Answer","text":"默认不会。10 题在浏览器里算，不上传、不登记。只有你主动填写结果下方可选留言框并提交，答案与联系方式才会发给我。每月更新是另一个独立勾选，默认不勾。"}},{"@type":"Question","name":"为什么验房估价杂费默认是 0？","acceptedAnswer":{"@type":"Answer","text":"因为没有你的报价，不替你编数字。默认 0 表示未计入；按验房师与 lender 的报价填进去，峰值与净支出都会跟着变。"}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"三角区落地现金自测","applicationCategory":"FinanceApplication","operatingSystem":"Any (web)","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"10 题免登记自测，生成落地清单、现金准备峰值与最终净支出。默认不上传；结果下方可选留言。","author":{"@id":"https://alvinguonc.com/who#alvin"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"落地要准备哪四笔钱？","acceptedAnswer":{"@type":"Answer","text":"过户结算费约房价 2–3%；尽调费 DDF 约 0.5–2%，通常不退；诚意金 EM 约房价 1%，尽调期内退出通常可退；持有期房产税按 Cary 2026–27 综合税率 0.9046% 估。"}},{"@type":"Question","name":"尽调费和诚意金能简单加进总成本吗？","acceptedAnswer":{"@type":"Answer","text":"不能当净支出。两者最终都抵扣房款，所以要区分要准备的现金峰值与最终净支出。但若尽调期后违约退出，DDF 归卖家、诚意金卖家可留，那时才是真实损失。"}},{"@type":"Question","name":"这个自测会收集我的邮箱或电话吗？","acceptedAnswer":{"@type":"Answer","text":"默认不会。10 题在浏览器里算，不上传、不登记。只有你主动填写结果下方可选留言框并提交，答案与联系方式才会发给我。每月更新是另一个独立勾选，默认不勾。"}},{"@type":"Question","name":"为什么验房估价杂费默认是 0？","acceptedAnswer":{"@type":"Answer","text":"因为没有你的报价，不替你编数字。默认 0 表示未计入；按验房师与 lender 的报价填进去，峰值与净支出都会跟着变。"}},{"@type":"Question","name":"预算区间是承诺吗？","acceptedAnswer":{"@type":"Answer","text":"不是。按经验默认值算的区间，供准备参考；实际以你的报价单、lender 的 Loan Estimate 与结算方 Closing Disclosure 为准。"}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://alvinguonc.com/"},{"@type":"ListItem","position":2,"name":"文章目录","item":"https://alvinguonc.com/articles"},{"@type":"ListItem","position":3,"name":"落地现金自测 10 问","item":"https://alvinguonc.com/tools/relocation-check"}]}</script>
 <style>
-:root{--forest-900:#0F332C;--forest-800:#16443B;--forest-600:#2A6355;--moss:#4E8A6E;--amber:#D99A2B;--amber-deep:#A8761F;--clay:#C05F3C;--teal:#2E8C93;
+:root{--forest-900:#0F332C;--forest-800:#16443B;--forest-600:#2A6355;--moss:#4E8A6E;--amber:#D99A2B;--amber-deep:#A8761F;--clay:#C05F3C;--teal:#2E8C93;--indigo:#3D5A8A;
 --bg:#EFE7D5;--surface:#F7F1E3;--inset:#E6DCC6;--line:#D8C9AC;--line-soft:#E2D6BC;--ink:#22322C;--soft:#5A6A62;--on-dark:#EDE4D2;--on-dark-soft:#A9BFB2;
 --serif:"Noto Serif SC",serif;--sans:"Noto Sans SC",system-ui,sans-serif;--nav-h:64px}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{font-family:var(--sans);background:var(--bg);color:var(--ink);line-height:1.75;-webkit-font-smoothing:antialiased;overflow-x:hidden}
-body::before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;background:
-radial-gradient(780px 420px at 6% -8%,rgba(217,154,43,.15),transparent 62%),
-radial-gradient(680px 400px at 96% 2%,rgba(46,140,147,.15),transparent 62%),
-radial-gradient(700px 420px at 50% 108%,rgba(78,138,110,.12),transparent 62%)}
-body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.28;mix-blend-mode:multiply;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='.2'/%3E%3C/svg%3E")}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink)}
 ::-webkit-scrollbar{width:12px;height:10px}
 ::-webkit-scrollbar-track{background:var(--inset)}
 ::-webkit-scrollbar-thumb{background:#C4B08A;border-radius:8px;border:3px solid var(--inset)}
 ::-webkit-scrollbar-thumb:hover{background:var(--amber-deep)}
-::selection{background:rgba(217,154,43,.32)}
-#prog{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--moss),var(--amber),var(--clay));z-index:70}
-header{position:fixed;inset:0 0 auto;height:var(--nav-h);z-index:60;background:rgba(239,231,213,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
-.nav{max-width:940px;margin:0 auto;height:100%;display:flex;align-items:center;gap:12px;padding:0 22px}
-.brand{display:flex;align-items:center;gap:9px;font-family:var(--serif);font-weight:800;color:var(--forest-800);text-decoration:none;font-size:1rem;white-space:nowrap}
-.nav-links{margin-left:auto;display:flex;align-items:center;gap:4px}
-.nav-links a{color:var(--soft);text-decoration:none;font-size:.84rem;font-weight:700;padding:7px 11px;border-radius:999px;transition:.18s}
-.nav-links a:hover{color:var(--forest-800);background:rgba(78,138,110,.12)}
-.nav-cta{border:none;cursor:pointer;background:linear-gradient(120deg,var(--amber-deep),var(--amber));color:#2A1D05;font-family:var(--sans);font-weight:800;font-size:.82rem;border-radius:999px;padding:9px 16px}
-#menuBtn{display:none;margin-left:auto;border:1.5px solid var(--line);background:var(--surface);color:var(--forest-800);border-radius:10px;padding:7px 12px;font-family:var(--sans);font-weight:700;cursor:pointer}
-#mobilePanel{position:fixed;top:var(--nav-h);left:0;right:0;z-index:59;background:var(--surface);border-bottom:1px solid var(--line);display:none;flex-direction:column;padding:8px 22px 14px}
-#mobilePanel.open{display:flex}
-#mobilePanel a{color:var(--forest-800);text-decoration:none;font-weight:700;padding:10px 0;border-bottom:1px dashed var(--line-soft);font-size:.9rem}
-.wrap{max-width:940px;margin:0 auto;padding:0 22px}
-.hero{padding:calc(var(--nav-h) + 54px) 0 38px;background:linear-gradient(158deg,var(--forest-900),var(--forest-800) 52%,#1B4E43);color:var(--on-dark);position:relative;overflow:clip}
-.hero::before{content:"";position:absolute;inset:0;opacity:.46;background:radial-gradient(660px 320px at 10% 0%,rgba(217,154,43,.22),transparent 62%),radial-gradient(560px 300px at 92% 100%,rgba(46,140,147,.22),transparent 62%)}
-.hero .wrap{position:relative}
-.crumb{font-size:.78rem;color:var(--on-dark-soft);margin:0 0 12px}
-.crumb a{color:#C9D6CE}
-.hero h1{font-family:var(--serif);font-size:clamp(1.7rem,4.2vw,2.5rem);font-weight:800;line-height:1.32;margin:0 0 14px}
-.hero .direct{font-size:1rem;line-height:1.95;color:var(--on-dark-soft);margin:0;max-width:46em}
-.hero .direct b{color:var(--amber)}
-.meta{display:flex;gap:14px;flex-wrap:wrap;font-size:.78rem;color:var(--on-dark-soft);margin:18px 0 0;align-items:center}
-.meta b{color:var(--on-dark)}
-.vb{display:inline-block;background:rgba(217,154,43,.2);color:var(--amber);border:1px solid rgba(217,154,43,.5);border-radius:999px;padding:3px 12px;font-size:.72rem;font-weight:800}
-.body{padding:34px 0 58px}
-.body h2{font-family:var(--serif);font-size:clamp(1.2rem,3vw,1.55rem);font-weight:800;color:var(--forest-900);margin:36px 0 10px;line-height:1.4}
-.body p{font-size:.95rem;line-height:1.95;color:#33423B;margin:10px 0}
-.body a{color:var(--forest-600);font-weight:700;text-decoration:none;border-bottom:1.5px solid rgba(217,154,43,.55)}
-.body a:hover{color:var(--amber-deep)}
+section[id],h2[id]{scroll-margin-top:calc(var(--nav-h) + 22px)}
+.bwrap{max-width:940px;margin:0 auto;padding:0 22px}
+.bhero{padding:calc(var(--nav-h) + 54px) 0 38px;background:linear-gradient(158deg,var(--forest-900),var(--forest-800) 52%,#1B4E43);color:var(--on-dark);position:relative;overflow:clip}
+.bhero::before{content:"";position:absolute;inset:0;opacity:.46;background:radial-gradient(660px 320px at 10% 0%,rgba(217,154,43,.22),transparent 62%),radial-gradient(560px 300px at 92% 100%,rgba(46,140,147,.22),transparent 62%)}
+.bhero .bwrap{position:relative}
+.crumb2{font-size:.78rem;color:var(--on-dark-soft);margin:0 0 12px}
+.crumb2 a{color:#C9D6CE}
+.bhero h1{font-family:var(--serif);font-size:clamp(1.7rem,4.2vw,2.5rem);font-weight:800;line-height:1.32;margin:0 0 14px}
+.bhero .direct{font-size:1rem;line-height:1.95;color:var(--on-dark-soft);margin:0;max-width:46em}
+.bhero .direct b{color:var(--amber)}
+.bmeta{display:flex;gap:14px;flex-wrap:wrap;font-size:.78rem;color:var(--on-dark-soft);margin:18px 0 0;align-items:center}
+.bmeta b{color:var(--on-dark)}
+.vbadge{display:inline-block;background:rgba(217,154,43,.2);color:var(--amber);border:1px solid rgba(217,154,43,.5);border-radius:999px;padding:3px 12px;font-size:.72rem;font-weight:800}
+.bbody{padding:34px 0 58px}
+.bbody h2{font-family:var(--serif);font-size:clamp(1.2rem,3vw,1.55rem);font-weight:800;color:var(--forest-900);margin:36px 0 10px;line-height:1.4}
+.bbody h2:first-of-type{margin-top:4px}
+.bbody p{font-size:.95rem;line-height:1.95;color:#33423B;margin:10px 0}
+.bbody a{color:var(--forest-600);font-weight:700;text-decoration:none;border-bottom:1.5px solid rgba(217,154,43,.55)}
+.bbody a:hover{color:var(--amber-deep)}
 strong{color:var(--forest-900);font-weight:800}
-.card{background:var(--surface);border:1px solid var(--line-soft);border-radius:18px;padding:22px;margin:16px 0;box-shadow:0 8px 22px rgba(15,51,44,.07)}
-.card.top{border-top:5px solid var(--amber)}
-.card.res{border-top:5px solid var(--moss)}
-.card h3{font-family:var(--serif);font-size:1.08rem;color:var(--forest-900);margin:0 0 10px}
+.keybox{background:var(--surface);border:1px solid var(--line-soft);border-top:5px solid var(--amber);border-radius:18px;padding:22px 24px;margin:0 0 22px;box-shadow:0 10px 26px rgba(15,51,44,.08)}
+.keybox h2{margin-top:0}
 .tbl{width:100%;border-collapse:collapse;font-size:.85rem;background:var(--surface);border:1px solid var(--line-soft);border-radius:12px;overflow:hidden;margin:12px 0}
 .tbl th{background:var(--forest-900);color:var(--on-dark);padding:10px 11px;text-align:left;font-size:.75rem;font-weight:700}
 .tbl td{padding:10px 11px;border-bottom:1px solid var(--line-soft);vertical-align:top;color:#33423B}
@@ -79,18 +62,21 @@ strong{color:var(--forest-900);font-weight:800}
 .tbl tr.sunk td{background:rgba(192,95,60,.07)}
 .tscroll{overflow-x:auto;border-radius:12px}
 .tscroll::-webkit-scrollbar{height:8px}
+.quiz{background:var(--surface);border:1px solid var(--line-soft);border-radius:18px;padding:22px;margin:16px 0;box-shadow:0 8px 22px rgba(15,51,44,.06)}
 .frow{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin-bottom:13px}
 .f{display:flex;flex-direction:column;gap:5px}
 .f label{font-size:.78rem;font-weight:800;color:var(--forest-800)}
 .f select,.f input{border:1.5px solid var(--line);border-radius:10px;padding:9px 11px;font-size:.9rem;font-family:var(--sans);color:var(--ink);background:#fff;outline:none}
 .f select:focus,.f input:focus{border-color:var(--moss);box-shadow:0 0 0 3px rgba(78,138,110,.16)}
-.btn{border:1.5px solid var(--line);background:var(--surface);color:var(--forest-800);border-radius:11px;padding:10px 20px;font-size:.86rem;font-weight:800;cursor:pointer;font-family:var(--sans);transition:.18s}
+.btn{border:1.5px solid var(--line);background:var(--surface);color:var(--forest-800);border-radius:11px;padding:10px 20px;font-size:.86rem;font-weight:800;cursor:pointer;font-family:var(--sans);transition:.18s;text-decoration:none;display:inline-flex;align-items:center}
 .btn:hover{border-color:var(--amber-deep);color:var(--amber-deep)}
 .btn.solid{background:linear-gradient(120deg,var(--forest-800),var(--forest-600));color:var(--on-dark);border:none}
 .btn:disabled{background:#D8D4C8;color:#6E6C64;border:none;cursor:not-allowed}
 .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
-.res ol{margin:0 0 16px 20px;font-size:.92rem;line-height:1.9;color:#33423B}
-.res ol a{color:var(--forest-600);font-weight:700}
+.result{background:var(--surface);border:1px solid var(--line-soft);border-top:5px solid var(--moss);border-radius:18px;padding:22px;margin:16px 0;box-shadow:0 10px 26px rgba(15,51,44,.08)}
+.result h3{font-family:var(--serif);font-size:1.1rem;color:var(--forest-900);margin:0 0 10px}
+.result ol{margin:0 0 16px 20px;font-size:.92rem;line-height:1.9;color:#33423B}
+.result ol a{color:var(--forest-600);font-weight:700}
 .outs{display:grid;grid-template-columns:repeat(3,1fr);gap:11px}
 .ob{background:var(--inset);border:1px solid var(--line-soft);border-radius:12px;padding:13px 14px}
 .ob.peak{background:rgba(217,154,43,.14);border-color:rgba(168,118,31,.34)}
@@ -104,7 +90,7 @@ strong{color:var(--forest-900);font-weight:800}
 .warn{background:rgba(192,95,60,.09);border:1px solid rgba(192,95,60,.32);border-left:5px solid var(--clay);border-radius:12px;padding:14px 16px;margin:14px 0;font-size:.89rem;line-height:1.9;color:#5A2E20}
 .warn b{color:var(--clay)}
 .lead{background:var(--surface);border:1px solid var(--line-soft);border-left:6px solid var(--moss);border-radius:18px;padding:22px;margin:20px 0}
-.lead h3{font-family:var(--serif);font-size:1.08rem;color:var(--forest-900);margin:0 0 6px;line-height:1.6}
+.lead h3{font-family:var(--serif);font-size:1.1rem;color:var(--forest-900);margin:0 0 6px;line-height:1.6}
 .lead .ls{font-size:.86rem;color:var(--soft);line-height:1.85;margin:0 0 15px}
 .lgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .lf{display:flex;flex-direction:column;gap:5px;margin-bottom:12px}
@@ -113,6 +99,7 @@ strong{color:var(--forest-900);font-weight:800}
 .lf input:focus,.lf textarea:focus{border-color:var(--moss);box-shadow:0 0 0 3px rgba(78,138,110,.16)}
 .lf textarea{resize:vertical;line-height:1.7}
 .lf textarea[readonly]{background:var(--inset);color:var(--soft);font-size:.79rem}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 .sub{display:flex;gap:10px;align-items:flex-start;background:var(--inset);border:1px dashed var(--line);border-radius:11px;padding:12px 14px;margin:0 0 12px;cursor:pointer}
 .sub input{margin-top:3px;width:17px;height:17px;accent-color:var(--moss);flex:0 0 auto}
 .sub span{font-size:.83rem;line-height:1.75;color:#33423B}
@@ -141,211 +128,167 @@ details.qa>div a{color:var(--forest-600);font-weight:700}
 .lb:hover{transform:translateY(-3px);box-shadow:0 10px 22px rgba(15,51,44,.1)}
 .lb b{display:block;font-family:var(--serif);font-size:.93rem;color:var(--forest-900);margin-bottom:3px}
 .lb span{font-size:.78rem;color:var(--soft);line-height:1.65}
-.author{display:flex;gap:16px;align-items:flex-start;background:var(--surface);border:1px solid var(--line-soft);border-radius:16px;padding:20px;margin:20px 0}
-.avatar{flex:0 0 auto;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;font-family:var(--serif);font-weight:800;color:#fff;background:linear-gradient(135deg,var(--moss),var(--teal))}
-.author h3{font-family:var(--serif);font-size:1.05rem;color:var(--forest-900);margin:0 0 5px}
-.author p{margin:0;font-size:.86rem;color:var(--soft);line-height:1.8}
-.tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
-.tags span{font-size:.72rem;font-weight:700;border:1px solid var(--line);border-radius:999px;padding:3px 10px;color:var(--forest-600);background:var(--inset)}
-.contact{background:var(--surface);border:1px solid var(--line-soft);border-radius:16px;padding:20px;margin:16px 0}
-.contact h3{font-family:var(--serif);font-size:1.05rem;color:var(--forest-900);margin:0 0 10px}
-.crow{display:flex;gap:14px;align-items:center;padding:9px 0;border-bottom:1px dashed var(--line-soft);font-size:.9rem}
-.crow:last-child{border-bottom:none}
-.crow .k{color:var(--soft);min-width:88px;font-size:.84rem}
-.crow .v{color:var(--ink);font-weight:600}
-.cp{border:1px solid var(--moss);background:rgba(78,138,110,.12);color:var(--forest-600);border-radius:999px;padding:3px 12px;font-size:.74rem;cursor:pointer;font-family:var(--sans);margin-left:6px}
-.cta{background:linear-gradient(112deg,var(--forest-800),var(--forest-600));color:var(--on-dark);border-radius:16px;padding:22px;margin:18px 0;display:flex;gap:18px;align-items:center;flex-wrap:wrap;justify-content:space-between}
-.cta h3{font-family:var(--serif);font-size:1.12rem;margin:0 0 5px;color:var(--on-dark)}
-.cta p{margin:0;font-size:.87rem;color:var(--on-dark-soft);line-height:1.8}
-.cta .btns{display:flex;gap:10px;flex-wrap:wrap}
-.cta button,.cta a{border:none;cursor:pointer;text-decoration:none;font-family:var(--sans);font-weight:800;font-size:.87rem;border-radius:999px;padding:11px 22px;white-space:nowrap}
-.cta .p{background:linear-gradient(120deg,var(--amber-deep),var(--amber));color:#2A1D05}
-.cta .s{background:rgba(237,228,210,.08);border:1.5px solid rgba(237,228,210,.34);color:var(--on-dark)}
-footer{background:var(--forest-900);color:var(--on-dark-soft);padding:34px 0 28px;font-size:.8rem}
-.vrow{display:flex;gap:8px;flex-wrap:wrap;padding-bottom:14px;border-bottom:1px solid rgba(237,228,210,.14)}
-.vrow a,.vrow span{display:inline-flex;align-items:center;gap:6px;border:1px solid rgba(237,228,210,.2);border-radius:999px;padding:5px 12px;font-size:.76rem;font-weight:700;color:var(--on-dark);text-decoration:none}
-.vrow i{width:5px;height:5px;border-radius:50%;background:var(--moss);font-style:normal}
-.idx{margin:14px 0 0;line-height:2;font-size:.77rem}
-.idx a{color:var(--on-dark-soft);text-decoration:none;border-bottom:1px solid rgba(169,191,178,.26)}
-.idx a:hover{color:var(--amber);border-color:var(--amber)}
-.cr2{margin:14px 0 0;font-size:.74rem;line-height:1.85;color:#7E968A}
-#toTop{position:fixed;right:18px;bottom:18px;width:42px;height:42px;border-radius:50%;border:none;background:var(--forest-800);color:var(--on-dark);font-size:1.05rem;cursor:pointer;opacity:0;pointer-events:none;transition:.25s;z-index:55}
-#toTop.show{opacity:1;pointer-events:auto}
-#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(16px);background:var(--forest-900);color:var(--on-dark);border-radius:999px;padding:10px 22px;font-size:.85rem;opacity:0;pointer-events:none;transition:.28s;z-index:80}
-#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 @media (max-width:820px){.frow{grid-template-columns:1fr 1fr}.outs{grid-template-columns:1fr 1fr}.linkbar{grid-template-columns:1fr}.tscroll table{min-width:620px}}
-@media (max-width:600px){.nav-links{display:none}#menuBtn{display:block}.frow,.outs,.lgrid{grid-template-columns:1fr}.wrap{padding:0 16px}.body{padding:26px 0 46px}.cta .btns{width:100%}.cta button,.cta a{flex:1;text-align:center}}
+@media (max-width:600px){.frow,.outs,.lgrid{grid-template-columns:1fr}.bwrap{padding:0 16px}.bbody{padding:26px 0 46px}}
 </style>
 </head>
 <body>
 <div id="prog"></div>
-<header>
-  <nav class="nav">
-    <a class="brand" href="/"><svg width="24" height="22" viewBox="0 0 26 24" aria-hidden="true"><path d="M13 2 24 21H2Z" fill="none" stroke="#2A6355" stroke-width="2.2" stroke-linejoin="round"/><circle cx="13" cy="14" r="3" fill="#D99A2B"/></svg>三角区 · Alvin Guo</a>
-    <div class="nav-links">
-      <a href="/">首页</a><a href="/articles">文章目录</a><a href="/moving-cost-600k">养房月账</a><a href="/rent-first-or-buy">先租还是买</a>
-      <button class="nav-cta" type="button" data-cp="neio24">复制微信</button>
-    </div>
-    <button id="menuBtn" aria-expanded="false" aria-controls="mobilePanel">菜单 ☰</button>
-  </nav>
-</header>
-<div id="mobilePanel"><a href="/">首页</a><a href="/articles">文章目录</a><a href="/moving-cost-600k">养房月账</a><a href="/rent-first-or-buy">先租还是买</a><a href="/landing-90">落地 90 天</a></div>
+<header><nav class="nav" aria-label="主导航">
+<a class="brand" href="/"><svg width="26" height="24" viewBox="0 0 26 24" aria-hidden="true"><path d="M13 2 24 21H2Z" fill="none" stroke="#D99A2B" stroke-width="2.2" stroke-linejoin="round"/><circle cx="13" cy="14" r="3" fill="#C05F3C"/></svg>三角区 · Alvin Guo</a>
+<div class="nav-links"><a href="/moving-cost-600k">养房月账</a><a href="/rent-first-or-buy">先租还是买</a><a href="/landing-90">落地 90 天</a><a href="/articles">文章目录</a><a class="nav-cta" href="#contact">免费 15 分钟</a></div>
+<button id="menuBtn" aria-expanded="false" aria-controls="mobilePanel">菜单 ☰</button>
+</nav></header>
+<div id="mobilePanel"><a href="/moving-cost-600k">养房月账</a><a href="/rent-first-or-buy">先租还是买</a><a href="/landing-90">落地 90 天</a><a href="/articles">文章目录</a><a href="#contact">免费 15 分钟 →</a></div>
 
-<section class="hero">
-  <div class="wrap">
-    <p class="crumb"><a href="/">首页</a> ／ 费用与持有 ／ 落地现金自测</p>
-    <h1>搬来北卡三角区，除了首付，真正要准备多少现金？</h1>
-    <p class="direct"><b>四笔钱先说清：</b>过户结算费约房价 <b>2–3%</b>；尽调费 DDF 约 <b>0.5–2%</b>（通常不退）；诚意金约 <b>1%</b>（尽调期内退出通常可退）；持有期房产税按 Cary 综合税率 <b>0.9046%</b> 估。<b>DDF 和诚意金最终都抵扣房款</b>——所以要分清「要准备的现金峰值」和「最终净支出」，不能简单相加。</p>
-    <div class="meta"><span>作者 <b>Alvin Guo · NC 执照 297862</b></span><span>更新 <b>2026-12-22</b></span><span class="vb">现金时间轴 v12-22c</span></div>
-  </div>
-</section>
+<section class="bhero"><div class="bwrap">
+<p class="crumb2"><a href="/">首页</a> ／ <a href="/articles">文章目录</a> ／ 费用与持有 ／ 落地现金自测</p>
+<h1>搬来北卡三角区，除了首付，真正要准备多少现金？</h1>
+<p class="direct"><b>四笔钱先说清：</b>过户结算费约房价 <b>2–3%</b>；尽调费 DDF 约 <b>0.5–2%</b>（通常不退）；诚意金约 <b>1%</b>（尽调期内退出通常可退）；持有期房产税按 Cary 综合税率 <b>0.9046%</b> 估。<b>DDF 和诚意金最终都抵扣房款</b>——所以要分清「要准备的现金峰值」和「最终净支出」，不能简单相加。</p>
+<div class="bmeta"><span>作者 <b>Alvin Guo · NC 执照 297862</b></span><span>更新 <b>2026-12-24</b></span><span class="vbadge">现金时间轴 v12-24</span></div>
+</div></section>
 
-<div class="body">
-  <div class="wrap">
+<div class="bbody"><div class="bwrap">
 
-    <div class="card top">
-      <h3>四笔钱：一眼看懂（不用做测试也能读）</h3>
-      <div class="tscroll"><table class="tbl">
-        <tr><th>项目</th><th>经验区间／税率</th><th>什么时候付</th><th>退不退</th></tr>
-        <tr><td>过户结算费</td><td class="num">房价 2–3%</td><td>过户时</td><td>不退</td></tr>
-        <tr class="sunk"><td>尽调费 DDF</td><td class="num">房价 0.5–2%</td><td>合同生效后按约定</td><td><strong>通常不退</strong></td></tr>
-        <tr class="credit"><td>诚意金 EM</td><td class="num">约房价 1%</td><td>按合同约定</td><td>尽调期内退出通常可退</td></tr>
-        <tr><td>房产税（持有）</td><td class="num">Cary 0.9046%</td><td>每年税单</td><td>—</td></tr>
-      </table></div>
-      <p style="font-size:.85rem;color:var(--soft);margin:8px 0 0">以 50 万美元房价、自住无 HOA 计：月持有约 <strong>$735</strong>（税约 377＋保险约 150＋维护约 208，不含月供本息）。完整六镇地税对比见<a href="/moving-cost-600k">60 万每月养房账</a>。</p>
-    </div>
-
-    <h2>回答 10 题，算你自己的数</h2>
-    <p>全部在你浏览器里算，<strong>默认不上传</strong>。结果下方有个可选留言框，不填照样能用。</p>
-
-    <div class="card" id="quiz">
-      <div class="frow">
-        <div class="f"><label for="q1">1 你现在在哪？</label><select id="q1"><option value="cn">中国</option><option value="us">美国外州</option><option value="nc">北卡其他县</option></select></div>
-        <div class="f"><label for="q2">2 多久内落地？</label><select id="q2"><option value="3">3 个月内</option><option value="6">3–6 个月</option><option value="12">6–12 个月</option><option value="0">还没定</option></select></div>
-        <div class="f"><label for="q3">3 先买还是先租？</label><select id="q3"><option value="buy">直接买</option><option value="rent">先租后买</option><option value="student">以买代租（孩子读书）</option></select></div>
-      </div>
-      <div class="frow">
-        <div class="f"><label for="q4">4 购房预算？</label><select id="q4"><option value="350000">40 万以下</option><option value="500000" selected>40–60 万</option><option value="700000">60–80 万</option><option value="900000">80 万以上</option></select></div>
-        <div class="f"><label for="q5">5 付款方式？</label><select id="q5"><option value="cash">全款</option><option value="loan">贷款</option><option value="gift">父母赠与首付</option></select></div>
-        <div class="f"><label for="q6">6 有孩子要上学？</label><select id="q6"><option value="yes">是</option><option value="plan">计划中</option><option value="no">否</option></select></div>
-      </div>
-      <div class="frow">
-        <div class="f"><label for="q7">7 自住房还是投资？</label><select id="q7"><option value="live">自住</option><option value="invest">投资出租</option><option value="both">两者</option></select></div>
-        <div class="f"><label for="q8">8 外州旧房还没卖？</label><select id="q8"><option value="yes">是</option><option value="no">否／无旧房</option></select></div>
-        <div class="f"><label for="q9">9 担心验房／维修？</label><select id="q9"><option value="yes">是</option><option value="no">否</option></select></div>
-      </div>
-      <div class="frow">
-        <div class="f"><label for="q10">10 最担心哪件事？</label><select id="q10"><option value="ddf">DDF／尽调期</option><option value="appr">估价低</option><option value="tax">房产税重估</option><option value="hoa">HOA 限租</option><option value="sign">海外签字</option><option value="wire">汇款／资金来源</option></select></div>
-        <div class="f"><label for="misc">验房＋估价＋贷款杂费（美元）</label><input id="misc" type="number" value="0" step="50" min="0"></div>
-        <div class="f"><label for="move">搬家＋临时住宿＋仓储（美元）</label><input id="move" type="number" value="8000" step="500" min="0"></div>
-      </div>
-      <div class="row"><button class="btn solid" id="runBtn" type="button">看我的清单与现金账 →</button><button class="btn" id="resetBtn" type="button">重测</button></div>
-      <p class="note" style="margin-top:12px"><b>两个可填项的意义：</b>验房、估价、贷款杂费<strong>默认填 0，表示未计入</strong>——按你拿到的报价填进去，峰值与净支出都会跟着变。搬家费默认 $8,000 是占位，按距离与人数改。</p>
-    </div>
-
-    <div class="card res" id="result" style="display:none">
-      <h3>你的落地清单（按相关度排序）</h3>
-      <ol id="checklist"></ol>
-      <h3 style="margin-top:18px">现金账：峰值 ≠ 净支出</h3>
-      <div class="outs">
-        <div class="ob peak"><p class="n" id="oPeakLow">—</p><p class="l">要准备的现金峰值 · 低</p></div>
-        <div class="ob peak"><p class="n" id="oPeakHigh">—</p><p class="l">要准备的现金峰值 · 高</p></div>
-        <div class="ob"><p class="n" id="oCredit">—</p><p class="l">其中会抵扣回房款的<br>DDF＋诚意金</p></div>
-        <div class="ob net"><p class="n" id="oNetLow">—</p><p class="l">最终净支出 · 低</p></div>
-        <div class="ob net"><p class="n" id="oNetHigh">—</p><p class="l">最终净支出 · 高</p></div>
-        <div class="ob"><p class="n" id="oMonthly">—</p><p class="l">月持有估算<br>不含月供本息</p></div>
-      </div>
-      <p class="note" id="assumeNote">—</p>
-      <div class="row" style="margin-top:14px"><button class="btn solid" id="copyBtn" type="button">复制清单与现金账</button><a class="btn" href="#lead">让 Alvin 针对性解读 ↓</a></div>
-    </div>
-
-    <div class="warn"><b>什么时候「会抵扣」变成「真损失」：</b>正常成交时，DDF 与诚意金都抵扣房款，所以不算净支出。但<strong>尽调期结束后</strong>因故无法交割，通常构成买家违约——DDF 归卖家、诚意金卖家可留，那部分就变成真实损失。退出窗口只有尽调期，截止是约定日<strong>下午 5:00</strong>。详见<a href="/remote-buy">远程买房</a>与<a href="/appraisal-gap">估价低了怎么办</a>。</div>
-
-    <h2 id="timeline">现金时间轴：每笔钱什么时候出去、能不能回来</h2>
-    <p>这张表是本页最该记住的东西。<strong>「退不退」和「结算时抵不抵扣」是两件事</strong>，分开看才不会把预算算重。</p>
-    <div class="tscroll"><table class="tbl">
-      <tr><th>项目</th><th>什么时候付</th><th>退不退</th><th>结算时抵扣房款</th><th>依据</th></tr>
-      <tr class="sunk"><td>尽调费 DDF</td><td>合同生效后按约定</td><td>通常不退</td><td><strong>抵扣</strong></td><td>Form 2-T（2026-07 版调整交付时间）</td></tr>
-      <tr class="credit"><td>诚意金 EM</td><td>按合同约定</td><td>尽调期内退出通常可退</td><td><strong>抵扣</strong></td><td>Form 2-T</td></tr>
-      <tr><td>验房费</td><td>验房当天</td><td>不退（服务已发生）</td><td>不抵扣</td><td>验房师报价</td></tr>
-      <tr><td>估价费</td><td>贷款审批中</td><td>一般不退</td><td>不抵扣（属贷款费用）</td><td>lender Loan Estimate</td></tr>
-      <tr><td>贷款相关费用</td><td>按 lender 流程</td><td>不退</td><td>部分计入结算</td><td>Loan Estimate</td></tr>
-      <tr><td>过户结算费</td><td>过户时</td><td>不退</td><td>就是结算本身</td><td>Closing Disclosure</td></tr>
-      <tr><td>首付余额</td><td>过户时</td><td>—</td><td>就是房款</td><td>Closing Disclosure</td></tr>
-      <tr><td>搬家／临时住宿／仓储</td><td>落地前后</td><td>不退</td><td>不抵扣</td><td>搬家公司报价</td></tr>
-      <tr><td>维修与应急预留</td><td>搬入后陆续</td><td>不是支出，是储备</td><td>不抵扣</td><td>经验值，老房上调</td></tr>
-    </table></div>
-    <p class="note"><b>容易重复计算的地方：</b>贷款机构常把地税和保险放进 escrow，月供账单里已含这两项，自己做预算时别再叠加一遍。持有成本明细见<a href="/moving-cost-600k">养房月账</a>。</p>
-
-    <div class="lead" id="lead">
-      <h3>想让我帮你针对性解读这份结果？留下联系方式（可选）</h3>
-      <p class="ls">不填完全没问题——上面的清单和现金账你已经拿到了。填了我会<strong>结合你这份结果</strong>回你一次。不推销、不群发、不转手。</p>
-      <form id="leadForm" action="https://formspree.io/f/xaejpjaw" method="POST" novalidate>
-        <input type="hidden" name="_subject" id="leadSubject" value="落地现金自测留资">
-        <div class="lgrid">
-          <div class="lf"><label for="leadName">称呼（可选）</label><input id="leadName" name="称呼" type="text" autocomplete="name" placeholder="怎么称呼你"></div>
-          <div class="lf"><label for="leadContact">邮箱 / 微信 / 电话（任填一个）</label><input id="leadContact" name="联系方式" type="text" autocomplete="off" placeholder="随便一个能联系到你的"></div>
-        </div>
-        <div class="lf"><label for="leadNote">补充说明（可选）</label><textarea id="leadNote" name="补充说明" rows="3" placeholder="例如：几月落地、人在哪个时区、最担心哪一步"></textarea></div>
-        <label class="sub" for="leadSub"><input id="leadSub" type="checkbox" name="每月更新意愿" value="愿意每月收到一次北卡搬迁成本与政策更新"><span><b>另外，我愿意每月收到一次</b>北卡搬迁成本与政策更新。<b>默认不勾</b>；不勾也会正常收到你这次的解读。这是一次联系同意，不是长期订阅。</span></label>
-        <div class="lf"><label for="leadPack">随信一起发给我的结果（只读，自动打包）</label><textarea id="leadPack" name="自检结果" rows="10" readonly></textarea></div>
-        <div class="lbar"><button class="btn solid" type="submit" id="leadSend" disabled>先出清单再发</button><span class="lmsg wait" id="leadMsg" role="status" aria-live="polite">先点上面「看我的清单与现金账」。</span></div>
-        <p class="lnote">提交即表示你同意我用你留的方式联系你一次。表单由 Formspree 传输。工作时间微信 6 小时内回。</p>
-      </form>
-      <div class="lok" id="leadOk" style="display:none">已收到！我会结合你的结果尽快联系你<small>急事可直接微信 neio24 或短信 919-904-3912。</small></div>
-    </div>
-
-    <h2>不在这儿重复算：直接用已有的页</h2>
-    <div class="linkbar">
-      <a class="lb" style="--lc:#D99A2B" href="/moving-cost-600k"><b>每月养房多少钱</b><span>地税＋保险＋HOA＋维护，六镇同价对比。</span></a>
-      <a class="lb" style="--lc:#C05F3C" href="/rent-first-or-buy"><b>先租还是直接买</b><span>六题给倾向；四种情况我建议先租。</span></a>
-      <a class="lb" style="--lc:#2E8C93" href="/landing-90"><b>落地 90 天倒计时</b><span>按落地日算 DMV 等硬截止日。</span></a>
-      <a class="lb" style="--lc:#7A5C8E" href="/remote-buy"><b>远程买房流程</b><span>时差、签字、尽调期截止。</span></a>
-      <a class="lb" style="--lc:#3D5A8A" href="/commission"><b>经纪人费用怎么算</b><span>谁付、不成交要不要付、为什么我不返点。</span></a>
-      <a class="lb" style="--lc:#4E8A6E" href="/buy-before-sell"><b>旧房没卖能先买吗</b><span>重叠期现金缓冲怎么算。</span></a>
-    </div>
-
-    <h2>常见问题</h2>
-    <details class="qa"><summary>DDF 和诚意金能加进总成本吗？</summary><div>不能当净支出。两者最终都抵扣房款。本页把它们算进「现金准备峰值」，再从「最终净支出」里扣掉。但尽调期后违约退出时，它们会变成真实损失。</div></details>
-    <details class="qa"><summary>会收集我的邮箱或电话吗？</summary><div>默认不会。10 题在浏览器里算。只有你主动填写可选留言框并提交，答案与联系方式才会发给我。每月更新是另一个独立勾选，默认不勾。</div></details>
-    <details class="qa"><summary>为什么验房估价杂费默认是 0？</summary><div>因为我没有你的报价，不替你编数字。默认 0 表示未计入；按验房师与 lender 的报价填进去，峰值与净支出都会跟着变。</div></details>
-    <details class="qa"><summary>预算区间是承诺吗？</summary><div>不是。经验默认值算的区间，供准备参考；实际以你的报价单、lender 的 Loan Estimate 与结算方 Closing Disclosure 为准。</div></details>
-    <details class="qa"><summary>验房该加验哪几项？</summary><div>三角区常见要留意爬行空间潮湿、白蚁、地表排水；氡、化粪池、私人水井通常不含在普通验房里。背景与原因见<a href="/inspection-repairs">验房维修</a>，具体加项由持证验房师按房况建议。</div></details>
-
-    <div class="srcs">
-      <b>来源与口径：</b>Form 2-T 尽调费与诚意金机制、2026-07 修订见 <a href="https://www.ncrealtors.org/legal-ethics/forms-contracts/document-library/" rel="noopener">NC REALTORS 表单库</a>；DDF 何时可退见 <a href="https://bulletins.ncrec.gov/due-diligence-fees-when-are-they-refunded/" rel="noopener">NCREC Bulletin</a>；Cary 综合税率 0.9046%（FY2026–27）见 <a href="https://www.carync.gov/Home/Components/News/News/17119/19" rel="noopener">Town of Cary</a> 与 <a href="https://taxhelp.wake.gov/hc/en-us/articles/53629803506964-What-determines-my-tax-bill" rel="noopener">Wake County</a>。closing 2–3%、DDF 0.5–2%、EM 约 1%、维护 0.5%/年为经验区间。核对 2026-12-22。本页为一般性信息，不构成法律、税务或贷款意见。
-    </div>
-
-    <div class="author"><div class="avatar">AG</div><div><h3>Alvin Guo · 北卡三角区中文房地产经纪人</h3><p>NC 执照 297862 · Cary Raleigh Realty。全程中文，不转手、本人跟到底。</p><div class="tags"><span>全程中文</span><span>不转手</span><span>数字带出处</span></div></div></div>
-    <div class="contact" id="contact"><h3>找到我</h3>
-      <div class="crow"><span class="k">微信</span><span class="v">neio24 <button class="cp" type="button" data-cp="neio24">复制</button></span></div>
-      <div class="crow"><span class="k">手机 / 短信</span><span class="v">919-904-3912 <button class="cp" type="button" data-cp="919-904-3912">复制</button></span></div>
-      <div class="crow"><span class="k">邮箱</span><span class="v">alvin.ncre@gmail.com <button class="cp" type="button" data-cp="alvin.ncre@gmail.com">复制</button></span></div>
-      <div class="crow"><span class="k">承诺</span><span class="v">不转手 · 本人跟到底 · 工作时间微信 6 小时内回</span></div>
-    </div>
-    <div class="cta"><div><h3>清单有了，下一步聊 15 分钟。</h3><p>免费，不推销。我把区间换成你的真实报价单。</p></div><div class="btns"><button class="p" type="button" data-cp="neio24">复制微信号</button><a class="s" href="/who#promise">看不转手承诺</a></div></div>
-  </div>
+<div class="keybox">
+<h2 id="four">四笔钱：一眼看懂（不用做测试也能读）</h2>
+<div class="tscroll"><table class="tbl">
+<tr><th>项目</th><th>经验区间／税率</th><th>什么时候付</th><th>退不退</th></tr>
+<tr><td>过户结算费</td><td class="num">房价 2–3%</td><td>过户时</td><td>不退</td></tr>
+<tr class="sunk"><td>尽调费 DDF</td><td class="num">房价 0.5–2%</td><td>合同生效后按约定</td><td><strong>通常不退</strong></td></tr>
+<tr class="credit"><td>诚意金 EM</td><td class="num">约房价 1%</td><td>按合同约定</td><td>尽调期内退出通常可退</td></tr>
+<tr><td>房产税（持有）</td><td class="num">Cary 0.9046%</td><td>每年税单</td><td>—</td></tr>
+</table></div>
+<p style="font-size:.85rem;color:var(--soft);margin:8px 0 0">以 50 万美元房价、自住无 HOA 计：月持有约 <strong>$735</strong>（税约 377＋保险约 150＋维护约 208，不含月供本息）。完整六镇地税对比见<a href="/moving-cost-600k">60 万每月养房账</a>。</p>
 </div>
 
-<footer>
-  <div class="wrap">
-    <div class="vrow">
-      <a href="https://www.ncrec.gov/" target="_blank" rel="noopener"><i></i>NC 执照 297862 · 可核验</a>
-      <a href="https://caryraleighrealty.com/agent/alvin-guo" target="_blank" rel="noopener"><i></i>Cary Raleigh Realty 档案</a>
-      <a href="https://www.zillow.com/profile/alvin%20ncre" target="_blank" rel="noopener"><i></i>Zillow 5.0★</a>
-      <span><i></i>不转手 · 本人跟到底</span>
-    </div>
-    <p class="idx"><a href="/">首页</a> · <a href="/articles">文章目录</a> · <a href="/moving-cost-600k">养房月账</a> · <a href="/rent-first-or-buy">先租还是买</a> · <a href="/landing-90">落地 90 天</a> · <a href="/inspection-repairs">验房维修</a> · <a href="/commission">经纪人费用</a> · <a href="/who">谁适合</a> · <a href="/sitemap.xml">sitemap</a></p>
-    <p class="cr2">© <span id="yr">2026</span> Alvin Guo · Cary Raleigh Realty · NC 执照 297862。自测默认不上传，仅在你主动提交可选留言时发送。更新于 2026-12-22 · v12-22c。</p>
-  </div>
-</footer>
+<h2>回答 10 题，算你自己的数</h2>
+<p>全部在你浏览器里算，<strong>默认不上传</strong>。结果下方有个可选留言框，不填照样能用。</p>
+
+<div class="quiz" id="quiz">
+<div class="frow">
+<div class="f"><label for="q1">1 你现在在哪？</label><select id="q1"><option value="cn">中国</option><option value="us">美国外州</option><option value="nc">北卡其他县</option></select></div>
+<div class="f"><label for="q2">2 多久内落地？</label><select id="q2"><option value="3">3 个月内</option><option value="6">3–6 个月</option><option value="12">6–12 个月</option><option value="0">还没定</option></select></div>
+<div class="f"><label for="q3">3 先买还是先租？</label><select id="q3"><option value="buy">直接买</option><option value="rent">先租后买</option><option value="student">以买代租（孩子读书）</option></select></div>
+</div>
+<div class="frow">
+<div class="f"><label for="q4">4 购房预算？</label><select id="q4"><option value="350000">40 万以下</option><option value="500000" selected>40–60 万</option><option value="700000">60–80 万</option><option value="900000">80 万以上</option></select></div>
+<div class="f"><label for="q5">5 付款方式？</label><select id="q5"><option value="cash">全款</option><option value="loan">贷款</option><option value="gift">父母赠与首付</option></select></div>
+<div class="f"><label for="q6">6 有孩子要上学？</label><select id="q6"><option value="yes">是</option><option value="plan">计划中</option><option value="no">否</option></select></div>
+</div>
+<div class="frow">
+<div class="f"><label for="q7">7 自住房还是投资？</label><select id="q7"><option value="live">自住</option><option value="invest">投资出租</option><option value="both">两者</option></select></div>
+<div class="f"><label for="q8">8 外州旧房还没卖？</label><select id="q8"><option value="yes">是</option><option value="no">否／无旧房</option></select></div>
+<div class="f"><label for="q9">9 担心验房／维修？</label><select id="q9"><option value="yes">是</option><option value="no">否</option></select></div>
+</div>
+<div class="frow">
+<div class="f"><label for="q10">10 最担心哪件事？</label><select id="q10"><option value="ddf">DDF／尽调期</option><option value="appr">估价低</option><option value="tax">房产税重估</option><option value="hoa">HOA 限租</option><option value="sign">海外签字</option><option value="wire">汇款／资金来源</option></select></div>
+<div class="f"><label for="misc">验房＋估价＋杂费（美元）</label><input id="misc" type="number" value="0" step="50" min="0"></div>
+<div class="f"><label for="move">搬家＋临时住宿＋仓储（美元）</label><input id="move" type="number" value="8000" step="500" min="0"></div>
+</div>
+<div class="row"><button class="btn solid" id="runBtn" type="button">看我的清单与现金账 →</button><button class="btn" id="resetBtn" type="button">重测</button></div>
+<p class="note" style="margin-top:12px"><b>两个可填项的意义：</b>验房、估价、杂费<strong>默认填 0，表示未计入</strong>——按你拿到的报价填进去，峰值与净支出都会跟着变。搬家费默认 $8,000 是占位，按距离与人数改。</p>
+</div>
+
+<div class="result" id="result" style="display:none">
+<h3>你的落地清单（按相关度排序）</h3>
+<ol id="checklist"></ol>
+<h3 style="margin-top:18px">现金账：峰值 ≠ 净支出</h3>
+<div class="outs">
+<div class="ob peak"><p class="n" id="oPeakLow">—</p><p class="l">要准备的现金峰值 · 低</p></div>
+<div class="ob peak"><p class="n" id="oPeakHigh">—</p><p class="l">要准备的现金峰值 · 高</p></div>
+<div class="ob"><p class="n" id="oCredit">—</p><p class="l">其中会抵扣回房款的<br>DDF＋诚意金</p></div>
+<div class="ob net"><p class="n" id="oNetLow">—</p><p class="l">最终净支出 · 低</p></div>
+<div class="ob net"><p class="n" id="oNetHigh">—</p><p class="l">最终净支出 · 高</p></div>
+<div class="ob"><p class="n" id="oMonthly">—</p><p class="l">月持有估算<br>不含月供本息</p></div>
+</div>
+<p class="note" id="assumeNote">—</p>
+<div class="row" style="margin-top:14px"><button class="btn solid" id="copyBtn" type="button">复制清单与现金账</button><a class="btn" href="#lead">让 Alvin 针对性解读 ↓</a></div>
+</div>
+
+<div class="warn"><b>什么时候「会抵扣」变成「真损失」：</b>正常成交时，DDF 与诚意金都抵扣房款，所以不算净支出。但<strong>尽调期结束后</strong>因故无法交割，通常构成买家违约——DDF 归卖家、诚意金卖家可留，那部分就变成真实损失。退出窗口只有尽调期，截止是约定日<strong>下午 5:00</strong>。详见<a href="/remote-buy">远程买房</a>与<a href="/appraisal-gap">估价低了怎么办</a>。</div>
+
+<h2 id="timeline">现金时间轴：每笔钱什么时候出去、能不能回来</h2>
+<p>这张表是本页最该记住的东西。<strong>「退不退」和「结算时抵不抵扣」是两件事</strong>，分开看才不会把预算算重。</p>
+<div class="tscroll"><table class="tbl">
+<tr><th>项目</th><th>什么时候付</th><th>退不退</th><th>结算时抵扣房款</th><th>依据</th></tr>
+<tr class="sunk"><td>尽调费 DDF</td><td>合同生效后按约定</td><td>通常不退</td><td><strong>抵扣</strong></td><td>Form 2-T（2026-07 版调整交付时间）</td></tr>
+<tr class="credit"><td>诚意金 EM</td><td>按合同约定</td><td>尽调期内退出通常可退</td><td><strong>抵扣</strong></td><td>Form 2-T</td></tr>
+<tr><td>验房费</td><td>验房当天</td><td>不退（服务已发生）</td><td>不抵扣</td><td>验房师报价</td></tr>
+<tr><td>估价费</td><td>贷款审批中</td><td>一般不退</td><td>不抵扣（属贷款费用）</td><td>lender Loan Estimate</td></tr>
+<tr><td>贷款相关费用</td><td>按 lender 流程</td><td>不退</td><td>部分计入结算</td><td>Loan Estimate</td></tr>
+<tr><td>过户结算费</td><td>过户时</td><td>不退</td><td>就是结算本身</td><td>Closing Disclosure</td></tr>
+<tr><td>首付余额</td><td>过户时</td><td>—</td><td>就是房款</td><td>Closing Disclosure</td></tr>
+<tr><td>搬家／临时住宿／仓储</td><td>落地前后</td><td>不退</td><td>不抵扣</td><td>搬家公司报价</td></tr>
+<tr><td>维修与应急预留</td><td>搬入后陆续</td><td>不是支出，是储备</td><td>不抵扣</td><td>经验值，老房上调</td></tr>
+</table></div>
+<p class="note"><b>容易重复计算的地方：</b>贷款机构常把地税和保险放进 escrow，月供账单里已含这两项，自己做预算时别再叠加一遍。持有成本明细见<a href="/moving-cost-600k">养房月账</a>。</p>
+
+<div class="lead" id="lead">
+<h3>想让我帮你针对性解读这份结果？留下联系方式（可选）</h3>
+<p class="ls">不填完全没问题——上面的清单和现金账你已经拿到了。填了我会<strong>结合你这份结果</strong>回你一次。不推销、不群发、不转手。</p>
+<form id="leadForm" action="https://formspree.io/f/xaejpjaw" method="POST" novalidate>
+<input type="hidden" name="_subject" value="落地现金自测 · 留资">
+<input type="hidden" name="_replyto" id="leadReply" value="">
+<input type="text" name="_gotcha" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+<div class="lgrid">
+<div class="lf"><label for="leadName">称呼（可选）</label><input id="leadName" name="称呼" type="text" autocomplete="name" placeholder="怎么称呼你"></div>
+<div class="lf"><label for="leadContact">邮箱 / 微信 / 电话（任填一个）</label><input id="leadContact" name="联系方式" type="text" autocomplete="off" placeholder="随便一个能联系到你的"></div>
+</div>
+<div class="lf"><label for="leadNote">补充说明（可选）</label><textarea id="leadNote" name="补充说明" rows="3" placeholder="例如：几月落地、人在哪个时区、最担心哪一步"></textarea></div>
+<label class="sub" for="leadSub"><input id="leadSub" type="checkbox" name="sub" value="1"><span><b>另外，我愿意每月收到一次</b>北卡搬迁成本与政策更新。<b>默认不勾</b>；不勾也会正常收到你这次的解读。这是一次联系同意，不是长期订阅。</span></label>
+<div class="lf"><label for="leadPack">随信一起发给我的结果（只读，自动打包）</label><textarea id="leadPack" name="message" rows="10" readonly></textarea></div>
+<div class="lbar"><button class="btn solid" type="submit" id="leadSend" disabled>先出清单再发</button><span class="lmsg wait" id="leadMsg" role="status" aria-live="polite">先点上面「看我的清单与现金账」。</span></div>
+<p class="lnote">提交即表示你同意我用你留的方式联系你一次。表单由 Formspree 传输。工作时间微信 6 小时内回。</p>
+</form>
+<div class="lok" id="leadOk" style="display:none">已收到！我会结合你的结果尽快联系你<small>急事可直接微信 neio24 或短信 919-904-3912。</small></div>
+</div>
+
+<h2>不在这儿重复算：直接用已有的页</h2>
+<div class="linkbar">
+<a class="lb" style="--lc:#D99A2B" href="/moving-cost-600k"><b>每月养房多少钱</b><span>地税＋保险＋HOA＋维护，六镇同价对比。</span></a>
+<a class="lb" style="--lc:#C05F3C" href="/rent-first-or-buy"><b>先租还是直接买</b><span>六题给倾向；硬障碍给下一步。</span></a>
+<a class="lb" style="--lc:#2E8C93" href="/landing-90"><b>落地 90 天倒计时</b><span>按落地日算 DMV 等硬截止日。</span></a>
+<a class="lb" style="--lc:#7A5C8E" href="/remote-buy"><b>远程买房流程</b><span>时差、签字、尽调期截止。</span></a>
+<a class="lb" style="--lc:#3D5A8A" href="/commission"><b>经纪人费用怎么算</b><span>谁付、不成交要不要付、为什么我不返点。</span></a>
+<a class="lb" style="--lc:#4E8A6E" href="/buy-before-sell"><b>旧房没卖能先买吗</b><span>重叠期现金缓冲怎么算。</span></a>
+</div>
+
+<h2>常见问题</h2>
+<details class="qa"><summary>DDF 和诚意金能加进总成本吗？</summary><div>不能当净支出。两者最终都抵扣房款。本页把它们算进「现金准备峰值」，再从「最终净支出」里扣掉。但尽调期后违约退出时，它们会变成真实损失。</div></details>
+<details class="qa"><summary>会收集我的邮箱或电话吗？</summary><div>默认不会。10 题在浏览器里算。只有你主动填写可选留言框并提交，答案与联系方式才会发给我。每月更新是另一个独立勾选，默认不勾。</div></details>
+<details class="qa"><summary>为什么验房估价杂费默认是 0？</summary><div>因为我没有你的报价，不替你编数字。默认 0 表示未计入；按验房师与 lender 的报价填进去，峰值与净支出都会跟着变。</div></details>
+<details class="qa"><summary>预算区间是承诺吗？</summary><div>不是。经验默认值算的区间，供准备参考；实际以你的报价单、Loan Estimate 与 Closing Disclosure 为准。</div></details>
+<details class="qa"><summary>验房该加验哪几项？</summary><div>三角区常见要留意爬行空间潮湿、白蚁、地表排水；氡、化粪池、私人水井通常不含在普通验房里。背景与原因见<a href="/inspection-repairs">验房维修</a>，具体加项由持证验房师按房况建议。</div></details>
+
+<div class="srcs">
+<b>来源与口径：</b>Form 2-T 尽调费与诚意金机制、2026-07 修订见 <a href="https://www.ncrealtors.org/legal-ethics/forms-contracts/document-library/" rel="noopener">NC REALTORS 表单库</a>；DDF 何时可退见 <a href="https://bulletins.ncrec.gov/due-diligence-fees-when-are-they-refunded/" rel="noopener">NCREC Bulletin</a>；Cary 综合税率 0.9046%（FY2026–27）见 <a href="https://www.carync.gov/Home/Components/News/News/17119/19" rel="noopener">Town of Cary</a> 与 <a href="https://taxhelp.wake.gov/hc/en-us/articles/53629803506964-What-determines-my-tax-bill" rel="noopener">Wake County</a>。closing 2–3%、DDF 0.5–2%、EM 约 1%、维护 0.5%/年为经验区间。核对 2026-12-24。本页为一般性信息，不构成法律、税务或贷款意见。
+</div>
+
+<div class="author"><div class="avatar">AG</div><div><h3>Alvin Guo · 北卡三角区中文房地产经纪人</h3><p>NC 执照 297862 · Cary Raleigh Realty。<span id="aLicense"></span><span id="aBrokerage"></span></p><div class="tags"><span class="tag">全程中文</span><span class="tag">不转手</span><span class="tag">数字带出处</span></div></div></div>
+<div class="contact-card" id="contact"><h3>找到我</h3><div class="ct-rows">
+<div class="c-row"><span class="k">微信</span><span class="v">neio24 <button class="copybtn" data-copy="neio24">复制</button></span></div>
+<div class="c-row"><span class="k">手机 / 短信</span><span class="v">919-904-3912 <button class="copybtn" data-copy="919-904-3912">复制</button></span></div>
+<div class="c-row"><span class="k">邮箱</span><span class="v">alvin.ncre@gmail.com <button class="copybtn" data-copy="alvin.ncre@gmail.com">复制</button></span></div>
+<div class="c-row"><span class="k">承诺</span><span class="v">不转手 · 本人跟到底 · 工作时间微信 6 小时内回</span></div>
+</div></div>
+<div class="cta-band"><div><h3>清单有了，下一步聊 15 分钟。</h3><p>免费，不推销。我把区间换成你的真实报价单。</p></div><div style="display:flex;gap:12px;flex-wrap:wrap"><button class="btn solid" data-copy="neio24">复制微信号</button><a class="btn" href="/who#promise">看不转手承诺</a></div></div>
+<div class="related"><a href="/moving-cost-600k">每月养房账<span>六镇地税全算</span></a><a href="/rent-first-or-buy">先租还是买<span>硬障碍给下一步</span></a><a href="/landing-90">落地 90 天<span>硬截止倒计时</span></a></div>
+</div></div>
+
+<footer><div class="wrap f-grid">
+<p>© <span data-dyn="year">2026</span> Alvin Guo · Cary Raleigh Realty · NC 执照 297862 · 微信 neio24 · 电话/短信 919-904-3912。自测默认不上传，仅在你主动提交可选留言时发送。更新于 2026-12-24。</p>
+<p><a href="/">首页</a> · <a href="/articles">文章目录</a> · <a href="/moving-cost-600k">养房月账</a> · <a href="/rent-first-or-buy">先租还是买</a> · <a href="/landing-90">落地 90 天</a> · <a href="/commission">经纪人费用</a> · <a href="/who">谁适合</a> · <a href="/sitemap.xml">sitemap</a></p>
+</div></footer>
 <button id="toTop" aria-label="回到顶部">↑</button><div id="toast" role="status"></div>
+<script src="/app.js"></script>
 <script>
 (function(){
 "use strict";
 function $(i){return document.getElementById(i);}
 function num(i){var v=parseFloat($(i).value);return isFinite(v)?v:0;}
 function money(x){var s=Math.round(Math.abs(x)).toString().replace(/\B(?=(\d{3})+(?!\d))/g,",");return (x<0?"-$":"$")+s;}
+function digits(x){return String(Math.round(x));}
 function selText(i){var s=$(i);return s.options[s.selectedIndex].text;}
 function toast(m){var t=$("toast");if(!t)return;t.textContent=m;t.classList.add("show");clearTimeout(toast._t);toast._t=setTimeout(function(){t.classList.remove("show");},2200);}
 var MAP={
@@ -370,31 +313,48 @@ function compute(){
   var creditLow=B*0.005+B*0.01,creditHigh=B*0.02+B*0.01;
   var netLow=B*0.025+mv+misc,netHigh=B*0.03+mv+misc;
   var taxM=B*0.009046/12,insM=150,hoaM=($("q7").value==="live"?0:150),maintM=B*0.005/12;
-  return {B:B,misc:misc,mv:mv,creditLow:creditLow,creditHigh:creditHigh,peakLow:netLow+creditLow,peakHigh:netHigh+creditHigh,netLow:netLow,netHigh:netHigh,monthly:taxM+insM+hoaM+maintM};
+  return {B:B,misc:misc,mv:mv,creditLow:creditLow,creditHigh:creditHigh,
+    peakLow:netLow+creditLow,peakHigh:netHigh+creditHigh,netLow:netLow,netHigh:netHigh,
+    monthly:taxM+insM+hoaM+maintM};
 }
-function buildPack(){
+/* 发信版：固定模板、纯数字，不含货币符号与百分号 */
+function packEmail(){
   if(!last)return "";
-  var c=compute(),L=["三角区落地现金自测 · 10 题答案"];
+  var c=compute(),L=["客户留资 · 落地现金自测"];
+  L.push("称呼："+($("leadName").value.trim()||"未填"));
+  L.push("联系方式："+$("leadContact").value.trim());
+  L.push("十题选择：");
+  for(var i=0;i<10;i++){L.push((i+1)+" "+QLAB[i]+"："+selText("q"+(i+1)));}
+  L.push("输入（单位：美元）：预算 "+digits(c.B)+"；杂费 "+digits(c.misc)+"；搬家住宿仓储 "+digits(c.mv));
+  L.push("结果（美元）：峰值低 "+digits(c.peakLow)+"；峰值高 "+digits(c.peakHigh)+"；会抵扣低 "+digits(c.creditLow)+"；会抵扣高 "+digits(c.creditHigh)+"；净支出低 "+digits(c.netLow)+"；净支出高 "+digits(c.netHigh)+"；月持有 "+digits(c.monthly));
+  L.push("该读的页："+last.keys.join("、"));
+  var n=$("leadNote").value.trim();if(n)L.push("补充："+n);
+  L.push("订阅每月更新："+($("leadSub").checked?"是":"否"));
+  L.push("页面：tools/relocation-check");
+  return L.join("\n");
+}
+/* 复制版：带符号，剪贴板不过反垃圾 */
+function packCopy(){
+  if(!last)return "";
+  var c=compute(),L=["【三角区落地现金自测 · 我的结果】"];
   for(var i=0;i<10;i++){L.push((i+1)+". "+QLAB[i]+"："+selText("q"+(i+1)));}
   L.push("");L.push("该读的详解：");
-  last.keys.forEach(function(k){L.push("· "+MAP[k][1]);});
+  last.keys.forEach(function(k){L.push("· "+MAP[k][1]+" https://alvinguonc.com"+MAP[k][0]);});
   L.push("");L.push("现金账（经验区间，非承诺）：");
   L.push("要准备的现金峰值 "+money(c.peakLow)+" – "+money(c.peakHigh));
   L.push("其中会抵扣回房款（DDF＋诚意金）"+money(c.creditLow)+" – "+money(c.creditHigh));
   L.push("最终净支出 "+money(c.netLow)+" – "+money(c.netHigh));
   L.push("月持有估算 "+money(c.monthly)+"（不含月供本息）");
-  L.push("验房估价杂费按 "+money(c.misc)+" 计；搬家住宿仓储按 "+money(c.mv)+" 计。");
-  var n=$("leadNote").value.trim();
-  if(n){L.push("");L.push("客户补充："+n);}
+  L.push("杂费按 "+money(c.misc)+" 计；搬家住宿仓储按 "+money(c.mv)+" 计。");
+  var n=$("leadNote").value.trim();if(n){L.push("");L.push("补充："+n);}
   L.push("");L.push("DDF 与诚意金正常成交时抵扣房款；尽调期后违约退出则成为真实损失。");
-  return L.join("\n");
+  return L.join("\n")+"\n— Alvin Guo · NC 执照 297862 · alvinguonc.com/tools/relocation-check";
 }
 function syncLead(){
   var f=$("leadForm"),ok=$("leadOk"),b=$("leadSend"),m=$("leadMsg");
   f.style.display="";ok.style.display="none";
   if(last){
-    $("leadPack").value=buildPack();
-    $("leadSubject").value="落地现金自测留资 · 预算"+selText("q4")+" · "+selText("q1");
+    $("leadPack").value=packEmail();
     b.disabled=false;b.textContent="发给我 →";
     m.className="lmsg";m.textContent="已带上你刚才的结果，填个联系方式就能发。";
   }else{
@@ -411,8 +371,8 @@ function render(){
   $("oNetLow").textContent=money(c.netLow);
   $("oNetHigh").textContent=money(c.netHigh);
   $("oMonthly").textContent=money(c.monthly)+" / 月";
-  $("assumeNote").innerHTML="<b>口径：</b>过户结算 2.5–3%＋DDF 0.5–2%＋诚意金 1%＝现金峰值里的可抵扣部分；搬家住宿仓储 "+money(c.mv)+"＋验房估价杂费 "+money(c.misc)+" 计入净支出。月持有＝税 0.9046%＋保险 $150＋HOA $0–150＋维护房价 0.5%/年，<b>不含月供本息</b>。经验区间，非承诺。";
-  if(last)$("leadPack").value=buildPack();
+  $("assumeNote").innerHTML="<b>口径：</b>过户结算 2.5–3%＋DDF 0.5–2%＋诚意金 1%＝现金峰值里的可抵扣部分；搬家住宿仓储 "+money(c.mv)+"＋杂费 "+money(c.misc)+" 计入净支出。月持有＝税 0.9046%＋保险 $150＋HOA $0–150＋维护房价 0.5%/年，<b>不含月供本息</b>。经验区间，非承诺。";
+  if(last)$("leadPack").value=packEmail();
 }
 function run(){
   var q={};for(var i=1;i<=10;i++)q["q"+i]=$("q"+i).value;
@@ -440,44 +400,29 @@ $("runBtn").addEventListener("click",run);
 $("resetBtn").addEventListener("click",function(){$("result").style.display="none";last=null;$("leadForm").reset();$("misc").value=0;$("move").value=8000;syncLead();});
 ["misc","move"].forEach(function(i){$(i).addEventListener("input",function(){if(last)render();});});
 for(var i=1;i<=10;i++){$("q"+i).addEventListener("change",function(){if(last)run();});}
-$("leadNote").addEventListener("input",function(){if(last)$("leadPack").value=buildPack();});
+$("leadNote").addEventListener("input",function(){if(last)$("leadPack").value=packEmail();});
+$("leadSub").addEventListener("change",function(){if(last)$("leadPack").value=packEmail();});
 $("copyBtn").addEventListener("click",function(){
   if(!last){toast("先出清单");return;}
-  var txt=buildPack()+"\n— Alvin Guo · NC 执照 297862 · alvinguonc.com/tools/relocation-check";
+  var txt=packCopy();
   if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(function(){toast("已复制，去微信粘贴");},function(){toast("复制失败，请手动复制");});}else{toast("此浏览器不支持自动复制");}
 });
 $("leadForm").addEventListener("submit",function(e){
   e.preventDefault();
   var m=$("leadMsg"),b=$("leadSend");
   if(!last){m.className="lmsg wait";m.textContent="先出清单再发。";return;}
-  if(!$("leadContact").value.trim()){m.className="lmsg err";m.textContent="留一个微信／邮箱／电话，我才回得了你 🙂";$("leadContact").focus();return;}
-  $("leadPack").value=buildPack();
+  var c=$("leadContact").value.trim();
+  if(!c){m.className="lmsg err";m.textContent="留一个微信／邮箱／电话，我才回得了你 🙂";$("leadContact").focus();return;}
+  $("leadReply").value=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(c)?c:"";
+  $("leadPack").value=packEmail();
   b.disabled=true;b.textContent="发送中…";m.className="lmsg";m.textContent="正在发送…";
   fetch("https://formspree.io/f/xaejpjaw",{method:"POST",body:new FormData($("leadForm")),headers:{Accept:"application/json"}})
   .then(function(r){
     if(r.ok){$("leadForm").style.display="none";$("leadOk").style.display="block";$("leadOk").scrollIntoView({behavior:"smooth",block:"center"});return null;}
     return r.text().then(function(t){var d="";try{var j=JSON.parse(t);if(j&&j.errors)d=j.errors.map(function(x){return x.message;}).join("；");}catch(_){}throw new Error("HTTP "+r.status+(d?"："+d:""));});
   })
-  .catch(function(err){if(!err)return;b.disabled=false;b.textContent="重试一次 →";m.className="lmsg err";m.textContent=(err.message||"网络问题")+"；也可直接微信 neio24。";});
+  .catch(function(err){if(!err)return;b.disabled=false;b.textContent="重试一次 →";m.className="lmsg err";m.textContent=(err.message||"网络问题")+"；也可直接微信 neio24，或点「复制清单与现金账」发我。";});
 });
-document.querySelectorAll("[data-cp]").forEach(function(b){
-  b.addEventListener("click",function(){
-    var v=b.getAttribute("data-cp");
-    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(v).then(function(){toast("已复制 "+v);},function(){toast("请手动复制："+v);});}
-    else{toast("请手动复制："+v);}
-  });
-});
-var mb=$("menuBtn"),mp=$("mobilePanel");
-if(mb&&mp){mb.addEventListener("click",function(){var o=mp.classList.toggle("open");mb.setAttribute("aria-expanded",o?"true":"false");});
-mp.querySelectorAll("a").forEach(function(a){a.addEventListener("click",function(){mp.classList.remove("open");mb.setAttribute("aria-expanded","false");});});}
-var tt=$("toTop");
-window.addEventListener("scroll",function(){
-  var h=document.documentElement,d=h.scrollHeight-h.clientHeight;
-  if($("prog"))$("prog").style.width=(d>0?h.scrollTop/d*100:0)+"%";
-  if(tt)tt.classList.toggle("show",h.scrollTop>520);
-},{passive:true});
-if(tt)tt.addEventListener("click",function(){window.scrollTo({top:0,behavior:"smooth"});});
-if($("yr"))$("yr").textContent=new Date().getFullYear();
 syncLead();
 })();
 </script>
