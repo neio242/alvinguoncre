@@ -261,6 +261,12 @@ h2.big{font-family:var(--serif);font-size:clamp(1.9rem,4.4vw,3rem);font-weight:8
 .onebox .s{font-size:.9rem;line-height:1.95}
 }
 @media (prefers-reduced-motion:reduce){.js .rise{opacity:1;transform:none}.mn-steam,.rd-ring,.lt-sun,.lt-win{animation:none}}
+
+.project-entry{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin:24px 0 0;padding:18px 22px;border:1px solid rgba(223,189,120,.38);border-left:4px solid var(--amber);border-radius:12px;background:rgba(245,243,233,.065);text-decoration:none;color:var(--on-dark);transition:background .2s,border-color .2s}
+.project-entry:hover,.project-entry:focus-visible{background:rgba(245,243,233,.11);border-color:var(--amber)}
+.project-entry .entry-copy{flex:1 1 280px;min-width:0}.project-entry .entry-kicker{display:block;color:var(--amber);font-size:.74rem;font-weight:800;letter-spacing:.09em;margin-bottom:5px}.project-entry .entry-heading{display:block;color:var(--on-dark);font-family:var(--serif);font-size:1.16rem;font-weight:800;line-height:1.45}.project-entry .entry-desc{display:block;color:var(--on-dark-soft);font-size:.9rem;line-height:1.75;margin-top:4px}.project-entry .entry-go{font-size:.89rem;font-weight:800;color:var(--amber);white-space:nowrap}
+@media(max-width:520px){.project-entry{padding:15px 16px;gap:10px}.project-entry .entry-copy{flex-basis:100%}.project-entry .entry-go{white-space:normal}}
+
 </style>
 
 <link rel="stylesheet" href="/brand-editorial.css">
@@ -353,6 +359,10 @@ h2.big{font-family:var(--serif);font-size:clamp(1.9rem,4.4vw,3rem);font-weight:8
     <p class="eyebrow rise" style="color:var(--moss)">再挑镇</p>
     <h2 class="big rise">三种挑法，随你顺手</h2>
     <p class="lede rise">按预算挑、按五科成绩挑、按你想过的日子挑。都在浏览器里算，不推销、不预测房价。</p>
+    <a class="project-entry" href="/project-watch" aria-label="查看三角区开发项目追踪">
+      <span class="entry-copy"><span class="entry-kicker">持续更新 · 开发项目追踪</span><span class="entry-heading">三角区哪些地方真的变了？</span><span class="entry-desc">工厂、公园、医院、道路，到底建好了没有？从当初的公告一直查到今天。</span></span>
+      <span class="entry-go">打开项目账本 →</span>
+    </a>
     <div class="pickgrid">
       <article class="pmain rise">
         <p class="pk">主工具 · 填预算就变</p>
