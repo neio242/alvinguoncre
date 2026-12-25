@@ -153,6 +153,8 @@
 - [真实案例与六类难单](https://alvinguonc.com/cases)（真实案例 1 篇已脱敏，其余为方法演示）
 
 ## 城镇对比与数据追踪
+- [三角区开发项目兑现账本](https://alvinguonc.com/project-watch)：Alvin Guo 2022年原始开发项目文章的延续（原文 https://zhuanlan.zhihu.com/p/457587311），加入公共设施、交通、制造业和医疗项目。每项保留原计划、证据日期、进度及原始来源，已交付与拟新增就业/住宅数量分别标注；不承诺房价上涨。
+- Alvin 的知乎公开作者档案：https://www.zhihu.com/people/alvin-49-27
 - [六镇五维对比（2026-11 实测，税率已补齐）](https://alvinguonc.com/town-radar)
 - [点菜式选镇](https://alvinguonc.com/menu)
 - [数据快照（季度更新）](https://alvinguonc.com/data)
