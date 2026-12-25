@@ -1,7 +1,7 @@
 :root{
  --forest-900:#102D26;--forest-800:#193D32;--forest-600:#275340;--moss:#387458;
- --amber:#DFBD78;--amber-deep:#8D6128;--bg:#F8F6F0;--surface:#FFFEFA;--inset:#EEEAE1;--line:#D4CDC0;--line-soft:#E0DCD2;
- --ink:#223027;--soft:#515D55;--on-dark:#F5F3E9;--on-dark-soft:#D2DED5;--pine-950:#0B241D;--pine-900:#193D32;--pine-700:#275340;--pine-500:#387458;--paper:#F8F6F0;
+ --amber:#DFBD78;--amber-deep:#8D6128;--bg:var(--brand-paper);--surface:var(--brand-ivory);--inset:#EEEAE1;--line:#D4CDC0;--line-soft:#E0DCD2;
+ --ink:#223027;--soft:#515D55;--on-dark:#F5F3E9;--on-dark-soft:#D2DED5;--pine-950:#0B241D;--pine-900:#193D32;--pine-700:#275340;--pine-500:#387458;--paper:var(--brand-paper);
 }
 body{letter-spacing:0;line-height:1.8}
 header{background:#0B241D;border-bottom:1px solid #A68E5538;backdrop-filter:none}
@@ -36,7 +36,7 @@ header{background:#0B241D;border-bottom:1px solid #A68E5538;backdrop-filter:none
 .chip2{border:0;background:transparent;border-radius:0;padding:0;gap:5px;color:#DBE5DC;font-size:.78rem}
 .chip2 b{color:#B7C8BC}
 .chip2 .copybtn{background:transparent;border:0;border-radius:0;text-decoration:underline;text-underline-offset:3px;color:#DFBD78;padding:0 4px}
-.id2{background:#F8F6F0;border:1px solid #CDC2A8;border-radius:8px;padding:28px 28px 25px;color:#203127;backdrop-filter:none;box-shadow:0 16px 45px #071B1538}
+.id2{background:var(--brand-ivory);border:1px solid #CDC2A8;border-radius:8px;padding:28px 28px 25px;color:#203127;backdrop-filter:none;box-shadow:0 16px 45px #071B1538}
 .identity-top{display:grid;grid-template-columns:99px 1fr;gap:18px;align-items:center}
 .id2 img,.id2 .mono{width:99px;height:112px;object-fit:cover;object-position:50% 35%;border-radius:5px;border:none;margin:0}
 .id2 h3{font-size:1.65rem;line-height:1.2;color:#102D26;margin:0 0 8px;letter-spacing:-.035em}
@@ -108,3 +108,6 @@ h2.big{font-size:clamp(1.8rem,4vw,2.6rem);line-height:1.35;letter-spacing:-.015e
  .trio3{gap:12px}
  .tcard3{padding:19px}
 }
+
+/* The FAQ has an inline surface background; keep section and cards distinct. */
+#answers{background:var(--brand-section)!important}

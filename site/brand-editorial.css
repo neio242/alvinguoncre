@@ -2,7 +2,11 @@
  * Content and semantic warning/category colours stay page-owned. */
 :root{
   --brand-forest:#102D26;--brand-deep:#0B241D;--brand-gold:#DFBD78;
-  --brand-dark-gold:#8D6128;--brand-ivory:#F8F6F0;
+  --brand-dark-gold:#8D6128;
+  /* Warm paper palette: no near-white reading surfaces. */
+  --brand-paper:#F1EBE0;--brand-section:#F4EFE5;--brand-ivory:#F8F3E8;
+  --paper:var(--brand-paper);--bg:var(--brand-paper);--cream:var(--brand-paper);
+  --surface:var(--brand-ivory);--card:var(--brand-ivory);
 }
 body{letter-spacing:0}
 .nav-cta,.btn.amber,.cta .p,.askbtns .p,.askstrip .p{
