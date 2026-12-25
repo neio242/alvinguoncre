@@ -22,7 +22,7 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Dataset","description":"北卡三角区六镇（Cary、Apex、Raleigh、Durham、Chapel Hill、Morrisville）2026-11 楼市参考快照：中位成交价、成交天数、库存月数、售挂比、1/2/3 年价格变化与库存年度变化；RPR／Doorify 会员源与公开源交叉，附取数与核对日期；仅供个人参考，不构成升值或回报承诺。","license":"https://alvinguonc.com/terms","isAccessibleForFree":true,"name":"Triangle Town Menu: Liquidity, Appreciation, Momentum (Nov 2026)","spatialCoverage":["Cary NC","Apex NC","Raleigh NC","Durham NC","Chapel Hill NC","Morrisville NC"],"temporalCoverage":"2023-11/2026-11","variableMeasured":["median sold price","median days on market","months of inventory","sold-to-list percent","12/24/36-month price change","months-supply YoY change"],"creator":{"@type":"Person","@id":"https://alvinguonc.com/who#alvin","name":"Alvin Guo","url":"https://alvinguonc.com/"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"增值数字是承诺吗？","acceptedAnswer":{"@type":"Answer","text":"不是。是中位成交价的历史变化，受成交结构影响，不代表单套涨幅，更不承诺未来。"}},{"@type":"Question","name":"变松变紧怎么看？","acceptedAnswer":{"@type":"Answer","text":"看库存月数的一年变化：变松＝买家议价空间变大；变紧＝好房子更快被抢。"}},{"@type":"Question","name":"1/2/3年选项在哪？","acceptedAnswer":{"@type":"Answer","text":"只在「② 过去涨了多少」画面里出现，紧挨该标签；另两个画面不涉及年限，故不显示，避免误点。"}}]}</script>
 <style>
-:root{--cream:#FFF6F0;--blush:#FDEDE6;--ink:#4A3B33;--ink-soft:#8A7668;--rose:#D96C7F;--rose-soft:#F6D9DE;--sage:#6E9B7E;--sage-soft:#DDEBE0;--gold:#C9973B;--gold-soft:#F3E3C0;--lav:#8F7FC9;--card:#fff;--line:#F0E2D8;--deck1:#131A33;--deck2:#1D2647;--cyan:#3EC9DB;--amber:#E9B44C}
+:root{--cream:#F8F6F0;--blush:#F1EBE3;--ink:#223027;--ink-soft:#5A655D;--rose:#D96C7F;--rose-soft:#F6D9DE;--sage:#6E9B7E;--sage-soft:#DDEBE0;--gold:#C9973B;--gold-soft:#F3E3C0;--lav:#8F7FC9;--card:#fff;--line:#E0DCD2;--deck1:#131A33;--deck2:#1D2647;--cyan:#3EC9DB;--amber:#E9B44C}
 body{background:var(--cream);color:var(--ink)}
 body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;background:radial-gradient(600px 320px at 12% -4%,#FBE3D6 0%,transparent 60%),radial-gradient(520px 300px at 92% 8%,#EFE6F7 0%,transparent 60%),radial-gradient(480px 280px at 50% 108%,#E4EFE6 0%,transparent 60%)}
 ::-webkit-scrollbar{width:10px;height:10px}
@@ -135,7 +135,7 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;ba
 .actions button{border:none;border-radius:999px;padding:11px 22px;font-weight:700;font-size:.88rem;cursor:pointer;background:#fff;color:var(--ink);box-shadow:0 4px 14px rgba(180,140,120,.14);font-family:var(--sans)}
 .actions button.primary{background:linear-gradient(120deg,var(--sage),#8FBF9A);color:#fff}
 .statictable{width:100%;border-collapse:collapse;font-size:.82rem;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;margin:14px 0}
-.statictable th{background:var(--ink);color:#FFF6F0;padding:9px 8px;font-size:.74rem;text-align:left}
+.statictable th{background:var(--ink);color:#F8F6F0;padding:9px 8px;font-size:.74rem;text-align:left}
 .statictable td{padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
 .statictable tr:last-child td{border-bottom:none}
 .statictable td:first-child{font-weight:800}
@@ -147,6 +147,8 @@ body.concl-only .datalayer{display:none}
 @media (max-width:860px){.cards{grid-template-columns:1fr 1fr}}
 @media (max-width:560px){.cards{grid-template-columns:1fr}.ranklist .r{grid-template-columns:70px 1fr 60px}.ladder .lr{grid-template-columns:56px 1fr 56px}.statictable{font-size:.72rem}#rankA{--lab:66px;--val:58px}.deck input{width:130px}.deck .viewpill{margin-left:0}}
 </style>
+
+<link rel="stylesheet" href="/brand-editorial.css">
 </head>
 <body>
 <div id="prog"></div>

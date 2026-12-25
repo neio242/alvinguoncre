@@ -1,0 +1,22 @@
+/* Alvin Guo visual identity — restrained forest, champagne, ivory.
+ * Content and semantic warning/category colours stay page-owned. */
+:root{
+  --brand-forest:#102D26;--brand-deep:#0B241D;--brand-gold:#DFBD78;
+  --brand-dark-gold:#8D6128;--brand-ivory:#F8F6F0;
+}
+body{letter-spacing:0}
+.nav-cta,.btn.amber,.cta .p,.askbtns .p,.askstrip .p{
+  background:var(--brand-gold);color:#14251D!important;border-radius:6px;
+  box-shadow:none;
+}
+.nav-cta:hover,.btn.amber:hover,.cta .p:hover,.askbtns .p:hover,.askstrip .p:hover{
+  background:#E9CD91!important;color:#14251D!important;box-shadow:0 4px 13px #102D2618;
+}
+.nav-links a{border-radius:5px}
+.hero h1 em::after{display:none}
+.hero::before{opacity:.20}
+.hero::after{opacity:.035}
+.hero .glow{opacity:.17;animation:none}
+.hero h1{letter-spacing:-.015em}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid #9D732F;outline-offset:3px}
+@media(prefers-reduced-motion:reduce){.hero .glow{animation:none}}
