@@ -20,7 +20,7 @@
 <script>const SITE={name:"Alvin Guo",license:"297862",brokerage:"Cary Raleigh Realty",wechat:"neio24",phone:"919-904-3912",email:"alvin.ncre@gmail.com"};</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://alvinguonc.com/"},{"@type":"ListItem","position":2,"name":"点菜式选镇","item":"https://alvinguonc.com/menu"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Dataset","description":"北卡三角区六镇（Cary、Apex、Raleigh、Durham、Chapel Hill、Morrisville）2026-11 楼市参考快照：中位成交价、成交天数、库存月数、售挂比、1/2/3 年价格变化与库存年度变化；RPR／Doorify 会员源与公开源交叉，附取数与核对日期；仅供个人参考，不构成升值或回报承诺。","license":"https://alvinguonc.com/terms","isAccessibleForFree":true,"name":"Triangle Town Menu: Liquidity, Appreciation, Momentum (Nov 2026)","spatialCoverage":["Cary NC","Apex NC","Raleigh NC","Durham NC","Chapel Hill NC","Morrisville NC"],"temporalCoverage":"2023-11/2026-11","variableMeasured":["median sold price","median days on market","months of inventory","sold-to-list percent","12/24/36-month price change","months-supply YoY change"],"creator":{"@type":"Person","@id":"https://alvinguonc.com/who#alvin","name":"Alvin Guo","url":"https://alvinguonc.com/"}}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"三角区现在哪个镇市场最松、哪个最紧？","acceptedAnswer":{"@type":"Answer","text":"2026-11 六镇由紧到松：Cary、Apex、Morrisville、Durham、Raleigh、Chapel Hill。Cary 库存 2.66 个月、平均挂牌 37.7 天、售挂比 98.4%，三项全紧；Chapel Hill 库存 4.75 个月、售挂比 96.5%，最松。只说市场松紧，不承诺单套房结果，每月更新。"}},{"@type":"Question","name":"增值数字是承诺吗？","acceptedAnswer":{"@type":"Answer","text":"不是。是中位成交价的历史变化，受成交结构影响，不代表单套涨幅，更不承诺未来。"}},{"@type":"Question","name":"变松变紧怎么看？","acceptedAnswer":{"@type":"Answer","text":"看库存月数的一年变化：变松＝节奏放缓、可慢慢挑；变紧＝好房子更快被抢。"}},{"@type":"Question","name":"1/2/3年选项在哪？","acceptedAnswer":{"@type":"Answer","text":"只在「② 过去涨了多少」画面里出现，紧挨该标签；另两个画面不涉及年限，故不显示，避免误点。"}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"三角区现在哪个镇市场最松、哪个最紧？","acceptedAnswer":{"@type":"Answer","text":"2026-11 六镇由紧到松：Cary、Apex、Morrisville、Durham、Raleigh、Chapel Hill。Cary 库存 2.66 个月、平均挂牌 37.7 天、售挂比 98.4%，三项全紧；Chapel Hill 库存 4.75 个月、售挂比 96.5%，最松。只说市场松紧，不承诺单套房结果，每月更新。"}},{"@type":"Question","name":"会收集我的邮箱或电话吗？","acceptedAnswer":{"@type":"Answer","text":"默认不会。选镇在浏览器里算。只有主动填写可选留言框并提交，联系方式与选镇小结才会发给 Alvin。每月更新是独立勾选，默认不勾。"}},{"@type":"Question","name":"增值数字是承诺吗？","acceptedAnswer":{"@type":"Answer","text":"不是。是中位成交价的历史变化，受成交结构影响，不代表单套涨幅，更不承诺未来。"}},{"@type":"Question","name":"变松变紧怎么看？","acceptedAnswer":{"@type":"Answer","text":"看库存月数的一年变化：变松＝节奏放缓、可慢慢挑；变紧＝好房子更快被抢。"}},{"@type":"Question","name":"1/2/3年选项在哪？","acceptedAnswer":{"@type":"Answer","text":"只在「② 过去涨了多少」画面里出现，紧挨该标签；另两个画面不涉及年限，故不显示，避免误点。"}}]}</script>
 <style>
 :root{--cream:#F8F6F0;--blush:#F1EBE3;--ink:#223027;--ink-soft:#5A655D;--rose:#D96C7F;--rose-soft:#F6D9DE;--sage:#6E9B7E;--sage-soft:#DDEBE0;--gold:#C9973B;--gold-soft:#F3E3C0;--lav:#8F7FC9;--card:#fff;--line:#E0DCD2;}
 body{background:var(--cream);color:var(--ink)}
@@ -152,6 +152,31 @@ h2.sec{font-family:var(--serif);color:var(--ink);margin:26px 0 8px;font-size:1.3
 body.concl-only .datalayer{display:none}
 @media (max-width:860px){.cards{grid-template-columns:1fr 1fr}}
 @media (max-width:560px){.cards{grid-template-columns:1fr}.ranklist .r{grid-template-columns:70px 1fr 60px}.ladder .lr{grid-template-columns:56px 1fr 56px}.statictable{font-size:.72rem}#rankA{--lab:66px;--val:58px}.deck input{width:130px}.deck .viewpill{margin-left:0}}
+
+/* ── 留资入口：与落地10问同一格式 ── */
+.lead{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--sage);border-radius:18px;padding:22px;margin:20px 0;box-shadow:0 10px 28px rgba(180,140,120,.12);text-align:left}
+.lead h3{font-family:var(--serif);font-size:1.1rem;color:var(--ink);margin:0 0 6px;line-height:1.6}
+.lead .ls{font-size:.86rem;color:var(--ink-soft);line-height:1.85;margin:0 0 15px}
+.lgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.lf{display:flex;flex-direction:column;gap:5px;margin-bottom:12px}
+.lf label{font-size:.8rem;font-weight:800;color:var(--ink)}
+.lf input,.lf textarea{width:100%;box-sizing:border-box;border:1.5px solid var(--line);border-radius:11px;padding:10px 12px;font-size:.9rem;font-family:var(--sans);color:var(--ink);background:#fff;outline:none}
+.lf input:focus,.lf textarea:focus{border-color:var(--sage);box-shadow:0 0 0 3px rgba(110,155,126,.18)}
+.lf textarea{resize:vertical;line-height:1.7}
+.lf textarea[readonly]{background:var(--cream);color:var(--ink-soft);font-size:.79rem}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.sub{display:flex;gap:10px;align-items:flex-start;background:var(--cream);border:1px dashed var(--line);border-radius:11px;padding:12px 14px;margin:0 0 12px;cursor:pointer}
+.sub input{margin-top:3px;width:17px;height:17px;accent-color:var(--sage);flex:0 0 auto}
+.sub span{font-size:.83rem;line-height:1.75;color:var(--ink)}
+.lbar{display:flex;gap:11px;align-items:center;flex-wrap:wrap}
+.lbar button{border:none;border-radius:999px;padding:11px 22px;font-weight:700;font-size:.88rem;cursor:pointer;background:linear-gradient(120deg,var(--sage),#8FBF9A);color:#fff;font-family:var(--sans)}
+.lmsg{font-size:.85rem;color:var(--ink-soft)}
+.lmsg.err{color:#B3261E;font-weight:700}
+.lok{background:var(--sage-soft);border:1px solid rgba(110,155,126,.4);border-radius:14px;padding:17px 19px;font-size:.96rem;color:var(--ink);line-height:1.9;font-weight:700}
+.lok small{display:block;font-weight:400;font-size:.81rem;color:var(--ink-soft);margin-top:7px}
+.lnote{font-size:.75rem;color:var(--ink-soft);margin-top:11px;line-height:1.75}
+.actions a{border:none;border-radius:999px;padding:11px 22px;font-weight:700;font-size:.88rem;cursor:pointer;background:#fff;color:var(--ink);box-shadow:0 4px 14px rgba(180,140,120,.14);font-family:var(--sans);text-decoration:none}
+@media (max-width:600px){.lgrid{grid-template-columns:1fr}}
 </style>
 
 <link rel="stylesheet" href="/brand-editorial.css">
@@ -225,7 +250,29 @@ body.concl-only .datalayer{display:none}
 
 <div class="actions">
 <button class="primary" id="copyBtn" type="button">复制我的选镇小结</button>
+<a href="#lead">让 Alvin 针对性解读 ↓</a>
 <button id="resetBtn" type="button">重置</button>
+</div>
+
+
+<div class="lead" id="lead">
+<h3>想让我帮你针对性解读这份选镇小结？留下联系方式（可选）</h3>
+<p class="ls">不填完全没问题——上面的小结你已经能复制了。填了我会<strong>结合你的预算和六镇结果</strong>回你一次。不推销、不群发、不转手。默认不收集；只有你主动提交，联系方式与小结才会发给我。</p>
+<form id="leadForm" action="https://formspree.io/f/xaejpjaw" method="POST" novalidate>
+<input type="hidden" name="_subject" value="选镇小结 · 留资">
+<input type="hidden" name="_replyto" id="leadReply" value="">
+<input type="text" name="_gotcha" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+<div class="lgrid">
+<div class="lf"><label for="leadName">称呼（可选）</label><input id="leadName" name="称呼" type="text" autocomplete="name" placeholder="怎么称呼你"></div>
+<div class="lf"><label for="leadContact">邮箱 / 微信 / 电话（任填一个）</label><input id="leadContact" name="联系方式" type="text" autocomplete="off" placeholder="随便一个能联系到你的"></div>
+</div>
+<div class="lf"><label for="leadNote">补充说明（可选）</label><textarea id="leadNote" name="补充说明" rows="3" placeholder="例如：几月搬、通勤去哪、最在意学区还是价格"></textarea></div>
+<label class="sub" for="leadSub"><input id="leadSub" type="checkbox" name="sub" value="1"><span><b>另外，我愿意每月收到一次</b>六镇市场松紧温度计更新。<b>默认不勾</b>；不勾也会正常收到你这次的解读。这是一次联系同意，不是长期订阅。</span></label>
+<div class="lf"><label for="leadPack">随信一起发给我的选镇小结（只读，自动打包）</label><textarea id="leadPack" name="message" rows="9" readonly></textarea></div>
+<div class="lbar"><button type="submit" id="leadSend">把小结发给 Alvin →</button><span class="lmsg" id="leadMsg" role="status" aria-live="polite">也可以点上面「复制我的选镇小结」自己发我邮箱 alvin.ncre@gmail.com 或微信 neio24。</span></div>
+<p class="lnote">提交即表示你同意我用你留的方式联系你一次。表单由 Formspree 传输。工作时间微信 6 小时内回。</p>
+</form>
+<div class="lok" id="leadOk" style="display:none">已收到！我会结合你的选镇小结尽快联系你<small>急事可直接微信 neio24 或短信 919-904-3912。</small></div>
 </div>
 
 <h2 class="sec" id="thermometer">市场松紧温度计·六镇（2026-11，每月更新）</h2>
@@ -240,7 +287,7 @@ body.concl-only .datalayer{display:none}
 <tr><td>Raleigh</td><td><strong>偏松</strong></td><td>4.32</td><td>61.3 天</td><td>97.4%</td><td>平均挂牌六镇最久</td></tr>
 <tr><td>Chapel Hill</td><td><strong>松</strong></td><td>4.75</td><td>49.3 天</td><td>96.5%</td><td>库存最多、售挂比最低，六镇最松</td></tr>
 </table>
-<p class="srcnote">口径（与下方 RPR 表分开，不混算）：温度计为 Doorify MLS 独栋住宅口径，2026-11；库存月数是 MLS 吸收率口径，与 RPR 库存月数公式不同、数值系统性偏高，排序大体一致；挂牌天数是平均值，被慢房拉高，不等于下方 RPR 的中位天数；售挂比为成交价对挂牌价。Based on information from the Doorify MLS, Inc. for the period November 1, 2026 through November 30, 2026. © 2026 Doorify MLS, Inc. All rights reserved. 一般性市场信息，不构成升值、回报或单套成交结果承诺。</p>
+<p class="srcnote">口径（与下方 RPR 表分开，不混算）：温度计为 Doorify MLS 住宅类口径（含独栋、联排、公寓等；该接口的市场统计不能单独筛独栋），2026-11；库存月数是 MLS 吸收率口径，与 RPR 库存月数公式不同、数值系统性偏高，排序大体一致；挂牌天数是平均值，被慢房拉高，不等于下方 RPR 的中位天数；售挂比为成交价对最终挂牌价。Based on information from the Doorify MLS, Inc. for the period November 1, 2026 through November 30, 2026. © 2026 Doorify MLS, Inc. All rights reserved. 一般性市场信息，不构成升值、回报或单套成交结果承诺。</p>
 
 <h2 class="sec">六镇关键数字·纯文字表（供检索与引用）</h2>
 <table class="statictable">
@@ -263,8 +310,8 @@ body.concl-only .datalayer{display:none}
 <div class="faq-item"><button class="faq-q" aria-expanded="false">增值数字是承诺吗？<span class="ic">＋</span></button><div class="faq-a"><div><p>不是。是中位成交价的历史变化，受成交结构影响，不代表单套涨幅，更不承诺未来。</p></div></div></div>
 <div class="faq-item"><button class="faq-q" aria-expanded="false">变松变紧怎么看？<span class="ic">＋</span></button><div class="faq-a"><div><p>看库存月数的一年变化：变松＝节奏放缓、可慢慢挑；变紧＝好房子更快被抢、要提速。</p></div></div></div>
 <div class="faq-item"><button class="faq-q" aria-expanded="false">1/2/3年选项在哪？<span class="ic">＋</span></button><div class="faq-a"><div><p>只在「② 过去涨了多少」画面里、紧挨该标签出现；另两个画面不涉及年限，故不显示，避免误点。</p></div></div></div>
+<div class="faq-item"><button class="faq-q" aria-expanded="false">会收集我的邮箱或电话吗？<span class="ic">＋</span></button><div class="faq-a"><div><p>默认不会。选镇在浏览器里算。只有你主动填写可选留言框并提交，联系方式与选镇小结才会发给我。每月更新是另一个独立勾选，默认不勾。</p></div></div></div>
 </div>
-
 <p class="srcnote">来源：RPR Market Activity／Neighborhood／Market Snapshot／Market Trends（会员工具，2026-11 数据，取数 2026-12-16／18）；交叉 Doorify MLS Nov 2026。核对 2026-12-26（温度计为 Doorify MLS 2026-11 口径）。一般性信息，不构成升值或回报承诺。</p>
 
 <p class="budgetline"><strong>工作时间微信 6 小时内回 · 首次咨询 15 分钟免费 · 每笔账带出处、书面交付 · 不成交不收佣金（以书面协议为准） · 签协议前，先拿我 6 句去问任何经纪人。</strong>微信 neio24，手机/短信 919-904-3912，邮箱 alvin.ncre@gmail.com。</p>
@@ -363,7 +410,7 @@ function showDetail(k,h){
 }
 function bind(){document.querySelectorAll(".tcard").forEach(function(c){c.addEventListener("click",function(){showDetail(c.getAttribute("data-k"),horizon);});});}
 function setMode(m){mode=m;["L","A","M"].forEach(function(x){document.getElementById("tab"+x).classList.toggle("on",x===m);document.getElementById("pane"+x).style.display=(x===m?"":"none");});if(m==="A")renderA();if(m==="M")renderM();if(m==="L")renderL();}
-function refresh(){syncChips();renderL();if(sel)showDetail(sel,horizon);ping();}
+function refresh(){syncChips();renderL();if(sel)showDetail(sel,horizon);ping();syncLead();}
 document.getElementById("tabL").addEventListener("click",function(){setMode("L");});
 document.getElementById("tabA").addEventListener("click",function(){setMode("A");});
 document.getElementById("tabM").addEventListener("click",function(){setMode("M");});
@@ -374,18 +421,41 @@ document.querySelectorAll(".qchip").forEach(function(c){c.addEventListener("clic
 document.querySelectorAll(".pill[data-h]").forEach(function(p){p.addEventListener("click",function(){horizon=+p.getAttribute("data-h");document.querySelectorAll(".pill[data-h]").forEach(function(x){x.classList.toggle("on",x===p);});renderA();if(sel)showDetail(sel,horizon);ping();});});
 document.getElementById("viewToggle").addEventListener("click",function(){var on=document.body.classList.toggle("concl-only");this.textContent=on?"结论+数据":"只看结论";ping();});
 document.getElementById("resetBtn").addEventListener("click",function(){bud.value=500000;horizon=12;sel=null;document.body.classList.remove("concl-only");document.getElementById("viewToggle").textContent="只看结论";document.querySelectorAll(".pill[data-h]").forEach(function(x){x.classList.toggle("on",x.getAttribute("data-h")==="12");});setMode("L");syncChips();document.getElementById("detail").innerHTML='<h3>点一张卡或一格</h3><p>这里用人话告诉你：这个镇现在好不好买／好卖、过去涨多少、库存变松变紧、你的预算落在哪。</p>';ping();});
-document.getElementById("copyBtn").addEventListener("click",function(){
+function summaryText(){
   var b=+bud.value||500000;
   var lines=T.map(function(t){var p=posOf(t,b);var m=momOf(t);return t.n+"："+t.dom+"天/供应"+t.sup+"月/售挂"+t.stl+"%/中位"+fmt(t.med)+"/过去"+horizon/12+"年"+sgn(t.ap[horizon])+"%/库存"+m.txt+"；预算"+p.txt;}).join("\n");
-  var txt="【我的选镇小结·预算"+fmt(b)+"·看过去"+horizon/12+"年】\n"+lines+"\n来源 RPR 2026-11·不承诺回报。— Alvin Guo·NC297862·alvinguonc.com";
+  return "【我的选镇小结·预算"+fmt(b)+"·看过去"+horizon/12+"年】\n"+lines+"\n来源 RPR 2026-11·不承诺回报。— Alvin Guo·NC297862·alvinguonc.com";
+}
+function syncLead(){
+  var pack=document.getElementById("leadPack");if(!pack)return;
+  var L=[summaryText(),"","称呼："+(document.getElementById("leadName").value.trim()||"未填"),"联系方式："+document.getElementById("leadContact").value.trim()];
+  var n=document.getElementById("leadNote").value.trim();if(n)L.push("补充："+n);
+  L.push("订阅每月温度计更新："+(document.getElementById("leadSub").checked?"是":"否"));
+  pack.value=L.join("\n");
+  var c=document.getElementById("leadContact").value.trim();
+  document.getElementById("leadReply").value=/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(c)?c:"";
+}
+["leadName","leadContact","leadNote","leadSub"].forEach(function(id){document.getElementById(id).addEventListener("input",syncLead);document.getElementById(id).addEventListener("change",syncLead);});
+document.getElementById("leadForm").addEventListener("submit",function(e){
+  e.preventDefault();syncLead();
+  var c=document.getElementById("leadContact").value.trim(),m=document.getElementById("leadMsg"),btn=document.getElementById("leadSend");
+  if(!c){m.className="lmsg err";m.textContent="留一个微信／邮箱／电话，我才回得了你 🙂";document.getElementById("leadContact").focus();return;}
+  btn.disabled=true;btn.textContent="发送中…";
+  fetch("https://formspree.io/f/xaejpjaw",{method:"POST",body:new FormData(document.getElementById("leadForm")),headers:{Accept:"application/json"}})
+  .then(function(r){if(r.ok){document.getElementById("leadForm").style.display="none";var ok=document.getElementById("leadOk");ok.style.display="block";ok.scrollIntoView({behavior:"smooth",block:"center"});return null;}throw new Error("发送失败");})
+  .catch(function(err){btn.disabled=false;btn.textContent="重试一次 →";m.className="lmsg err";m.textContent="网络问题；也可点「复制我的选镇小结」发我邮箱 alvin.ncre@gmail.com，或微信 neio24。";});
+});
+document.getElementById("copyBtn").addEventListener("click",function(){
+  var txt=summaryText();
   var t=document.getElementById("toast");
   function ok(){if(t){t.textContent="已复制，去微信粘贴";t.classList.add("show");setTimeout(function(){t.classList.remove("show");},2200);}}
   if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(ok,function(){});}else ok();
 });
-syncChips();renderL();renderA();renderM();
+syncChips();renderL();renderA();renderM();syncLead();
 })();
 </script>
 </body>
 </html>
+
 
 
