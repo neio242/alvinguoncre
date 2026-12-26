@@ -267,8 +267,8 @@ body.concl-only .datalayer{display:none}
 <div class="lf"><label for="leadContact">邮箱 / 微信 / 电话（任填一个）</label><input id="leadContact" name="联系方式" type="text" autocomplete="off" placeholder="随便一个能联系到你的"></div>
 </div>
 <div class="lf"><label for="leadNote">补充说明（可选）</label><textarea id="leadNote" name="补充说明" rows="3" placeholder="例如：几月搬、通勤去哪、最在意学区还是价格"></textarea></div>
-<label class="sub" for="leadSub"><input id="leadSub" type="checkbox" name="sub" value="1"><span><b>另外，我愿意每月收到一次</b>六镇市场松紧温度计更新。<b>默认不勾</b>；不勾也会正常收到你这次的解读。这是一次联系同意，不是长期订阅。</span></label>
-<div class="lf"><label for="leadPack">随信一起发给我的选镇小结（只读，自动打包）</label><textarea id="leadPack" name="message" rows="9" readonly></textarea></div>
+<label class="sub" for="leadSub"><input id="leadSub" type="checkbox" name="订阅每月更新" value="是"><span><b>另外，我愿意每月收到一次</b>六镇市场松紧温度计更新。<b>默认不勾</b>；不勾也会正常收到你这次的解读。这是一次联系同意，不是长期订阅。</span></label>
+<div class="lf"><label for="leadPack">随信发给我的精炼摘要（只读，自动生成）</label><textarea id="leadPack" name="精炼摘要" rows="4" readonly></textarea></div>
 <div class="lbar"><button type="submit" id="leadSend">把小结发给 Alvin →</button><span class="lmsg" id="leadMsg" role="status" aria-live="polite">也可以点上面「复制我的选镇小结」自己发我邮箱 alvin.ncre@gmail.com 或微信 neio24。</span></div>
 <p class="lnote">提交即表示你同意我用你留的方式联系你一次。表单由 Formspree 传输。工作时间微信 6 小时内回。</p>
 </form>
@@ -428,9 +428,10 @@ function summaryText(){
 }
 function syncLead(){
   var pack=document.getElementById("leadPack");if(!pack)return;
-  var L=[summaryText(),"","称呼："+(document.getElementById("leadName").value.trim()||"未填"),"联系方式："+document.getElementById("leadContact").value.trim()];
-  var n=document.getElementById("leadNote").value.trim();if(n)L.push("补充："+n);
-  L.push("订阅每月温度计更新："+(document.getElementById("leadSub").checked?"是":"否"));
+  var b=+bud.value||500000;
+  var t=sel?T.filter(function(x){return x.k===sel;})[0]:null;
+  var L=["来源页：选镇 menu","预算："+fmt(b)+"｜看过去："+horizon/12+" 年"];
+  L.push(t?("关注镇："+t.n+"（中位 "+fmt(t.med)+"，你的预算"+posOf(t,b).txt+"）"):"关注镇：未点选（六镇对比中）");
   pack.value=L.join("\n");
   var c=document.getElementById("leadContact").value.trim();
   document.getElementById("leadReply").value=/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(c)?c:"";
@@ -456,6 +457,7 @@ syncChips();renderL();renderA();renderM();syncLead();
 </script>
 </body>
 </html>
+
 
 
 
