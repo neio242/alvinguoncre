@@ -366,8 +366,8 @@ footer{background:var(--forest-900);color:var(--on-dark-soft);padding:34px 0 28p
           <div class="lf"><label for="leadContact">邮箱 / 微信 / 电话（任填一个）</label><input id="leadContact" name="联系方式" type="text" autocomplete="off" placeholder="随便一个能联系到你的"></div>
         </div>
         <div class="lf"><label for="leadNote">看中的房源链接或补充（可选）</label><textarea id="leadNote" name="补充说明" rows="3" placeholder="贴 Zillow/Redfin 链接，或写：几月搬、在哪上班、最纠结哪一点"></textarea></div>
-        <label class="sub" for="leadSub"><input id="leadSub" type="checkbox" name="sub" value="1"><span><b>另外，我愿意每月收到一次</b>北卡搬迁成本与政策更新。<b>默认不勾</b>；不勾也会正常收到本次解读。</span></label>
-        <div class="lf"><label for="leadPack">随信发给我的结果（只读，自动打包）</label><textarea id="leadPack" name="message" rows="10" readonly></textarea></div>
+        <label class="sub" for="leadSub"><input id="leadSub" type="checkbox" name="订阅每月更新" value="是"><span><b>另外，我愿意每月收到一次</b>北卡搬迁成本与政策更新。<b>默认不勾</b>；不勾也会正常收到本次解读。</span></label>
+        <div class="lf"><label for="leadPack">随信发给我的精炼摘要（只读，自动生成）</label><textarea id="leadPack" name="精炼摘要" rows="4" readonly></textarea></div>
         <div class="lbar"><button class="btn solid" type="submit" id="leadSend">发给我 →</button><span class="lmsg" id="leadMsg" role="status" aria-live="polite">填个联系方式就能发。</span></div>
         <p style="font-size:.75rem;color:var(--soft);margin-top:11px">提交即同意我用你留的方式联系你一次。表单由 Formspree 传输。工作时间微信 6 小时内回。</p>
       </form>
@@ -509,21 +509,9 @@ function render(){
   $("leadPack").value=packEmail(v,s,rY,bY);
 }
 function packEmail(v,s,rY,bY){
-  var bl=blockers(),gd=goods();
-  var L=["客户留资 · 先租还是买决策器"];
-  L.push("称呼："+($("leadName").value.trim()||"未填"));
-  L.push("联系方式："+$("leadContact").value.trim());
-  L.push("六题选择：");
-  Q.forEach(function(q,i){var val=A[q.k];if(!val)return;var lab=q.o.filter(function(o){return o[0]===val;})[0];L.push((i+1)+" "+q.t+"："+(lab?lab[1]:val));});
-  L.push("系统结论："+$("vbadge").textContent);
-  L.push("硬障碍："+(bl.length?bl.map(function(b){return b.t;}).join("；"):"无"));
-  L.push("支持信号："+(gd.length?gd.join("；"):"无"));
-  L.push("计算摘要（单位：美元；百分比；年）：房价 "+digits(v.P)+"；首付 "+digits(v.dn*100)+"；利率 "+(v.rt*100).toFixed(2)+"；月租 "+digits(v.R)+"；租金年涨 "+(v.re*100).toFixed(1)+"；房价年涨 "+(v.g*100).toFixed(1)+"；月持有 "+digits(v.O)+"；计划住 "+v.Y);
-  L.push("交叉年 "+(s.cross||"15+")+"；住 "+v.Y+" 年租总 "+digits(rY)+"；买净 "+digits(bY)+"；"+(bY<=rY?"买更省":"租更省"));
-  var nt=$("leadNote").value.trim();if(nt)L.push("补充/房源："+nt);
-  L.push("订阅每月更新："+($("leadSub").checked?"是":"否"));
-  L.push("页面：rent-first-or-buy");
-  return L.join("\n");
+  var bl=blockers();
+  var picks=Q.map(function(q){var val=A[q.k];if(!val)return null;var lab=q.o.filter(function(o){return o[0]===val;})[0];return lab?lab[1]:val;}).filter(Boolean).join("／");
+  return ["来源页：先租还是买 rent-first-or-buy","六个选择："+picks,"关键输入：房价 "+money(v.P)+"｜月租 "+money(v.R)+"｜计划住 "+v.Y+" 年","结论："+$("vbadge").textContent+"｜交叉年 "+(s.cross||"15+")+"｜住满租总 "+money(rY)+" vs 买净 "+money(bY)+(bl.length?"｜硬障碍："+bl.map(function(b){return b.t;}).join("；"):"")].join("\n");
 }
 function packCopy(v,s,rY,bY){
   var bl=blockers(),gd=goods();
