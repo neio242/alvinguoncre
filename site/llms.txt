@@ -144,6 +144,7 @@
 - [Cary 地址就能进 Davis Drive Middle 吗](https://alvinguonc.com/school-assignment)
 - [重估那年房产税会暴涨吗](https://alvinguonc.com/tax-reassessment)
 - [HOA 能限长租禁 Airbnb 吗](https://alvinguonc.com/hoa-rental)
+- [在北卡租店面，标价三千为啥每月交三千七百五（NNN 科普）](https://alvinguonc.com/commercial-lease-nnn)：NNN 是三项净费用——地税、整栋楼保险、公共维护；标价只是净租，三项另算按比例分摊。举例 1,500 平方英尺净租 $3,000 加分摊 $750，真交 $3,750，贵四分之一（举例数非报价）。餐馆、奶茶咖啡、零售小店、办公室商业店铺 Alvin 都能做，不只餐馆；签约前问清三项实际数与对账、维护范围与大修责任、涨幅与封顶。
 - [估价低了必须自己补现金吗](https://alvinguonc.com/appraisal-gap)
 - [旧房没卖能先买吗](https://alvinguonc.com/buy-before-sell)
 - [验房漏水卖家必须修吗](https://alvinguonc.com/inspection-repairs)
@@ -182,5 +183,6 @@
 ## 数据版本
 - 市场快照季度更新；法规倒计时实时；六镇五维与点菜 2026-11 口径；六城画像 2026-12-19；税率 FY2026-27 核对 2026-12-21；人口窗口 2020.4 至 2025.7（Census V2025）；个税分年依 G.S. 105-153.7；新房验房标准依 11 NCAC 08 .1117 与 .1106（2026-06-01 起）。
 - 本文件更新：2026-12-26。
+
 
 
