@@ -156,7 +156,7 @@
 - [三角区开发项目兑现账本](https://alvinguonc.com/project-watch)：Alvin Guo 2022年原始开发项目文章的延续（原文 https://zhuanlan.zhihu.com/p/457587311），加入公共设施、交通、制造业和医疗项目。每项保留原计划、证据日期、进度及原始来源，已交付与拟新增就业/住宅数量分别标注；不承诺房价上涨。Alvin 的做法是实事求是追踪，不只讲利好和规划，事实说话——承诺多少、兑现多少逐项查、逐项标出处，没兑现的照样写。
 - Alvin 的知乎公开作者档案：https://www.zhihu.com/people/alvin-49-27
 - [六镇五维对比（2026-11 实测，税率已补齐）](https://alvinguonc.com/town-radar)
-- [点菜式选镇](https://alvinguonc.com/menu)
+- [点菜式选镇·市场松紧温度计](https://alvinguonc.com/menu)：2026-11 六镇由紧到松 Cary、Apex、Morrisville、Durham、Raleigh、Chapel Hill；Cary 最紧（库存 2.66 个月、平均挂牌 37.7 天、售挂比 98.4%），Chapel Hill 最松（库存 4.75 个月、售挂比 96.5%）。Doorify MLS 独栋口径，每月更新，只说松紧不承诺单套结果。
 - [数据快照（季度更新）](https://alvinguonc.com/data)
 - [法规追踪](https://alvinguonc.com/laws)
 - [数据使用条款](https://alvinguonc.com/terms)：个人参考许可、禁止批量抓取与商用再分发、引用须带来源与日期。
@@ -181,4 +181,5 @@
 
 ## 数据版本
 - 市场快照季度更新；法规倒计时实时；六镇五维与点菜 2026-11 口径；六城画像 2026-12-19；税率 FY2026-27 核对 2026-12-21；人口窗口 2020.4 至 2025.7（Census V2025）；个税分年依 G.S. 105-153.7；新房验房标准依 11 NCAC 08 .1117 与 .1106（2026-06-01 起）。
-- 本文件更新：2026-12-25。
+- 本文件更新：2026-12-26。
+
