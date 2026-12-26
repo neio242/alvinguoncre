@@ -257,7 +257,7 @@ footer a{color:var(--sage-deep)}
 <div class="lfield"><label for="leadContact">邮箱 / 微信 / 电话（任填一个）</label><input id="leadContact" name="联系方式" type="text" autocomplete="off" placeholder="微信号、邮箱或手机号，随便一个"></div>
 </div>
 <div class="lfield"><label for="leadNote">补充说明（可选）</label><textarea id="leadNote" name="补充说明" rows="3" placeholder="例如：几月搬、在哪上班、孩子几年级、最在意哪一条"></textarea></div>
-<div class="lfield"><label for="leadPack">随信一起发给我的自检结果（只读，自动打包）</label><textarea id="leadPack" name="自检结果" rows="10" readonly></textarea></div>
+<div class="lfield"><label for="leadPack">随信发给我的精炼摘要（只读，自动生成）</label><textarea id="leadPack" name="精炼摘要" rows="4" readonly></textarea></div>
 <div class="lbar">
 <button class="lsend" type="submit" id="leadSend">发给我 →</button>
 <span class="lmsg" id="leadMsg" role="status" aria-live="polite">已带上你刚才的六个选择，填个联系方式就能发。</span>
@@ -449,6 +449,12 @@ function buildPack(){
   L.push("");L.push("来源 RPR Trade Area／Esri Tapestry 2025，取数 2026-12-19；镇级宏观画像，非承诺。");
   return L.join("\n");
 }
+function buildEmail(){
+  if(!allDone())return "";
+  var r=ranked(),top=T[r[0].k];
+  var picks=ans.map(function(a,i){return Q[i].opts[a].b;}).join("／");
+  return ["来源页：安家剧本 life","六个选择："+picks,"最匹配："+top.n+"（"+r[0].s+"%）｜次选："+T[r[1].k].n+"（"+r[1].s+"%）"].join("\n");
+}
 function fullText(){
   return "称呼："+(el("leadName").value.trim()||"未填")+"\n联系方式："+el("leadContact").value.trim()+"\n\n"+buildPack();
 }
@@ -477,7 +483,7 @@ function showResult(){
   }).join("");
   el("glance").innerHTML=Object.keys(T).map(function(k){var t=T[k];return '<span class="g"><b>'+escapeHtml(t.n)+'</b> · 白天/夜 '+t.day.toFixed(2)+' · 通勤'+t.comm+'分</span>';}).join("");
   el("leadBox").style.display="block";
-  el("leadPack").value=buildPack();
+  el("leadPack").value=buildEmail();
   el("leadSubject").value="安家剧本留资 · 最匹配 "+top.n+"（"+r[0].s+"%）";
   resetLead();
   el("result").scrollIntoView({behavior:"smooth",block:"start"});
@@ -506,7 +512,7 @@ function showFail(reason){
 function nativeSubmit(){
   if(!allDone()){toast("请先答完 6 题");return;}
   if(!el("leadContact").value.trim()){el("leadContact").focus();toast("先留个联系方式");return;}
-  el("leadPack").value=buildPack();
+  el("leadPack").value=buildEmail();
   var nx=document.createElement("input");
   nx.type="hidden";nx.name="_next";nx.value="https://alvinguonc.com/life?sent=1";
   el("leadForm").appendChild(nx);
@@ -519,7 +525,7 @@ function submitLead(){
   if(!el("leadContact").value.trim()){
     m.className="lmsg err";m.textContent="留一个微信／邮箱／电话，我才回得了你 🙂";el("leadContact").focus();return;
   }
-  el("leadPack").value=buildPack();
+  el("leadPack").value=buildEmail();
   el("leadFallback").style.display="none";
   el("diag").textContent="";
   b.disabled=true;b.textContent="发送中…";
@@ -568,7 +574,7 @@ try{
     window.scrollTo({top:0,behavior:"smooth"});
   });
   if(el("dataToggle"))el("dataToggle").addEventListener("click",function(){var hide=document.body.classList.toggle("hide-data");this.textContent=hide?"故事+数据":"只看故事";});
-  if(el("leadNote"))el("leadNote").addEventListener("input",function(){if(allDone())el("leadPack").value=buildPack();});
+  if(el("leadNote"))el("leadNote").addEventListener("input",function(){if(allDone())el("leadPack").value=buildEmail();});
   if(el("leadForm"))el("leadForm").addEventListener("submit",function(e){e.preventDefault();submitLead();});
   if(el("fbNative"))el("fbNative").addEventListener("click",nativeSubmit);
   if(el("fbRetry"))el("fbRetry").addEventListener("click",submitLead);
