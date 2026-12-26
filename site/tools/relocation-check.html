@@ -238,8 +238,8 @@ details.qa>div a{color:var(--forest-600);font-weight:700}
 <div class="lf"><label for="leadContact">邮箱 / 微信 / 电话（任填一个）</label><input id="leadContact" name="联系方式" type="text" autocomplete="off" placeholder="随便一个能联系到你的"></div>
 </div>
 <div class="lf"><label for="leadNote">补充说明（可选）</label><textarea id="leadNote" name="补充说明" rows="3" placeholder="例如：几月落地、人在哪个时区、最担心哪一步"></textarea></div>
-<label class="sub" for="leadSub"><input id="leadSub" type="checkbox" name="sub" value="1"><span><b>另外，我愿意每月收到一次</b>北卡搬迁成本与政策更新。<b>默认不勾</b>；不勾也会正常收到你这次的解读。这是一次联系同意，不是长期订阅。</span></label>
-<div class="lf"><label for="leadPack">随信一起发给我的结果（只读，自动打包）</label><textarea id="leadPack" name="message" rows="10" readonly></textarea></div>
+<label class="sub" for="leadSub"><input id="leadSub" type="checkbox" name="订阅每月更新" value="是"><span><b>另外，我愿意每月收到一次</b>北卡搬迁成本与政策更新。<b>默认不勾</b>；不勾也会正常收到你这次的解读。这是一次联系同意，不是长期订阅。</span></label>
+<div class="lf"><label for="leadPack">随信发给我的精炼摘要（只读，自动生成）</label><textarea id="leadPack" name="精炼摘要" rows="4" readonly></textarea></div>
 <div class="lbar"><button class="btn solid" type="submit" id="leadSend" disabled>先出清单再发</button><span class="lmsg wait" id="leadMsg" role="status" aria-live="polite">先点上面「看我的清单与现金账」。</span></div>
 <p class="lnote">提交即表示你同意我用你留的方式联系你一次。表单由 Formspree 传输。工作时间微信 6 小时内回。</p>
 </form>
@@ -322,18 +322,9 @@ function compute(){
 /* 发信版：固定模板、纯数字，不含货币符号与百分号 */
 function packEmail(){
   if(!last)return "";
-  var c=compute(),L=["客户留资 · 落地现金自测"];
-  L.push("称呼："+($("leadName").value.trim()||"未填"));
-  L.push("联系方式："+$("leadContact").value.trim());
-  L.push("十题选择：");
-  for(var i=0;i<10;i++){L.push((i+1)+" "+QLAB[i]+"："+selText("q"+(i+1)));}
-  L.push("输入（单位：美元）：预算 "+digits(c.B)+"；杂费 "+digits(c.misc)+"；搬家住宿仓储 "+digits(c.mv));
-  L.push("结果（美元）：峰值低 "+digits(c.peakLow)+"；峰值高 "+digits(c.peakHigh)+"；会抵扣低 "+digits(c.creditLow)+"；会抵扣高 "+digits(c.creditHigh)+"；净支出低 "+digits(c.netLow)+"；净支出高 "+digits(c.netHigh)+"；月持有 "+digits(c.monthly));
-  L.push("该读的页："+last.keys.join("、"));
-  var n=$("leadNote").value.trim();if(n)L.push("补充："+n);
-  L.push("订阅每月更新："+($("leadSub").checked?"是":"否"));
-  L.push("页面：tools/relocation-check");
-  return L.join("\n");
+  var c=compute();
+  var key=[1,2,3,4,5,7,10].map(function(i){return QLAB[i-1]+"："+selText("q"+i);}).join("｜");
+  return ["来源页：落地现金自测 relocation-check","关键选择："+key,"预算："+money(c.B),"结论：现金峰值 "+money(c.peakLow)+"–"+money(c.peakHigh)+"｜净支出 "+money(c.netLow)+"–"+money(c.netHigh)+"｜月持有约 "+money(c.monthly)].join("\n");
 }
 /* 复制版：带符号，剪贴板不过反垃圾 */
 function packCopy(){
