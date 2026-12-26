@@ -382,8 +382,8 @@ footer{background:var(--forest-900);color:var(--on-dark-soft);padding:34px 0 28p
           <div class="lf"><label for="leadContact">邮箱 / 微信 / 电话（任填一个）</label><input id="leadContact" name="联系方式" type="text" autocomplete="off" placeholder="随便一个能联系到你的"></div>
         </div>
         <div class="lf"><label for="leadNote">补充说明（可选）</label><textarea id="leadNote" name="补充说明" rows="3" placeholder="例如：孩子哪年入学、哪个学校、打算毕业就卖还是留着出租"></textarea></div>
-        <label class="sub" for="leadSub"><input id="leadSub" type="checkbox" name="sub" value="1"><span><b>另外，我愿意每月收到一次</b>北卡搬迁成本与政策更新。<b>默认不勾</b>；不勾也会正常收到你这次的解读。这是一次联系同意，不是长期订阅。</span></label>
-        <div class="lf"><label for="leadPack">随信一起发给我的结果（只读，自动打包）</label><textarea id="leadPack" name="message" rows="10" readonly></textarea></div>
+        <label class="sub" for="leadSub"><input id="leadSub" type="checkbox" name="订阅每月更新" value="是"><span><b>另外，我愿意每月收到一次</b>北卡搬迁成本与政策更新。<b>默认不勾</b>；不勾也会正常收到你这次的解读。这是一次联系同意，不是长期订阅。</span></label>
+        <div class="lf"><label for="leadPack">随信发给我的精炼摘要（只读，自动生成）</label><textarea id="leadPack" name="精炼摘要" rows="4" readonly></textarea></div>
         <div class="lbar"><button class="btn solid" type="submit" id="leadSend">发给我 →</button><span class="lmsg" id="leadMsg" role="status" aria-live="polite">填个联系方式就能发；不填也能继续用本页。</span></div>
         <p style="font-size:.75rem;color:var(--soft);margin-top:11px">提交即表示你同意我用你留的方式联系你一次。表单由 Formspree 传输。工作时间微信 6 小时内回。</p>
       </form>
@@ -555,16 +555,7 @@ function drawChart(v){
   $("chart").innerHTML=g;
 }
 function packEmail(v,m){
-  var L=["客户留资 · 以买代租四年对照器"];
-  L.push("称呼："+($("leadName").value.trim()||"未填"));
-  L.push("联系方式："+$("leadContact").value.trim());
-  L.push("结论："+(m.saving>=0?"买更省":"租更省")+"，持有 "+m.hy+" 年（在校 "+v.schoolYears+" 年，转租 "+m.subYears+" 年）");
-  L.push("假设（金额美元；比率百分比；期限年）：在校月租 "+digits(v.rent)+"；租金年涨 "+v.rentGrow.toFixed(1)+"；在校年数 "+v.schoolYears+"；房价 "+digits(v.price)+"；首付 "+digits(v.down)+"；利率 "+v.rate+"；持有年数 "+v.holdYears+"；转租月租 "+digits(v.subRent)+"；空置月每年 "+v.vac+"；房产税 "+v.taxRate+"；年保险 "+digits(v.ins)+"；HOA月 "+digits(v.hoa)+"；维护年率 "+v.maint+"；房价年涨 "+v.grow.toFixed(1)+"；买入费 "+v.cbuy+"；卖出成本 "+v.csell);
-  L.push("结果（美元）：在校租金总成本 "+digits(m.rentTotal)+"；买房全周期净成本 "+digits(m.buyNet)+"；买比租省 "+digits(m.saving)+"；卖出净资产 "+digits(m.equity)+"；累计利息 "+digits(m.cumInt)+"；转租净收入 "+digits(m.subInc)+"；开场现金 "+digits(m.init));
-  var nt=$("leadNote").value.trim();if(nt)L.push("补充："+nt);
-  L.push("订阅每月更新："+($("leadSub").checked?"是":"否"));
-  L.push("页面：tools/rent-vs-buy");
-  return L.join("\n");
+  return ["来源页：以买代租 rent-vs-buy","关键输入：房价 "+money(v.price)+"｜首付 "+Math.round(v.down)+"%｜利率 "+v.rate+"%｜在校月租 "+money(v.rent)+"｜在校 "+v.schoolYears+" 年｜持有 "+v.holdYears+" 年","结论：买比租"+(m.saving>=0?"省":"贵")+" "+money(Math.abs(m.saving))+"｜买房净成本 "+money(m.buyNet)+"｜租金总成本 "+money(m.rentTotal)].join("\n");
 }
 function packCopy(v,m){
   var L=["【以买代租四年对照 · 我的结果】"];
