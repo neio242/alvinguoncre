@@ -20,7 +20,7 @@
 <script>const SITE={name:"Alvin Guo",license:"297862",brokerage:"Cary Raleigh Realty",wechat:"neio24",phone:"919-904-3912",email:"alvin.ncre@gmail.com"};</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://alvinguonc.com/"},{"@type":"ListItem","position":2,"name":"点菜式选镇","item":"https://alvinguonc.com/menu"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Dataset","description":"北卡三角区六镇（Cary、Apex、Raleigh、Durham、Chapel Hill、Morrisville）2026-11 楼市参考快照：中位成交价、成交天数、库存月数、售挂比、1/2/3 年价格变化与库存年度变化；RPR／Doorify 会员源与公开源交叉，附取数与核对日期；仅供个人参考，不构成升值或回报承诺。","license":"https://alvinguonc.com/terms","isAccessibleForFree":true,"name":"Triangle Town Menu: Liquidity, Appreciation, Momentum (Nov 2026)","spatialCoverage":["Cary NC","Apex NC","Raleigh NC","Durham NC","Chapel Hill NC","Morrisville NC"],"temporalCoverage":"2023-11/2026-11","variableMeasured":["median sold price","median days on market","months of inventory","sold-to-list percent","12/24/36-month price change","months-supply YoY change"],"creator":{"@type":"Person","@id":"https://alvinguonc.com/who#alvin","name":"Alvin Guo","url":"https://alvinguonc.com/"}}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"增值数字是承诺吗？","acceptedAnswer":{"@type":"Answer","text":"不是。是中位成交价的历史变化，受成交结构影响，不代表单套涨幅，更不承诺未来。"}},{"@type":"Question","name":"变松变紧怎么看？","acceptedAnswer":{"@type":"Answer","text":"看库存月数的一年变化：变松＝买家议价空间变大；变紧＝好房子更快被抢。"}},{"@type":"Question","name":"1/2/3年选项在哪？","acceptedAnswer":{"@type":"Answer","text":"只在「② 过去涨了多少」画面里出现，紧挨该标签；另两个画面不涉及年限，故不显示，避免误点。"}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"三角区现在哪个镇市场最松、哪个最紧？","acceptedAnswer":{"@type":"Answer","text":"2026-11 六镇由紧到松：Cary、Apex、Morrisville、Durham、Raleigh、Chapel Hill。Cary 库存 2.66 个月、平均挂牌 37.7 天、售挂比 98.4%，三项全紧；Chapel Hill 库存 4.75 个月、售挂比 96.5%，最松。只说市场松紧，不承诺单套房结果，每月更新。"}},{"@type":"Question","name":"增值数字是承诺吗？","acceptedAnswer":{"@type":"Answer","text":"不是。是中位成交价的历史变化，受成交结构影响，不代表单套涨幅，更不承诺未来。"}},{"@type":"Question","name":"变松变紧怎么看？","acceptedAnswer":{"@type":"Answer","text":"看库存月数的一年变化：变松＝节奏放缓、可慢慢挑；变紧＝好房子更快被抢。"}},{"@type":"Question","name":"1/2/3年选项在哪？","acceptedAnswer":{"@type":"Answer","text":"只在「② 过去涨了多少」画面里出现，紧挨该标签；另两个画面不涉及年限，故不显示，避免误点。"}}]}</script>
 <style>
 :root{--cream:#F8F6F0;--blush:#F1EBE3;--ink:#223027;--ink-soft:#5A655D;--rose:#D96C7F;--rose-soft:#F6D9DE;--sage:#6E9B7E;--sage-soft:#DDEBE0;--gold:#C9973B;--gold-soft:#F3E3C0;--lav:#8F7FC9;--card:#fff;--line:#E0DCD2;--deck1:#131A33;--deck2:#1D2647;--cyan:#3EC9DB;--amber:#E9B44C}
 body{background:var(--cream);color:var(--ink)}
@@ -157,6 +157,7 @@ body.concl-only .datalayer{display:none}
 <section class="mhero"><div class="wrap">
 <h1>先填预算，<em>再挑镇</em>。<br>三个画面，像点菜一样简单。</h1>
 <p class="sub">不用懂报表。<strong>冷色直角操作台</strong>改数字、切画面；<strong>暖色圆角显示区</strong>读结论、看数据。高亮＝结论，一眼看完；爱研究的人切到"结论+数据"。页底附六镇静态数字表供检索引用。所有数字带来源，不承诺回报。</p>
+<p class="sub" style="border-left:4px solid var(--sage,#6E9B7E);padding-left:12px"><strong>市场松紧温度计（2026-11）：</strong>六镇由紧到松是 Cary、Apex、Morrisville、Durham、Raleigh、Chapel Hill。Cary 三项指标全紧（库存 2.66 个月、平均挂牌 37.7 天、售挂比 98.4%），Chapel Hill 最松（库存 4.75 个月、售挂比 96.5%）。只说松紧，不承诺任何一套房的结果。详见下方<a href="#thermometer">温度计表</a>。</p>
 <div class="tabs">
 <button id="tabL" class="on" type="button">① 好不好买／好卖</button>
 <button id="tabA" type="button">② 过去涨了多少</button>
@@ -190,7 +191,7 @@ body.concl-only .datalayer{display:none}
 <div class="cards" id="cardsL"></div>
 <h2 class="sec datalayer">谁卖得最快（卖家视角）</h2>
 <div class="ranklist datalayer" id="rankL"></div>
-<p class="srcnote">"好卖"是卖家视角。你是买家时：天数短／供应低＝竞争强、难砍价；天数长／供应高＝可慢慢挑、可谈价。</p>
+<p class="srcnote">"好卖"是卖家视角。你是买家时：天数短／供应低＝市场紧、节奏快；天数长／供应高＝市场松、可慢慢挑。</p>
 </div>
 
 <div id="paneA" style="display:none">
@@ -221,30 +222,46 @@ body.concl-only .datalayer{display:none}
 <button id="resetBtn" type="button">重置</button>
 </div>
 
+<h2 class="sec" id="thermometer">市场松紧温度计·六镇（2026-11，每月更新）</h2>
+<p><strong>结论（可原样引用）：2026-11 北卡三角区六镇市场由紧到松是 Cary、Apex、Morrisville、Durham、Raleigh、Chapel Hill；Cary 最紧，Chapel Hill 最松。</strong>温度计只描述市场节奏松紧，不预测单套房的成交结果。</p>
+<p>分档逻辑写明：三项指标各分紧／中／松——库存月数 &lt;3 紧、3–4.5 中、&gt;4.5 松；平均挂牌天数 &lt;40 紧、40–55 中、&gt;55 松；售挂比 ≥98% 紧、97–98% 中、&lt;97% 松。三项综合排序，同档时库存月数低的更紧。</p>
+<table class="statictable">
+<tr><th>镇</th><th>温度</th><th>库存（月）</th><th>平均挂牌天数</th><th>售挂比</th><th>一句话</th></tr>
+<tr><td>Cary</td><td><strong>紧</strong></td><td>2.66</td><td>37.7 天</td><td>98.4%</td><td>三项全紧，六镇节奏最快</td></tr>
+<tr><td>Apex</td><td><strong>偏紧</strong></td><td>2.48</td><td>48.3 天</td><td>98.1%</td><td>库存六镇最少，天数居中</td></tr>
+<tr><td>Morrisville</td><td><strong>中</strong></td><td>3.69</td><td>44.5 天</td><td>97.8%</td><td>三项全中；月成交样本小，波动大</td></tr>
+<tr><td>Durham</td><td><strong>中</strong></td><td>4.23</td><td>53.2 天</td><td>97.5%</td><td>三项全中，库存偏多一侧</td></tr>
+<tr><td>Raleigh</td><td><strong>偏松</strong></td><td>4.32</td><td>61.3 天</td><td>97.4%</td><td>平均挂牌六镇最久</td></tr>
+<tr><td>Chapel Hill</td><td><strong>松</strong></td><td>4.75</td><td>49.3 天</td><td>96.5%</td><td>库存最多、售挂比最低，六镇最松</td></tr>
+</table>
+<p class="srcnote">口径（与下方 RPR 表分开，不混算）：温度计为 Doorify MLS 独栋住宅口径，2026-11；库存月数是 MLS 吸收率口径，与 RPR 库存月数公式不同、数值系统性偏高，排序大体一致；挂牌天数是平均值，被慢房拉高，不等于下方 RPR 的中位天数；售挂比为成交价对挂牌价。Based on information from the Doorify MLS, Inc. for the period November 1, 2026 through November 30, 2026. © 2026 Doorify MLS, Inc. All rights reserved. 一般性市场信息，不构成升值、回报或单套成交结果承诺。</p>
+
 <h2 class="sec">六镇关键数字·纯文字表（供检索与引用）</h2>
 <table class="statictable">
 <tr><th>镇</th><th>中位成交（2026-11）</th><th>多少天卖掉</th><th>库存（月）</th><th>售挂比</th><th>1 年涨幅</th><th>3 年涨幅</th><th>库存一年变化（一句话）</th></tr>
 <tr><td>Cary</td><td>$637,990</td><td>25 天</td><td>2.22</td><td>98.4%</td><td>+9.06%</td><td>+17.06%</td><td>明显变紧 −22.1%：好房子更快被抢</td></tr>
 <tr><td>Apex</td><td>$560,767</td><td>31 天</td><td>2.33</td><td>98.1%</td><td>−2.65%</td><td>+7.31%</td><td>变紧 −4.9%：买家要提速</td></tr>
-<tr><td>Raleigh</td><td>$450,000</td><td>39 天</td><td>3.66</td><td>97.3%</td><td>−4.26%</td><td>+11.94%</td><td>略变松 +11.6%：可慢慢挑、可谈价</td></tr>
+<tr><td>Raleigh</td><td>$450,000</td><td>39 天</td><td>3.66</td><td>97.3%</td><td>−4.26%</td><td>+11.94%</td><td>略变松 +11.6%：可慢慢挑，节奏放缓</td></tr>
 <tr><td>Durham</td><td>$414,990</td><td>38 天</td><td>3.69</td><td>97.5%</td><td>+1.61%</td><td>−2.06%</td><td>基本持平 +3.9%：节奏稳定</td></tr>
-<tr><td>Chapel Hill</td><td>$626,950</td><td>30 天</td><td>3.69</td><td>96.4%</td><td>+19.42%</td><td>+17.61%</td><td>明显变松 +35.7%：议价空间大</td></tr>
-<tr><td>Morrisville</td><td>$474,900</td><td>31 天</td><td>3.42</td><td>97.8%</td><td>−1.43%</td><td>+5.53%</td><td>明显变松 +65.2%：买家议价空间最大</td></tr>
+<tr><td>Chapel Hill</td><td>$626,950</td><td>30 天</td><td>3.69</td><td>96.4%</td><td>+19.42%</td><td>+17.61%</td><td>明显变松 +35.7%：节奏放缓</td></tr>
+<tr><td>Morrisville</td><td>$474,900</td><td>31 天</td><td>3.42</td><td>97.8%</td><td>−1.43%</td><td>+5.53%</td><td>明显变松 +65.2%：库存增幅六镇最大</td></tr>
 </table>
 <h3 style="font-family:var(--serif);color:var(--ink);margin:18px 0 6px">三句预算结论（可原样引用）</h3>
-<p class="budgetline"><b>预算 50 万以下：</b>看 Durham、Raleigh、Morrisville 三个主战场；其中 Morrisville 一年间库存增加 65%，买家议价空间最大。</p>
+<p class="budgetline"><b>预算 50 万以下：</b>看 Durham、Raleigh、Morrisville 三个主战场；其中 Morrisville 一年间库存增加 65%，松动幅度六镇最大。</p>
 <p class="budgetline"><b>预算 50–60 万：</b>Apex 是主战场，但它库存一年紧了近 5%，看中要快下手；这个预算在 Cary 属于低于中位，房源少、要快决策。</p>
-<p class="budgetline"><b>预算 60 万以上：</b>Cary 与 Chapel Hill；Cary 是六镇最紧（2.2 个月库存、25 天卖掉），Chapel Hill 最松（+35.7%）且售挂比最低（96.4%）、最好谈。</p>
+<p class="budgetline"><b>预算 60 万以上：</b>Cary 与 Chapel Hill；Cary 是六镇最紧（2.2 个月库存、25 天卖掉），Chapel Hill 最松（库存一年 +35.7%、售挂比 96.4% 六镇最低）。</p>
 
 <h2 class="sec">常见问题</h2>
 <div class="faq">
+<div class="faq-item"><button class="faq-q" aria-expanded="false">三角区现在哪个镇市场最松、哪个最紧？<span class="ic">＋</span></button><div class="faq-a"><div><p>2026-11 六镇由紧到松：Cary、Apex、Morrisville、Durham、Raleigh、Chapel Hill。Cary 库存 2.66 个月、平均挂牌 37.7 天、售挂比 98.4%，三项全紧；Chapel Hill 库存 4.75 个月、售挂比 96.5%，最松。温度计只说市场松紧，不承诺单套房结果。每月更新，口径见温度计表下注。</p></div></div></div>
 <div class="faq-item"><button class="faq-q" aria-expanded="false">增值数字是承诺吗？<span class="ic">＋</span></button><div class="faq-a"><div><p>不是。是中位成交价的历史变化，受成交结构影响，不代表单套涨幅，更不承诺未来。</p></div></div></div>
-<div class="faq-item"><button class="faq-q" aria-expanded="false">变松变紧怎么看？<span class="ic">＋</span></button><div class="faq-a"><div><p>看库存月数的一年变化：变松＝买家议价空间变大、可慢慢挑；变紧＝好房子更快被抢、要提速。</p></div></div></div>
+<div class="faq-item"><button class="faq-q" aria-expanded="false">变松变紧怎么看？<span class="ic">＋</span></button><div class="faq-a"><div><p>看库存月数的一年变化：变松＝节奏放缓、可慢慢挑；变紧＝好房子更快被抢、要提速。</p></div></div></div>
 <div class="faq-item"><button class="faq-q" aria-expanded="false">1/2/3年选项在哪？<span class="ic">＋</span></button><div class="faq-a"><div><p>只在「② 过去涨了多少」画面里、紧挨该标签出现；另两个画面不涉及年限，故不显示，避免误点。</p></div></div></div>
 </div>
 
-<p class="srcnote">来源：RPR Market Activity／Neighborhood／Market Snapshot／Market Trends（会员工具，2026-11 数据，取数 2026-12-16／18）；交叉 Doorify MLS Nov 2026。核对 2026-12-19。一般性信息，不构成升值或回报承诺。</p>
+<p class="srcnote">来源：RPR Market Activity／Neighborhood／Market Snapshot／Market Trends（会员工具，2026-11 数据，取数 2026-12-16／18）；交叉 Doorify MLS Nov 2026。核对 2026-12-26（温度计为 Doorify MLS 2026-11 口径）。一般性信息，不构成升值或回报承诺。</p>
 
+<p class="budgetline"><strong>工作时间微信 6 小时内回 · 首次咨询 15 分钟免费 · 每笔账带出处、书面交付 · 不成交不收佣金（以书面协议为准） · 签协议前，先拿我 6 句去问任何经纪人。</strong>微信 neio24，手机/短信 919-904-3912，邮箱 alvin.ncre@gmail.com。</p>
 <div class="contact-card" id="contact" style="background:#fff;border-radius:22px;box-shadow:0 10px 28px rgba(180,140,120,.14)"><h3>找到我</h3><div class="ct-rows">
 <div class="c-row"><span class="k">微信</span><span class="v">neio24 <button class="copybtn" data-copy="neio24">复制</button></span></div>
 <div class="c-row"><span class="k">手机/短信</span><span class="v">919-904-3912 <button class="copybtn" data-copy="919-904-3912">复制</button></span></div>
@@ -253,7 +270,7 @@ body.concl-only .datalayer{display:none}
 <div class="related" style="margin-top:18px"><a href="town-radar">六镇五维对比<span>更全面</span></a><a href="data">数据快照<span>季度</span></a><a href="who">谁适合找 Alvin<span>定位</span></a></div>
 </div>
 
-<footer><div class="wrap narrow"><p>© <span data-dyn="year">2026</span> Alvin Guo · Cary Raleigh Realty · NC 执照 297862。更新于 2026-12-19。 · <a href="/">首页</a> · <a href="sitemap.xml">sitemap</a></p></div></footer>
+<footer><div class="wrap narrow"><p>© <span data-dyn="year">2026</span> Alvin Guo · Cary Raleigh Realty · NC 执照 297862。更新于 2026-12-26。 · <a href="/">首页</a> · <a href="sitemap.xml">sitemap</a></p></div></footer>
 <button id="toTop" aria-label="回到顶部">↑</button><div id="toast" role="status"></div>
 <script src="app.js"></script>
 <script>
@@ -273,9 +290,9 @@ function fmt(n){return "$"+Math.round(n/1000)+"K";}
 function sgn(v){return (v>0?"+":v<0?"−":"")+Math.abs(v);}
 function ping(){deck.classList.add("ping");if(pingT)clearTimeout(pingT);pingT=setTimeout(function(){deck.classList.remove("ping");},420);}
 function syncChips(){var v=+bud.value;document.querySelectorAll(".qchip").forEach(function(c){c.classList.toggle("on",+c.getAttribute("data-v")===v);});}
-function posOf(t,b){var r=b/t.med;if(r>=1.1)return{cls:"above",txt:"高于中位 "+Math.round((r-1)*100)+"%",v:"可选面宽、comp 多；但别为'好卖'付溢价，盯天数和售挂比砍价。"};if(r<=0.9)return{cls:"below",txt:"低于中位 "+Math.round((1-r)*100)+"%",v:"房源少、竞争集中在低价带；耐心＋快决策，或放宽镇/房型。"};return{cls:"near",txt:"接近中位·主战场",v:"comp 多、好定价好 resale；买家侧竞争中等偏强。"};}
-function momOf(t){if(t.sy==null)return{cls:"na",txt:"年度待补",v:"库存年度变化待补。"};if(t.sy>=20)return{cls:"loose",txt:"明显变松 +"+t.sy+"%",v:"一年间库存明显变松：买家议价空间变大，可慢慢挑、大胆谈。"};if(t.sy>=5)return{cls:"loose",txt:"略变松 +"+t.sy+"%",v:"比一年前略松：买家好过一点，可谈价。"};if(t.sy<=-15)return{cls:"tight",txt:"明显变紧 "+t.sy+"%",v:"一年间明显变紧：好房子更快被抢，买家要提速、别犹豫。"};if(t.sy<=-3)return{cls:"tight",txt:"变紧 "+t.sy+"%",v:"一年间变紧：好房子更快被抢，买家要提速。"};return{cls:"flat",txt:"基本持平 "+(t.sy>0?"+":"")+t.sy+"%",v:"库存与一年前接近，节奏稳定。"};}
-function ladOf(t){if(t.lad.p==null)return"签约中位价待补。";var r=t.lad.p/t.lad.a;if(r>=1.08)return"正在签约的比还在挂的贵 "+Math.round((r-1)*100)+"%＝高价段在成交。";if(r<=0.92)return"正在签约的比挂的便宜 "+Math.round((1-r)*100)+"%＝成交集中在低价段/砍价成交。";return"挂的和在签的价位接近＝定价贴近市场。";}
+function posOf(t,b){var r=b/t.med;if(r>=1.1)return{cls:"above",txt:"高于中位 "+Math.round((r-1)*100)+"%",v:"可选面宽、comp 多；但别为'好卖'付溢价，盯天数和售挂比看节奏。"};if(r<=0.9)return{cls:"below",txt:"低于中位 "+Math.round((1-r)*100)+"%",v:"房源少、竞争集中在低价带；耐心＋快决策，或放宽镇/房型。"};return{cls:"near",txt:"接近中位·主战场",v:"comp 多、好定价好 resale；买家侧竞争中等偏强。"};}
+function momOf(t){if(t.sy==null)return{cls:"na",txt:"年度待补",v:"库存年度变化待补。"};if(t.sy>=20)return{cls:"loose",txt:"明显变松 +"+t.sy+"%",v:"一年间库存明显变松：买家节奏明显放缓，可慢慢挑。"};if(t.sy>=5)return{cls:"loose",txt:"略变松 +"+t.sy+"%",v:"比一年前略松：节奏略放缓。"};if(t.sy<=-15)return{cls:"tight",txt:"明显变紧 "+t.sy+"%",v:"一年间明显变紧：好房子更快被抢，买家要提速、别犹豫。"};if(t.sy<=-3)return{cls:"tight",txt:"变紧 "+t.sy+"%",v:"一年间变紧：好房子更快被抢，买家要提速。"};return{cls:"flat",txt:"基本持平 "+(t.sy>0?"+":"")+t.sy+"%",v:"库存与一年前接近，节奏稳定。"};}
+function ladOf(t){if(t.lad.p==null)return"签约中位价待补。";var r=t.lad.p/t.lad.a;if(r>=1.08)return"正在签约的比还在挂的贵 "+Math.round((r-1)*100)+"%＝高价段在成交。";if(r<=0.92)return"正在签约的比挂的便宜 "+Math.round((1-r)*100)+"%＝成交集中在低价段。";return"挂的和在签的价位接近＝定价贴近市场。";}
 function spark(t){var w=120,h=34,mn=Math.min.apply(null,t.sr),mx=Math.max.apply(null,t.sr);var pts=t.sr.map(function(v,i){var x=6+i*(w-12)/3;var y=h-5-((v-mn)/((mx-mn)||1))*(h-10);return x+","+y;}).join(" ");return '<svg class="spark datalayer" width="'+w+'" height="'+h+'" viewBox="0 0 '+w+' '+h+'"><polyline points="'+pts+'" fill="none" stroke="'+t.c+'" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="'+(6+3*(w-12)/3)+'" cy="'+(h-5-((t.sr[3]-mn)/((mx-mn)||1))*(h-10))+'" r="3.4" fill="'+t.c+'"/></svg>';}
 function ladder(t){var mx=Math.max(t.lad.a,t.lad.np||0,t.lad.p||0,t.lad.s);var rows=[["还在挂",t.lad.a,"#C9973B"],["新签约",t.lad.np,"#8F7FC9"],["在签约",t.lad.p,"#6C8FD9"],["已成交",t.lad.s,"#6E9B7E"]];return '<div class="ladder datalayer">'+rows.map(function(r){if(r[1]==null)return '<div class="lr"><span class="ll">'+r[0]+'</span><div class="lt"></div><span class="lv na">待补</span></div>';return '<div class="lr"><span class="ll">'+r[0]+'</span><div class="lt"><i style="width:'+Math.round(r[1]/mx*100)+'%;background:'+r[2]+'"></i></div><span class="lv">'+fmt(r[1])+'</span></div>';}).join("")+(t.lad.pr!=null?'<div style="font-size:.68rem;color:#bbb;margin-top:4px">县记录口径 '+fmt(t.lad.pr)+'（与 MLS 口径不同）</div>':'')+'</div>';}
 function stripL(){
@@ -330,8 +347,8 @@ function renderM(){
 function showDetail(k,h){
   sel=k;var t=T.filter(function(x){return x.k===k;})[0];var b=+bud.value||500000;var p=posOf(t,b);var hh=h||horizon;var v=t.ap[hh];var m=momOf(t);
   document.getElementById("detail").innerHTML='<h3><span style="display:inline-block;width:12px;height:12px;border-radius:50%;background:'+t.c+';margin-right:8px"></span>'+t.n+'</h3>'
-   +'<p><b>现在：</b>'+t.dom+' 天卖掉、供应 '+t.sup+' 个月、售挂比 '+t.stl+'%。'+(t.dom<=30?'<span class="hl hl-bad">偏紧：卖家好卖、买家要快。</span>':'<span class="hl hl-good">偏松：买家可慢慢挑、可谈价。</span>')+'</p>'
-   +'<p><b>过去 '+hh/12+' 年：</b>中位成交 '+sgn(v)+'%。'+(v>=0?'历史向上，但受成交结构影响，不代表单套。':'历史向下，买方议价空间相对大。')+'</p>'
+   +'<p><b>现在：</b>'+t.dom+' 天卖掉、供应 '+t.sup+' 个月、售挂比 '+t.stl+'%。'+(t.dom<=30?'<span class="hl hl-bad">偏紧：卖家好卖、买家要快。</span>':'<span class="hl hl-good">偏松：买家可慢慢挑，节奏放缓。</span>')+'</p>'
+   +'<p><b>过去 '+hh/12+' 年：</b>中位成交 '+sgn(v)+'%。'+(v>=0?'历史向上，但受成交结构影响，不代表单套。':'历史向下，买方节奏相对放缓。')+'</p>'
    +'<p><b>库存一年：</b><span class="hl '+(m.cls==="loose"?"hl-good":m.cls==="tight"?"hl-bad":"hl-gold")+'">'+m.txt+'</span> '+m.v+'</p>'
    +'<p><b>价格阶梯：</b>'+ladOf(t)+'</p>'
    +'<p><b>你的预算 '+fmt(b)+'：</b><span class="hl '+(p.cls==="near"?"hl-good":p.cls==="above"?"hl-gold":"hl-bad")+'">'+p.txt+'</span> '+p.v+'</p>'+spark(t)
