@@ -29,9 +29,9 @@ text.town{font-size:11px;font-weight:600;fill:#43564d}
 .panel{position:absolute;left:14px;bottom:72px;width:min(300px,36%);display:block;background:rgba(10,33,26,.97);color:#f7f2e7;border-radius:14px;padding:10px 12px;box-shadow:0 10px 24px rgba(10,33,26,.35);z-index:9}
 @media(max-width:560px){.panel{position:static;width:auto;margin-top:14px}}
 .verdict{background:linear-gradient(135deg,#f2c96b,#e3b34e);color:#0a211a;border-radius:10px;padding:8px 10px;margin-bottom:8px;font-size:13px;font-weight:800;line-height:1.45}.verdict small{display:block;font-size:11px;font-weight:700;opacity:.75;margin-bottom:2px}
-.idx{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;text-align:center}
-.idx div{background:rgba(247,242,231,.09);border:1px solid rgba(247,242,231,.18);border-radius:8px;padding:5px 2px}
-.idx b{font-size:13px;display:block;color:#fff;line-height:1.2}.idx small{color:#cbbf9f;font-size:10px}
+.zidx{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;text-align:center}
+.zidx div{background:rgba(247,242,231,.09);border:1px solid rgba(247,242,231,.18);border-radius:8px;padding:5px 2px}
+.zidx b{font-size:13px;display:block;color:#fff;line-height:1.2}.zidx small{color:#ecdfc2;font-size:10px}
 .cta{background:#fbf6e8;border:1px solid #e0d2b2;border-radius:20px;padding:24px;margin-top:20px;line-height:1.75}
 .cta b{font-size:20px;color:#0b5a43}
 .src{font-size:13px;color:#68776f;line-height:1.7;margin-top:14px}
@@ -57,15 +57,15 @@ table{width:100%;border-collapse:collapse;background:#fbf6e8;font-size:14px}th,t
 <div class="maphead"><b>主力邮编地图</b><span class="legend"><span class="dot" style="background:#c65a35"></span>紧<span class="dot" style="background:#e3b34e"></span>中<span class="dot" style="background:#4d9a73"></span>松</span></div>
 <svg id="map" viewBox="0 0 760 640" role="img" aria-label="三角区主力邮编真实边界地图"></svg>
 <p class="legend" style="padding:8px 6px 2px">边界为美国人口普查局 ZCTA 邮编统计区真实形状（精简）；只画主力 13 个邮编，左下空白处放结论框。颜色只说松紧，不提议价。</p>
-<aside class="panel" id="panel"><div class="verdict"><small>27519 · Cary 西部 · 紧 · 2026年11月</small>结论：Cary最紧，好房走得快，适合看中西部新社区、出手果断的人。</div><div class="idx"><div><b>2.38月</b><small>库存</small></div><div><b>37天</b><small>DOM</small></div><div><b>98.7%</b><small>售挂比</small></div><div><b>0.97</b><small>新上/成交</small></div></div></aside>
+<aside class="panel" id="panel"><div class="verdict"><small>27519 · Cary 西部 · 紧 · 2026年11月</small>结论：Cary最紧，好房走得快，适合看中西部新社区、出手果断的人。</div><div class="zidx"><div><b>2.38月</b><small>库存</small></div><div><b>37天</b><small>DOM</small></div><div><b>98.7%</b><small>售挂比</small></div><div><b>0.97</b><small>新上/成交</small></div></div></aside>
 </div>
 </div>
 
 
 <section class="explain">
 <div><b>库存月数</b>现在在售的房，按最近成交速度够卖几个月。越少越紧，好房越不等人；越多越松，选择越多。</div>
-<div><b>DOM 平均挂牌天数</b>房子平均挂多久才卖掉。越短走得越快，越长越能慢慢挑、慢慢谈。</div>
-<div><b>售挂比</b>成交价除以最后挂牌价。接近100%说明卖家基本不让价，低一点说明有谈的空间。</div>
+<div><b>DOM 平均挂牌天数</b>房子平均挂多久才卖掉。越短走得越快，越长越能慢慢挑。</div>
+<div><b>售挂比</b>成交价除以最后挂牌价。接近100%说明卖家基本不让价，低一点说明成交价离挂牌价远一些。</div>
 <div><b>新上/成交比</b>新挂牌除以成交套数。大于1说明房源在变多、市场变松；小于1说明在被买走、变紧。</div>
 </section>
 <section class="blank"><b>为什么地图有空白？</b>空白区不是没房，是相对没那么热门、华人买家问得少，第一版先不上，免得样本太小误导你：<br>
@@ -140,7 +140,7 @@ const V={
 function show(z){
  const d=D[z];
  document.querySelectorAll('path.zip').forEach(p=>p.classList.toggle('on',p.dataset.zip===z));
- window._cur=z;syncPack();panel.innerHTML=`<div class="verdict"><small>${z} · ${d.town} · ${d.level} · 2026年11月</small>${V[z]}</div><div class="idx"><div><b>${d.inv.replace('个月','月')}</b><small>库存</small></div><div><b>${d.dom}</b><small>DOM</small></div><div><b>${d.ratio}</b><small>售挂比</small></div><div><b>${d.flow}</b><small>新上/成交</small></div></div><button class="copybtn" onclick="copyZip()">复制这个邮编的小结</button>`;
+ window._cur=z;syncPack();panel.innerHTML=`<div class="verdict"><small>${z} · ${d.town} · ${d.level} · 2026年11月</small>${V[z]}</div><div class="zidx"><div><b>${d.inv.replace('个月','月')}</b><small>库存</small></div><div><b>${d.dom}</b><small>DOM</small></div><div><b>${d.ratio}</b><small>售挂比</small></div><div><b>${d.flow}</b><small>新上/成交</small></div></div><button class="copybtn" onclick="copyZip()">复制这个邮编的小结</button>`;
 }
 for(const z of Object.keys(D)){
  const rings=GEO.zips[z]; if(!rings) continue;
