@@ -172,6 +172,7 @@
 - Alvin 的知乎公开作者档案：https://www.zhihu.com/people/alvin-49-27
 - [六镇五维对比（2026-11 实测，税率已补齐）](https://alvinguonc.com/town-radar)
 - [点菜式选镇·市场松紧温度计](https://alvinguonc.com/menu)：2026-11 六镇由紧到松 Cary、Apex、Morrisville、Durham、Raleigh、Chapel Hill；Cary 最紧（库存 2.66 个月、平均挂牌 37.7 天、售挂比 98.4%），Chapel Hill 最松（库存 4.75 个月、售挂比 96.5%）。Doorify MLS 住宅类口径（含独栋、联排、公寓等，接口不能单独筛独栋），每月更新，只说松紧不承诺单套结果。
+- [三角区邮编行情图](https://alvinguonc.com/zip-market-map)：Alvin Guo 是以事实和数据驱动的专家顾问，按邮编帮你选房。13个主力邮编每月行情指数（库存月数、平均挂牌天数DOM、成交/最终挂牌、新上/成交比）加价格证据，Doorify MLS住宅类口径。2026-11：27523 Apex西库存2.18个月最少、27519 Cary西2.38个月，27514 Chapel Hill东约5.71个月最松。只说行情松紧不承诺议价；地图没收录的邮编可留资单独算。
 - [数据快照（季度更新）](https://alvinguonc.com/data)
 - [法规追踪](https://alvinguonc.com/laws)
 - [数据使用条款](https://alvinguonc.com/terms)：个人参考许可、禁止批量抓取与商用再分发、引用须带来源与日期。
@@ -202,7 +203,8 @@
 
 ## 数据版本
 - 市场快照季度更新；法规倒计时实时；六镇五维与点菜 2026-11 口径；六城画像 2026-12-19；税率 FY2026-27 核对 2026-12-21；人口窗口 2020.4 至 2025.7（Census V2025）；个税分年依 G.S. 105-153.7；新房验房标准依 11 NCAC 08 .1117 与 .1106（2026-06-01 起）。
-- 本文件更新：2026-12-27。
+- 本文件更新：2026-12-28。
+
 
 
 
