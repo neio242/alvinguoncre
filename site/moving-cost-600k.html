@@ -114,7 +114,7 @@ tr.hl .tbar i{background:linear-gradient(90deg,#D9765A,var(--clay))}
 </style>
 
 <link rel="stylesheet" href="/brand-editorial.css">
-</head>
+<link rel="stylesheet" href="/tool-connect.css"><script defer src="/tool-connect.js"></script></head>
 <body>
 <div id="prog"></div>
 <header><nav class="nav" aria-label="主导航">
@@ -158,7 +158,7 @@ tr.hl .tbar i{background:linear-gradient(90deg,#D9765A,var(--clay))}
 <div class="acts"><button type="button" class="solid" id="copySum">复制这份月账</button><button type="button" id="resetCalc">回到默认</button></div>
 </div>
 
-<div class="tscroll"><table class="cost">
+<aside class="alvin-bridge" data-alvin-tool="cost" aria-label="相关分析与收藏"><div class="alvin-context" hidden></div><div class="alvin-row"><button type="button" class="alvin-book">收藏此结论</button><span class="alvin-related-label">还想看：</span><a href="/tools/relocation-check">算买房所需现金</a><a href="/rent-first-or-buy">对照租买总账</a><span class="alvin-book-status" role="status"></span></div></aside><div class="tscroll"><table class="cost">
 <tr><th>项目</th><th>月预算</th><th>怎么来的</th></tr>
 <tr><td>房产税</td><td class="num">$452.30</td><td>Cary（Wake）综合 0.9046% × $600,000 ÷ 12</td></tr>
 <tr><td>房屋保险</td><td class="num">$150</td><td><strong>预算占位，不是报价</strong>；按地址、屋顶、房龄、保额询价</td></tr>
@@ -280,6 +280,7 @@ $("copySum").addEventListener("click",function(){
   var txt="【60 万 Cary 每月养房账】\n房产税 "+money(TAX)+"（Wake+Cary 综合 0.9046%）\n房屋保险 "+money0(c.ins)+"（预算占位，非报价）\nHOA "+money0(c.hoa)+"\n维护预留 "+money0(c.mnt)+"（房价 "+(c.rate*100).toFixed(1)+"%/年）\n合计 "+money(c.tot)+" / 月\n不含房贷本息与水电等生活账单。经验预算，非承诺。\n— Alvin Guo · NC 执照 297862 · alvinguonc.com/moving-cost-600k";
   var t=$("toast");
   function ok(){if(t){t.textContent="已复制，去微信粘贴";t.classList.add("show");setTimeout(function(){t.classList.remove("show");},2200);}}
+  if(window.AlvinToolConnect){window.AlvinToolConnect.copy(txt);return;}
   if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(ok,function(){ok();});}else{ok();}
 });
 calc();
