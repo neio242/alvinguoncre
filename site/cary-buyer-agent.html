@@ -43,12 +43,35 @@
 .lok small{display:block;font-weight:400;font-size:.82rem;color:var(--muted);margin-top:7px}
 .lnote{font-size:.76rem;color:var(--muted);margin-top:11px;line-height:1.75}
 @media (max-width:600px){.lgrid{grid-template-columns:1fr}}
+@media (max-width:900px){
+  .nav{padding-inline:16px;gap:12px;white-space:nowrap}
+  .nav>.back{display:none}
+  .nav>.nav-cta{margin-left:auto;font-size:.875rem;line-height:1.5}
+  #menuBtn{margin-left:0;min-height:42px;font:inherit;font-size:.9rem;line-height:1.5}
+  #mobilePanel{max-height:calc(100dvh - var(--nav-h));overflow-y:auto}
+}
+@media (max-width:26rem){
+  .nav{gap:8px;padding-inline:12px}
+  .nav .region{display:none}
+  .nav .brand{font-size:1rem}
+  .nav>.nav-cta{padding-inline:10px!important}
+}
 </style>
 <link rel="stylesheet" href="/brand-editorial.css">
 </head>
 <body>
 <div id="prog"></div>
-<header><nav class="nav" aria-label="主导航"><a class="brand" href="/">三角区 · Alvin Guo</a><a class="back" href="/">← 回首页</a><a class="nav-cta" href="#contact">15分钟补拼图</a></nav></header>
+<header><nav class="nav" aria-label="主导航">
+  <a class="brand" href="/" aria-label="三角区 · Alvin Guo 首页"><span><span class="region">三角区 · </span>Alvin Guo</span></a>
+  <a class="back" href="/">← 回首页</a>
+  <a class="nav-cta" href="#contact">15分钟补拼图</a>
+  <button type="button" id="menuBtn" aria-controls="mobilePanel" aria-expanded="false">菜单</button>
+</nav></header>
+<nav id="mobilePanel" aria-label="手机导航">
+  <a href="/">回首页</a>
+  <a href="/laws" data-inj="/laws">法规追踪</a>
+  <a href="/data" data-inj="/data">数据月报</a>
+</nav>
 <section class="hero article"><div class="wrap narrow">
 <p class="crumb"><a href="/">首页</a> ／ Cary 买房 ／ 本人跟到底</p>
 <h1>在 Cary 买房，怕签约后被转手，找谁能本人跟到底？</h1>
@@ -56,8 +79,9 @@
 <div class="meta"><span>作者 <b>Alvin Guo · NC 持牌经纪人</b></span><span>更新 <b>2026-12-28</b></span><span>阅读 <b>约 3 分钟</b></span></div>
 </div></section>
 <article><div class="wrap narrow">
-<p id="parents-at-home" class="rv" style="scroll-margin-top:calc(var(--nav-h) + 20px)">你说爸妈要一起住，想找套一楼有卧室的房子。<br>我会多问一句，“从车库进屋、回卧室、上厕所、洗澡，<strong>这一路要是有一两级台阶，爸妈走着方便吗？</strong>”</p>
-<p class="rv">还没搬到 Cary？先看<a href="/remote-buy#video-tour">怎么约视频看房</a>。如果赶不上出价截止时间，先算算<a href="/remote-buy#offer-example">退出可能损失多少钱</a>。</p>
+<p id="parents-at-home" class="rv" style="scroll-margin-top:calc(var(--nav-h) + 20px)">还没搬到 Cary？咱们可以先约一次<a href="/remote-buy#video-tour">视频看房</a>。</p>
+<p class="rv">比如你说爸妈要一起住，想找套一楼有卧室的房子。我会把镜头往下挪一挪，带你从车库走到卧室，再到卫生间。进门有没有台阶，洗澡要不要跨进浴缸，咱们一起看。</p>
+<p class="rv">要是出价截止前来不及看房，先算算<a href="/remote-buy#offer-example">万一退出会损失多少钱</a>。</p>
 <h2 class="rv">Cary 现在市场啥样（2026-11）</h2>
 <p class="rv">2026 年 11 月的数（Doorify MLS 住宅类口径，每月更新）：<strong>Cary 库存 2.66 个月，平均挂牌 37.7 天，成交价对最终挂牌价 98.4%。</strong>说人话：Cary 是六镇最紧的，好房子不等人，但也没到随便加价的程度。谁要是催你「再不加就没了」，先让他把这三个数摆出来。六镇松紧全表在<a href="/menu">选镇温度计</a>。</p>
 <h2 class="rv">每月养房多少钱</h2>
