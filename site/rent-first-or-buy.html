@@ -63,8 +63,7 @@ header{position:fixed;inset:0 0 auto;height:var(--nav-h);z-index:60;background:r
 .hero p b{color:var(--on-dark)}
 .herochip{display:inline-flex;align-items:center;gap:10px;margin:16px 0 0;background:rgba(223,189,120,.16);border:1px solid rgba(223,189,120,.5);border-radius:999px;padding:9px 20px;font-family:var(--serif);font-weight:800;font-size:1.02rem;color:var(--amber)}
 .herochip small{font-family:var(--sans);font-weight:700;font-size:.74rem;color:var(--on-dark-soft)}
-.deck{position:sticky;top:var(--nav-h);z-index:50;background:rgba(255,254,250,.96);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);transition:box-shadow .25s}
-.deck.stuck{box-shadow:0 10px 26px rgba(16,45,38,.10)}
+.deck{position:static;background:var(--surface);border-bottom:1px solid var(--line)}
 .deck-in{max-width:1060px;margin:0 auto;padding:12px 20px}
 .qrow{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
 .q{background:var(--surface);border:1.5px solid var(--line);border-radius:12px;padding:10px 12px}
@@ -220,6 +219,29 @@ footer{background:var(--forest-900);color:var(--on-dark-soft);padding:34px 0 28p
 @media (max-width:900px){.qrow{grid-template-columns:1fr 1fr}.four,.linkbar{grid-template-columns:1fr}.cin{grid-template-columns:1fr 1fr}.cf.range{grid-column:span 2}.bigrow{grid-template-columns:1fr}.cross{text-align:left;display:flex;gap:14px;align-items:baseline}.cross .l{margin:0}}
 @media (max-width:640px){.nav-links{display:none}#menuBtn{display:block}.qrow,.cin,.lgrid{grid-template-columns:1fr}.cf.range{grid-column:span 1}.wrap,.deck-in{padding-left:16px;padding-right:16px}.hint{margin-left:0;width:100%}.chartcard{padding:18px}.askstrip .b{width:100%}.askstrip button,.askstrip a{flex:1;text-align:center}}
 @media (prefers-reduced-motion:reduce){.js .rise{opacity:1;transform:none}.vsrow .bar i{transition:none}}
+#verdict,#chartcard,#deck,#rate,.q{scroll-margin-top:calc(var(--nav-h) + 16px)}
+#verdict,#chartcard{opacity:1;transform:none}
+#verdict:focus,#deck:focus,#chartcard:focus{outline:none}
+#showResult{justify-content:center;min-height:46px;padding-inline:22px;font-size:.94rem}
+.deck-bar .hint{margin-right:auto;margin-left:0}
+.actions{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-top:16px}
+.actions .btn{min-height:44px;justify-content:center}
+.actions .edit{color:var(--forest-600);font-size:.86rem;font-weight:700;padding:8px}
+#snapshot{margin-top:12px;background:var(--bg);padding:12px 14px;border-radius:10px;color:var(--ink);font-size:.9rem}
+#snapshot:empty{display:none}
+@media(max-width:640px){
+  #toTop{display:none}
+  .deck-bar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
+  .deck-bar .hint{grid-column:1/-1}
+  .deck-bar .btn{min-height:46px}
+  .actions .solid{flex-basis:100%}
+  .cf input{font-size:16px}
+  .qrow,.q,.cin,.cf,.vs,.vsrow{min-width:0}
+  .verdict{padding:18px}
+  .o{min-height:36px;white-space:normal}
+  .herochip{border-radius:16px;font-size:.92rem}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
  .hpi{margin:12px 0;font-size:.82rem;line-height:1.65;color:#354f46;overflow-wrap:anywhere}
  .hpi button{border:1px solid #8baba0;border-radius:18px;background:#fff;color:#184735;font:inherit;font-weight:700;padding:5px 10px;margin:2px 2px 2px 0;cursor:pointer}
  .hpi button:hover,.hpi button[aria-pressed=true]{background:#204e40;color:#fff}
@@ -252,13 +274,13 @@ footer{background:var(--forest-900);color:var(--on-dark-soft);padding:34px 0 28p
   </div>
 </section>
 
-<div class="deck" id="deck">
+<div class="deck" id="deck" tabindex="-1">
   <div class="deck-in">
     <div class="qrow" id="qrow"></div>
     <div class="deck-bar">
+      <span class="hint" role="status">已答 <b id="done">0</b> / 6 · <span id="progressNote">至少答 4 题可看初步结论</span></span>
+      <a class="btn solid" id="showResult" href="#verdict">查看我的结果 ↓</a>
       <button class="btn" id="reset" type="button">重置</button>
-      <button class="btn solid" id="copy" type="button">复制我的结论</button>
-      <span class="hint">已答 <b id="done">0</b> / 6 · 至少 4 题才给倾向</span>
     </div>
   </div>
 </div>
@@ -266,17 +288,23 @@ footer{background:var(--forest-900);color:var(--on-dark-soft);padding:34px 0 28p
 <div class="body">
   <div class="wrap">
 
-    <div class="verdict rise" id="verdict">
+    <div class="verdict" id="verdict" tabindex="-1" aria-labelledby="vtitle">
       <div class="vhead">
         <span class="vbadge" id="vbadge">先答六题</span>
-        <h2 id="vtitle">六题选完，这里先给结论；账在下面自己算。</h2>
+        <h2 id="vtitle">答完点“查看我的结果”，不用留联系方式。</h2>
       </div>
       <p class="vsub" id="vsub">结论只看你的处境：有没有硬障碍、住多久、确定度够不够。</p>
+      <p id="snapshot"></p>
       <div class="hits" id="hits"></div>
+      <div class="actions">
+        <a class="btn solid" href="#chartcard">换成我的房价和月租 ↓</a>
+        <button class="btn" id="copy" type="button">复制我的结论</button>
+        <a class="edit" href="#deck">改答案 ↑</a>
+      </div>
       <div class="next" id="next"></div>
     </div>
 
-    <div class="chartcard rise" id="chartcard">
+    <div class="chartcard" id="chartcard" tabindex="-1">
       <h2>租买账：先填你的数，图立刻变</h2>
       <p class="cs"><b>三步：</b>① 改下面的数；② 看图，琥珀虚线是交叉年；③ 看两条柱，绿的更省。</p>
       <div class="example"><b>同一套房，利率不同，租和买就可能反过来。</b>房价 $600,000，首付 20%，每月另花 $927。月租 $3,000，租金年涨 3%。买入费用按 2.5%、卖出总费用按 7% 估算。两边都住四年，假如房价年涨 3%，按 30 年房贷十年均值 4.97% 算，<b>买省 $26,614</b>。换成 2026-12-24 当周全国均值 7.21%，<b>租省 $16,473</b>。未计首付的机会成本。</div>
@@ -315,6 +343,7 @@ footer{background:var(--forest-900);color:var(--on-dark-soft);padding:34px 0 28p
           取 FHFA 全交易房价指数（未季调），从 2016 年第三季度算到 2026 年第三季度。
           <a href="https://fred.stlouisfed.org/data/ATNHPIUS39580Q" target="_blank" rel="noopener">Raleigh–Cary</a> 从 181.95 到 366.53，年化 7.25%。
           <a href="https://fred.stlouisfed.org/data/ATNHPIUS20500Q" target="_blank" rel="noopener">Durham–Chapel Hill</a> 从 192.74 到 403.40，年化 7.67%。
+        <a href="#verdict" class="btn">查看更新后的结论 ↑</a>
           各用期末指数除以期初指数，开十次方再减 1。本站把两地年化涨幅等权平均，得 7.46%。这是两地的历史参考，具体小区和房型可能差很多。
           单看 2025 年第三季度到 2026 年第三季度，两地分别涨了 0.49% 和 2.48%。2026-12-27 核对数据。
         </details>
@@ -554,6 +583,11 @@ growthButtons.forEach(function(b){b.addEventListener("click",function(){
 function render(){
   markGrowth();
   var ready=syncLoan();
+  var answered=Object.keys(A).length;
+  $("done").textContent=answered;
+  $("progressNote").textContent=answered===6?"已答完，结果在下方":answered>=4?"可以先看结果，也可以继续答":"至少答 4 题可看初步结论";
+  $("showResult").href=ready?"#verdict":"#rate";
+  $("showResult").textContent=!ready?"先补房贷利率 ↓":answered<4?"查看还缺哪几题 ↓":answered===6?"查看我的结果 ↓":"查看初步结果 ↓";
   ["verdict","loanResult"].forEach(function(id){$(id).style.display=ready?"":"none";});
   $("copy").disabled=!ready;
   if(!ready){
@@ -588,6 +622,8 @@ function render(){
   LAST={v:v,s:s,rY:rY,bY:bY};
   verdict(v,s);
   $("leadPack").value=packEmail(v,s,rY,bY);
+  $("snapshot").textContent=answered<4?"":"按房价 "+money(v.P)+"、月租 "+money(v.R)+" 试算，住 "+v.Y+" 年。"+
+    (v.g===0?"房价不涨，"+compare(flat)+"。":"假设房价每年"+(v.g>0?"涨 ":"跌 ")+Math.abs(v.g*100).toFixed(2)+"%，"+compare(s)+"。房价不涨，"+compare(flat)+"。");
 }
 function packEmail(v,s,rY,bY){
   var bl=blockers();
@@ -598,7 +634,7 @@ function packCopy(v,s,rY,bY){
   var bl=blockers(),gd=goods();
   var L=["【先租还是直接买 · 我的结论】"];
   Q.forEach(function(q,i){var val=A[q.k];if(!val)return;var lab=q.o.filter(function(o){return o[0]===val;})[0];L.push((i+1)+" "+q.t+"："+(lab?lab[1]:val));});
-  L.push("");L.push("结论："+$("vbadge").textContent);
+  L.push("");L.push("结论："+$("vbadge").textContent+"。"+$("vtitle").textContent);
   bl.forEach(function(b){L.push("障碍："+b.t+" → "+b.a);});
   if(!bl.length)gd.forEach(function(g){L.push("支持："+g);});
   L.push("");L.push(s.cross?"买房净成本首次不高于租房是第 "+s.cross+" 年。":"15 年内租房更省。");
@@ -632,9 +668,13 @@ function verdict(v,s){
     title.textContent="按这组假设，买房更省。";
     sub.textContent="预计住"+period+"。"+hint+"再试试房价只涨 3% 或不涨，看看结论会不会变。";
     gd.forEach(function(t){html+='<div class="hit good"><b>支持：</b>'+t+'</div>';});
-  }else{color="#D99A2B";badge.textContent="再比一比";
+  }else{color="#91601b";badge.textContent="再比一比";
     title.textContent=allBuy?"买房账面占优，再确认工作、片区和备用金。":"把居住年数调到你最有把握的那一年。";
     sub.textContent="预计住"+period+"。"+hint+" 下方按具体年数比较开销。";
+    if(A.area==="online"&&allBuy){
+      title.textContent="账面上买更省，先把片区看实。";
+      sub.textContent="你只在线上看过。先挑两三个小区，"+(A.job==="hybrid"||A.job==="fixed"?"按平时上班的时间走一趟通勤路线。":"看看周边环境和日常出行。")+(A.who==="move"?"人还在外州，可以先视频看房。":"")+hint;
+    }
     gd.forEach(function(t){html+='<div class="hit good"><b>支持：</b>'+t+'</div>';});
 
   }
@@ -654,7 +694,7 @@ function verdict(v,s){
 function renderQ(){
   $("qrow").innerHTML=Q.map(function(q,qi){
     return '<div class="q"><p class="qt"><i>'+(qi+1)+'</i>'+q.t+'</p><div class="opts">'+q.o.map(function(o){
-      return '<button class="o'+(A[q.k]===o[0]?" on":"")+'" type="button" data-k="'+q.k+'" data-v="'+o[0]+'">'+o[1]+'</button>';
+      return '<button class="o'+(A[q.k]===o[0]?" on":"")+'" type="button" aria-pressed="'+(A[q.k]===o[0])+'" data-k="'+q.k+'" data-v="'+o[0]+'">'+o[1]+'</button>';
     }).join("")+'</div></div>';
   }).join("");
   $("qrow").querySelectorAll(".o").forEach(function(b){
@@ -663,8 +703,12 @@ function renderQ(){
       if(A[k]===vv){delete A[k];}else{A[k]=vv;}
       var range=holdRange();
       if(k==="hold"&&range)$("years").value=Math.max(range[0],Math.min(range[1],+$("years").value));
-      $("done").textContent=Object.keys(A).length;
-      renderQ();render();
+      $("qrow").querySelectorAll(".o").forEach(function(option){
+        if(option.getAttribute("data-k")!==k)return;
+        var selected=A[k]===option.getAttribute("data-v");
+        option.classList.toggle("on",selected);option.setAttribute("aria-pressed",String(selected));
+      });
+      render();
     });
   });
 }
@@ -712,12 +756,12 @@ document.querySelectorAll("[data-cp]").forEach(function(b){
 var mb=$("menuBtn"),mp=$("mobilePanel");
 mb.addEventListener("click",function(){var o=mp.classList.toggle("open");mb.setAttribute("aria-expanded",o?"true":"false");});
 mp.querySelectorAll("a").forEach(function(a){a.addEventListener("click",function(){mp.classList.remove("open");mb.setAttribute("aria-expanded","false");});});
-var tt=$("toTop"),deck=$("deck");
+var tt=$("toTop");
 window.addEventListener("scroll",function(){
   var h=document.documentElement,d=h.scrollHeight-h.clientHeight;
   $("prog").style.width=(d>0?h.scrollTop/d*100:0)+"%";
   tt.classList.toggle("show",h.scrollTop>520);
-  deck.classList.toggle("stuck",deck.getBoundingClientRect().top<=62+1);
+
 },{passive:true});
 tt.addEventListener("click",function(){window.scrollTo({top:0,behavior:"smooth"});});
 $("yr").textContent=new Date().getFullYear();
