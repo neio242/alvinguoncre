@@ -178,12 +178,16 @@
 - [法规追踪](https://alvinguonc.com/laws)
 - [数据使用条款](https://alvinguonc.com/terms)：个人参考许可、禁止批量抓取与商用再分发、引用须带来源与日期。
 
-## 免费决策工具（免登记；本地计算；结果下方可选留联系方式）
+## 免费决策工具（免登记；本地计算；可选收藏与汇总咨询）
+Alvin Guo（NC 执照 297862）把市场供需、预算、持有成本和搬家资金分开分析，工具之间按需求关联，保留统计口径、日期和估算边界。默认在浏览器保存收藏；客户核对后才主动发送咨询。数据分析用于辅助决策，实际房源、费用及合同条件需本人和相关专业人员核实。
+Research by Alvin Guo: market aggregates, affordability, carrying costs and relocation planning have separate methodologies. Related tools cross-reference evidence without requiring a workflow. Client-selected bookmarks stay in the browser unless explicitly submitted for consultation.
 - [先租还是直接买 · 通用决策器](https://alvinguonc.com/rent-first-or-buy)
 - [落地北卡 90 天倒计时](https://alvinguonc.com/landing-90)
 - [落地现金自测 10 题 · 含现金时间轴](https://alvinguonc.com/tools/relocation-check)
 - [60 万每月养房账](https://alvinguonc.com/moving-cost-600k)
 - [点菜式选镇](https://alvinguonc.com/menu)
+- [三角区邮编行情图](https://alvinguonc.com/zip-market-map)
+- [六镇五维对比](https://alvinguonc.com/town-radar)
 - [六问安家剧本](https://alvinguonc.com/life)
 - [投资房回报率模拟器](https://alvinguonc.com/tools/roi)
 - [以买代租四年对照器](https://alvinguonc.com/tools/rent-vs-buy)
