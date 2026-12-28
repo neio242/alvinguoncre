@@ -135,7 +135,7 @@ details.qa>div a{color:var(--forest-600);font-weight:700}
 </style>
 
 <link rel="stylesheet" href="/brand-editorial.css">
-</head>
+<link rel="stylesheet" href="/tool-connect.css"><script defer src="/tool-connect.js"></script></head>
 <body>
 <div id="prog"></div>
 <header><nav class="nav" aria-label="主导航">
@@ -210,7 +210,7 @@ details.qa>div a{color:var(--forest-600);font-weight:700}
 <div class="ob"><p class="n" id="oMonthly">—</p><p class="l">入住后每月另计<br>不含房贷本息</p></div>
 </div>
 <p class="note" id="assumeNote">—</p>
-<div class="row" style="margin-top:14px"><button class="btn solid" id="copyBtn" type="button">复制清单与现金账</button><a class="btn" href="#lead">让 Alvin 针对性解读 ↓</a></div>
+<aside class="alvin-bridge" data-alvin-tool="cash" aria-label="相关分析与收藏"><div class="alvin-context" hidden></div><div class="alvin-row"><button type="button" class="alvin-book">收藏此结论</button><span class="alvin-related-label">还想看：</span><a href="/landing-90">把资金安排到时间线上</a><a href="/moving-cost-600k">核对入住后月账</a><span class="alvin-book-status" role="status"></span></div></aside><div class="row" style="margin-top:14px"><button class="btn solid" id="copyBtn" type="button">复制清单与现金账</button><a class="btn" href="#lead">让 Alvin 针对性解读 ↓</a></div>
 </div>
 
 <div class="warn"><b>什么时候「会抵扣」变成「真损失」：</b>正常成交时，DDF 与诚意金都抵扣房款，所以不算净支出。但<strong>尽调期结束后</strong>因故无法交割，通常构成买家违约——DDF 归卖家、诚意金卖家可留，那部分就变成真实损失。退出窗口只有尽调期，截止是约定日<strong>下午 5:00</strong>。详见<a href="/remote-buy">远程买房</a>与<a href="/appraisal-gap">估价低了怎么办</a>。</div>
@@ -427,6 +427,7 @@ $("leadSub").addEventListener("change",function(){if(last)$("leadPack").value=pa
 $("copyBtn").addEventListener("click",function(){
   if(!last||!validCash()){toast("先补齐数字再出清单");return;}
   var txt=packCopy();
+  if(window.AlvinToolConnect){window.AlvinToolConnect.copy(txt);return;}
   if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(function(){toast("已复制，去微信粘贴");},function(){toast("复制失败，请手动复制");});}else{toast("此浏览器不支持自动复制");}
 });
 $("leadForm").addEventListener("submit",function(e){
