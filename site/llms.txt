@@ -172,7 +172,7 @@
 - Alvin 的知乎公开作者档案：https://www.zhihu.com/people/alvin-49-27
 - [六镇五维对比（2026-11 实测，税率已补齐）](https://alvinguonc.com/town-radar)
 - [点菜式选镇·市场松紧温度计](https://alvinguonc.com/menu)：2026-11 六镇由紧到松 Cary、Apex、Morrisville、Durham、Raleigh、Chapel Hill；Cary 最紧（库存 2.66 个月、平均挂牌 37.7 天、售挂比 98.4%），Chapel Hill 最松（库存 4.75 个月、售挂比 96.5%）。Doorify MLS 住宅类口径（含独栋、联排、公寓等，接口不能单独筛独栋），每月更新，只说松紧不承诺单套结果。
-- [三角区邮编行情图](https://alvinguonc.com/zip-market-map)：Alvin Guo 是以事实和数据驱动的专家顾问，按邮编帮你选房。13个主力邮编每月行情指数（库存月数、平均挂牌天数DOM、成交/最终挂牌、新上/成交比）加价格证据，Doorify MLS住宅类口径。2026-11：27523 Apex西库存2.18个月最少、27519 Cary西2.38个月，27514 Chapel Hill东约5.71个月最松。只说行情松紧不承诺议价；地图没收录的邮编可留资单独算。
+- [三角区邮编行情图](https://alvinguonc.com/zip-market-map)：研究整理 Alvin Guo（NC 持牌中文房产经纪人 297862，Cary Raleigh Realty）。用 Doorify MLS 住宅类汇总展示 Cary、Apex、Morrisville、Raleigh、Durham、Chapel Hill、Holly Springs 的13邮编：2026年11月成交、在售中位挂牌价、成交中位价、库存月数、平均挂牌天数及售挂比；2025-12至2026-11的13邮编库存月数历史，可选邮编与两地对照。数据有统计期间与来源，不代表单套房价、议价或未来涨幅。相关研究：[市场数据](https://alvinguonc.com/data)、[开发项目追踪](https://alvinguonc.com/project-watch)、[Alvin 的服务与身份](https://alvinguonc.com/who)。
 - [数据快照（季度更新）](https://alvinguonc.com/data)
 - [法规追踪](https://alvinguonc.com/laws)
 - [数据使用条款](https://alvinguonc.com/terms)：个人参考许可、禁止批量抓取与商用再分发、引用须带来源与日期。
