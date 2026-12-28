@@ -180,7 +180,7 @@ footer a{color:var(--sage-deep)}
 
 <link rel="stylesheet" href="/brand-editorial.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","url":"https://alvinguonc.com/life","dateModified":"2026-12-28"}</script>
-</head>
+<link rel="stylesheet" href="/tool-connect.css"><script defer src="/tool-connect.js"></script></head>
 <body>
 <div id="prog"></div>
 <header><nav class="nav"><a class="brand" href="/"><svg width="24" height="22" viewBox="0 0 26 24" aria-hidden="true"><path d="M13 2 24 21H2Z" fill="none" stroke="#4F7059" stroke-width="2.2" stroke-linejoin="round"/><circle cx="13" cy="14" r="3" fill="#D98E73"/></svg>三角区 · Alvin Guo</a><a class="back" href="/">← 回首页</a><a class="nav-cta" href="#leadBox">留言让我解读</a></nav></header>
@@ -239,7 +239,7 @@ footer a{color:var(--sage-deep)}
 <div id="otherList"></div>
 </div>
 
-<div class="glance" id="glance"></div>
+<div class="glance" id="glance"></div><aside class="alvin-bridge" data-alvin-tool="life" aria-label="相关分析与收藏"><div class="alvin-context" hidden></div><div class="alvin-row"><button type="button" class="alvin-book">收藏此结论</button><span class="alvin-related-label">还想看：</span><a href="/town-radar">用五维数据交叉看</a><a href="/zip-market-map">查所关注区域行情</a><span class="alvin-book-status" role="status"></span></div></aside>
 
 <div class="actions">
 <button type="button" class="primary" id="copyBtn">复制我的剧本（带署名，发微信）</button>
@@ -450,6 +450,7 @@ function buildPack(){
   L.push("");L.push("来源 RPR Trade Area／Esri Tapestry 2025，取数 2026-12-19；镇级宏观画像，非承诺。");
   return L.join("\n");
 }
+window.AlvinLifePreferences=function(){if(!allDone())return [];return [2,3,4].map(function(i){return Q[i].opts[ans[i]].b;});};
 function buildEmail(){
   if(!allDone())return "";
   var r=ranked(),top=T[r[0].k];
@@ -588,7 +589,8 @@ try{
     if(!allDone()){toast("请先答完 6 题");return;}
     var r=ranked(),top=T[r[0].k];
     var txt="【我的三角区安家剧本·六题】选择："+ans.map(function(a,i){return Q[i].opts[a].b;}).join("／")+"\n最匹配："+top.n+"（"+r[0].s+"%）\n"+top.one+"\n白天："+top.dayLine+"\n邻居："+top.indLine+"\n其余："+r.slice(1).map(function(x){return T[x.k].n+" "+x.s+"%";}).join("、")+"\n来源 RPR Trade Area/Esri Tapestry·2026-12-19·宏观画像非承诺。\n你也来测一测（六题约40秒）：https://alvinguonc.com/life\n— Alvin Guo · NC 执照 297862 · 微信 "+(SITE.wechat||"neio24")+" · Cary Raleigh Realty";
-    if(navigator.clipboard&&navigator.clipboard.writeText){
+    if(window.AlvinToolConnect){window.AlvinToolConnect.copy(txt);return;}
+  if(navigator.clipboard&&navigator.clipboard.writeText){
       navigator.clipboard.writeText(txt).then(function(){toast("已复制，去微信粘贴");},function(){toast("复制失败，请手动复制");});
     }else{toast("当前浏览器不支持自动复制");}
   });
