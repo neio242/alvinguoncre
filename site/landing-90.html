@@ -181,7 +181,7 @@ footer{background:var(--forest-900);color:var(--on-dark-soft);padding:34px 0 28p
 
 <link rel="stylesheet" href="/brand-editorial.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","url":"https://alvinguonc.com/landing-90","dateModified":"2026-12-28"}</script>
-</head>
+<link rel="stylesheet" href="/tool-connect.css"><script defer src="/tool-connect.js"></script></head>
 <body>
 <div id="prog"></div>
 <header>
@@ -233,7 +233,7 @@ footer{background:var(--forest-900);color:var(--on-dark-soft);padding:34px 0 28p
 <div class="body">
   <div class="wrap">
 
-    <div class="tracknote" id="tracknote"></div>
+    <div class="tracknote" id="tracknote"></div><aside class="alvin-bridge" data-alvin-tool="landing" aria-label="相关分析与收藏"><div class="alvin-context" hidden></div><div class="alvin-row"><button type="button" class="alvin-book">收藏此结论</button><span class="alvin-related-label">还想看：</span><a href="/tools/relocation-check">核算落地资金</a><span class="alvin-book-status" role="status"></span></div></aside>
 
     <div class="static">
       <h2>静态版清单：不填日期也能读（逐项标法定/建议）</h2>
@@ -468,6 +468,7 @@ function render(){
   $("days").textContent=!S.car?"不适用":!earliest?"—":remaining>0?"还有 "+remaining+" 天":remaining===0?"今天":"请尽快核实";
   pack();
 }
+window.AlvinLandingSnapshot=function(){pack();return document.getElementById('leadPack').value};
 function pack(){
   var a=anchors(),tr=$("track").value;
   var trTxt={rent:"先租落地",contract:"在买·已签合同",closed:"已过户入住"}[tr];
@@ -525,6 +526,7 @@ $("reset").addEventListener("click",function(){
 });
 $("copy").addEventListener("click",function(){
   var txt=pack();
+  if(window.AlvinToolConnect){window.AlvinToolConnect.copy(txt);return;}
   if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(function(){toast("已复制，去微信粘贴");},function(){toast("复制失败，请手动选择");});}
   else{toast("此浏览器不支持自动复制");}
 });
