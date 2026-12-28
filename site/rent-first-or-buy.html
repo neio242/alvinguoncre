@@ -254,7 +254,7 @@ footer{background:var(--forest-900);color:var(--on-dark-soft);padding:34px 0 28p
 
 <link rel="stylesheet" href="/brand-editorial.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","url":"https://alvinguonc.com/rent-first-or-buy","dateModified":"2026-12-28"}</script>
-</head>
+<link rel="stylesheet" href="/tool-connect.css"><script defer src="/tool-connect.js"></script></head>
 <body>
 <div id="prog"></div>
 <header>
@@ -305,7 +305,7 @@ footer{background:var(--forest-900);color:var(--on-dark-soft);padding:34px 0 28p
         <button class="btn" id="copy" type="button">复制我的结论</button>
         <a class="edit" href="#deck">改答案 ↑</a>
       </div>
-      <div class="next" id="next"></div>
+      <aside class="alvin-bridge" data-alvin-tool="rent" aria-label="相关分析与收藏"><div class="alvin-context" hidden></div><div class="alvin-row"><button type="button" class="alvin-book">收藏此结论</button><span class="alvin-related-label">还想看：</span><a href="/landing-90">按搬家时间安排计划</a><span class="alvin-book-status" role="status"></span></div></aside><div class="next" id="next"></div>
     </div>
 
     <div class="chartcard" id="chartcard" tabindex="-1">
@@ -732,6 +732,7 @@ $("reset").addEventListener("click",function(){
 $("copy").addEventListener("click",function(){
   if(!LAST)return;
   var txt=packCopy(LAST.v,LAST.s,LAST.rY,LAST.bY);
+  if(window.AlvinToolConnect){window.AlvinToolConnect.copy(txt);return;}
   if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(function(){toast("已复制，去微信粘贴");},function(){toast("复制失败，请手动选择");});}
   else{toast("此浏览器不支持自动复制");}
 });
