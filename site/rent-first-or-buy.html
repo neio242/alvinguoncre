@@ -201,6 +201,7 @@ details.qa>div a{color:var(--forest-600);font-weight:700}
 .srcs{background:var(--inset);border-radius:14px;padding:16px 18px;font-size:.8rem;line-height:1.95;color:var(--soft);margin:22px 0 0}
 .srcs b{color:var(--forest-900)}
 .srcs a{color:var(--forest-600);font-weight:700}
+#calcDisclaimer{margin-top:18px;padding:12px 16px;border-left:3px solid var(--amber);border-radius:0 8px 8px 0;background:#FAF3DF;color:#193D32;font-size:.94rem;line-height:1.75;text-wrap:balance}
 footer{background:var(--forest-900);color:var(--on-dark-soft);padding:34px 0 28px;font-size:.8rem}
 .vrow{display:flex;gap:8px;flex-wrap:wrap;padding-bottom:14px;border-bottom:1px solid rgba(245,243,233,.14)}
 .vrow a,.vrow span{display:inline-flex;align-items:center;gap:6px;border:1px solid rgba(245,243,233,.2);border-radius:999px;padding:5px 12px;font-size:.76rem;font-weight:700;color:var(--on-dark);text-decoration:none}
@@ -451,6 +452,7 @@ footer{background:var(--forest-900);color:var(--on-dark-soft);padding:34px 0 28p
       <br><b>更新记录</b> · 2026-12-22 修正本金重复扣除。2026-12-27 租买默认各算四年，房价涨幅和贷款利率改用同期十年历史参考。
       <br><b>执业实体核验：</b><a href="https://www.ncrec.gov/" rel="noopener">NC 执照 297862</a> · <a href="https://caryraleighrealty.com/agent/alvin-guo" rel="noopener">Cary Raleigh Realty 官方档案</a> · <a href="https://www.zillow.com/profile/alvin%20ncre" rel="noopener">Zillow 客户评价</a>
     </div>
+    <p id="calcDisclaimer" role="note"><strong>仅供模拟参考，不构成投资建议或收益承诺。</strong>历史表现不代表未来。</p>
   </div>
 </div>
 
@@ -641,7 +643,7 @@ function packCopy(v,s,rY,bY){
   L.push("住 "+v.Y+" 年：租总代价 "+money(rY)+"；买净总代价 "+money(bY)+"；差 "+money(Math.abs(rY-bY))+"（"+(bY<=rY?"买更省":"租更省")+"）。");
   L.push("输入：房价 "+money(v.P)+"、首付 "+Math.round(v.dn*100)+"%、30 年固定利率 "+(+$("rate").value)+"%、月租 "+money(v.R)+"、租金年涨 "+(v.re*100).toFixed(1)+"%、房价年涨 "+(v.g*100).toFixed(2)+"%、月持有 "+money(v.O)+"。");
   L.push("");L.push("本金不单独扣（月供与还清余额两边抵消）；首付机会成本未计入；涨幅为假设非预测。");
-  return L.join("\n")+"\n— Alvin Guo · NC 执照 297862 · alvinguonc.com/rent-first-or-buy";
+  return L.join("\n")+"\n— Alvin Guo · NC 执照 297862 · alvinguonc.com/rent-first-or-buy\n\n"+$("calcDisclaimer").textContent;
 }
 function verdict(v,s){
   var n=Object.keys(A).length,bl=blockers(),gd=goods(),hr=holdRange();

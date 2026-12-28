@@ -153,6 +153,7 @@ details.qa>div a{color:var(--pine-700);font-weight:700}
 .crow .v{font-weight:600}
 .cp{border:1px solid var(--pine-500);background:rgba(56,116,88,.12);color:var(--pine-700);border-radius:999px;padding:3px 12px;font-size:.74rem;cursor:pointer;font-family:var(--sans);margin-left:6px}
 .cp:hover{background:rgba(56,116,88,.22)}
+#calcDisclaimer{margin-top:18px;padding:12px 16px;border-left:3px solid var(--amber);border-radius:0 8px 8px 0;background:#FAF3DF;color:#193D32;font-size:.94rem;line-height:1.75;text-wrap:balance}
 footer{background:var(--pine-950);color:#9FB4A8;padding:34px 0 44px;font-size:.82rem}
 footer a{color:var(--amber)}
 #toast{position:fixed;left:50%;bottom:30px;transform:translate(-50%,20px);z-index:1300;background:var(--pine-900);color:var(--paper);border:1px solid var(--amber);border-radius:12px;padding:12px 22px;font-size:.9rem;opacity:0;pointer-events:none;transition:opacity .3s,transform .3s}
@@ -353,6 +354,7 @@ footer a{color:var(--amber)}
       <div class="crow"><span class="k">邮箱</span><span class="v">alvin.ncre@gmail.com <button class="cp" type="button" data-cp="alvin.ncre@gmail.com">复制</button></span></div>
       <div class="crow"><span class="k">承诺</span><span class="v">不转手 · 本人跟到底 · 工作时间微信 6 小时内回</span></div>
     </div>
+    <p id="calcDisclaimer" role="note"><strong>仅供模拟参考，不构成投资建议或收益承诺。</strong>历史表现不代表未来。</p>
   </div>
 </main>
 
@@ -617,7 +619,7 @@ $("copyBtn").addEventListener("click",function(){
   var txt="【三角区出租房测算】房价 "+money(L.inp.price)+"，首付 "+L.inp.down+"%，15 年利率 "+L.inp.rate15+"%，30 年利率 "+L.inp.rate+"%，月租 "+money(L.inp.rent)+"，假设房价年涨幅 "+L.inp.grow+"%。\n"
     +"15年：月供 "+money(L.t15.pmt)+"，月现金流 "+money(L.t15.mcf)+"，CoC "+pct(L.t15.coc)+"；持有"+L.N+"年总利润 "+money(L.h15.profit)+"，年化IRR "+irrLabel(L.h15)+"。"+irrDetail(L.t15,L.h15)+"\n"
     +"30年：月供 "+money(L.t30.pmt)+"，月现金流 "+money(L.t30.mcf)+"，CoC "+pct(L.t30.coc)+"；持有"+L.N+"年总利润 "+money(L.h30.profit)+"，年化IRR "+irrLabel(L.h30)+"。"+irrDetail(L.t30,L.h30)+"\n"
-    +summary+"\n租金和开销按固定值算，房价涨幅是试算假设。费用以实际报价为准。— Alvin Guo · NC 执照 297862 · Cary Raleigh Realty · 微信 neio24 · 919-904-3912";
+    +summary+"\n租金和开销按固定值算，房价涨幅是试算假设。费用以实际报价为准。— Alvin Guo · NC 执照 297862 · Cary Raleigh Realty · 微信 neio24 · 919-904-3912\n\n"+$("calcDisclaimer").textContent;
   if(navigator.clipboard && navigator.clipboard.writeText){
     navigator.clipboard.writeText(txt).then(function(){showToast("已复制，去微信粘贴");},function(){showToast("复制失败，请手动选择");});
   } else { showToast("浏览器不支持，请截图"); }
