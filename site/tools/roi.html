@@ -192,7 +192,7 @@ footer a{color:var(--amber)}
 </style>
 
 <link rel="stylesheet" href="/brand-editorial.css">
-</head>
+<link rel="stylesheet" href="/tool-connect.css"><script defer src="/tool-connect.js"></script></head>
 <body>
 <header>
   <nav class="nav" aria-label="主导航">
@@ -343,7 +343,7 @@ footer a{color:var(--amber)}
         <tbody id="termRows"></tbody>
       </table>
       </details>
-      <div style="display:flex;gap:12px;flex-wrap:wrap;margin:14px 0 8px">
+      <aside class="alvin-bridge" data-alvin-tool="roi" aria-label="相关分析与收藏"><div class="alvin-context" hidden></div><div class="alvin-row"><button type="button" class="alvin-book">收藏此结论</button><span class="alvin-related-label">还想看：</span><a href="/moving-cost-600k">核对持有成本</a><a href="/zip-market-map">查区域成交行情</a><span class="alvin-book-status" role="status"></span></div></aside><div style="display:flex;gap:12px;flex-wrap:wrap;margin:14px 0 8px">
         <button class="btn pine" id="copyBtn">复制结果发微信</button>
         <a class="btn line" href="mailto:alvin.ncre@gmail.com?subject=%E5%9B%9E%E6%8A%A5%E7%8E%87%E6%B5%8B%E7%AE%97%E5%92%A8%E8%AF%A2">拿真实报价单复核 →</a>
       </div>
@@ -665,6 +665,7 @@ $("copyBtn").addEventListener("click",function(){
     +"15年：月供 "+money(L.t15.pmt)+"，月现金流 "+money(L.t15.mcf)+"，CoC "+pct(L.t15.coc)+"；持有"+L.N+"年总利润 "+money(L.h15.profit)+"，年化IRR "+irrLabel(L.h15)+"。"+irrDetail(L.t15,L.h15)+"\n"
     +"30年：月供 "+money(L.t30.pmt)+"，月现金流 "+money(L.t30.mcf)+"，CoC "+pct(L.t30.coc)+"；持有"+L.N+"年总利润 "+money(L.h30.profit)+"，年化IRR "+irrLabel(L.h30)+"。"+irrDetail(L.t30,L.h30)+"\n"
     +summary+"\n租金和开销按固定值算，房价涨幅是试算假设。费用以实际报价为准。— Alvin Guo · NC 执照 297862 · Cary Raleigh Realty · 微信 neio24 · 919-904-3912\n\n"+$("calcDisclaimer").textContent;
+  if(window.AlvinToolConnect){window.AlvinToolConnect.copy(txt);return;}
   if(navigator.clipboard && navigator.clipboard.writeText){
     navigator.clipboard.writeText(txt).then(function(){showToast("已复制，去微信粘贴");},function(){showToast("复制失败，请手动选择");});
   } else { showToast("浏览器不支持，请截图"); }
