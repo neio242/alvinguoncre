@@ -180,7 +180,7 @@ footer a{color:var(--sage-deep)}
 
 <link rel="stylesheet" href="/brand-editorial.css?v=20261229a">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","url":"https://alvinguonc.com/life","dateModified":"2026-12-28"}</script>
-<link rel="stylesheet" href="/tool-connect.css?v=20261229a"><script defer src="/tool-connect.js?v=20261229a"></script></head>
+<link rel="stylesheet" href="/tool-connect.css?v=20261229b"><script defer src="/tool-connect.js?v=20261229b"></script></head>
 <body>
 <div id="prog"></div>
 <header><nav class="nav"><a class="brand" href="/" aria-label="三角区 · Alvin Guo 首页"><svg width="24" height="22" viewBox="0 0 26 24" aria-hidden="true"><path d="M13 2 24 21H2Z" fill="none" stroke="#4F7059" stroke-width="2.2" stroke-linejoin="round"/><circle cx="13" cy="14" r="3" fill="#D98E73"/></svg><span><span class="area-prefix">三角区 · </span>Alvin Guo</span></a><a class="back" href="/">← 回首页</a><a class="nav-cta" href="#leadBox">留言让我解读</a></nav></header>
@@ -263,13 +263,13 @@ footer a{color:var(--sage-deep)}
 <button class="lsend" type="submit" id="leadSend">发给我 →</button>
 <span class="lmsg" id="leadMsg" role="status" aria-live="polite">已带上你刚才的六个选择，填个联系方式就能发。</span>
 </div>
-<p class="lnote">提交即表示你同意我用你留的方式联系你一次。表单由 Formspree 传输，我不会把你加进任何群发名单。工作时间微信 6 小时内回。</p>
+<p class="lnote">提交即表示你同意我用你留的方式联系你一次。不会把你加进群发名单。网站保存咨询 30 天，邮件通知由 Formspree 转交。<a href="/terms#inquiry" target="_blank" rel="noopener">隐私说明</a> 工作时间微信 6 小时内回。</p>
 </form>
-<div class="lok" id="leadOk" style="display:none">网页表单已提交，暂时无法确认邮件送达。<small>急事可直接微信 neio24 或短信 919-904-3912。工作时间微信 6 小时内回。</small></div>
+<div class="lok" id="leadOk" style="display:none"><span id="leadReceipt">提交状态暂未确认。</span><small>急事可直接微信 neio24 或短信 919-904-3912。工作时间微信 6 小时内回。</small></div>
 <div class="lfallback" id="leadFallback" style="display:none">
-<p id="fbReason">自动提交没走通。别丢这份结果——点下面任一个，照样能发到我手上。</p>
+<p id="fbReason">未能确认提交。可重试或复制结果后联系我。</p>
 <div class="fbbtns">
-<button type="button" id="fbNative">改用直接提交（最稳）</button>
+
 <button type="button" id="fbCopy">复制全部内容</button>
 <a id="fbMail" href="#">用邮件客户端直发</a>
 <button type="button" id="fbRetry">再试一次</button>
@@ -505,20 +505,10 @@ function showFail(reason){
   var b=el("leadSend"),m=el("leadMsg"),fb=el("leadFallback");
   b.disabled=false;b.textContent="再试一次 →";
   m.className="lmsg err";m.textContent="自动提交没成功（"+reason+"）";
-  el("fbReason").textContent="自动提交没走通："+reason+"。点「改用直接提交」最稳；或复制内容发我微信，线索不会丢。";
+  el("fbReason").textContent="自动提交没走通："+reason+"。可以稍后重试，或复制内容发我微信 neio24。";
   el("fbMail").setAttribute("href","mailto:alvin.ncre@gmail.com?subject="+encodeURIComponent(el("leadSubject").value)+"&body="+encodeURIComponent(fullText()));
   fb.style.display="block";
   fb.scrollIntoView({behavior:"smooth",block:"center"});
-}
-function nativeSubmit(){
-  if(!allDone()){toast("请先答完 6 题");return;}
-  if(!el("leadContact").value.trim()){el("leadContact").focus();toast("先留个联系方式");return;}
-  el("leadPack").value=buildEmail();
-  var nx=document.createElement("input");
-  nx.type="hidden";nx.name="_next";nx.value="https://alvinguonc.com/life?sent=1";
-  el("leadForm").appendChild(nx);
-  diag("改用原生 POST 提交，提交后自动跳回本页");
-  el("leadForm").submit();
 }
 function submitLead(){
   var b=el("leadSend"),m=el("leadMsg");
@@ -531,7 +521,7 @@ function submitLead(){
   el("diag").textContent="";
   b.disabled=true;b.textContent="发送中…";
   m.className="lmsg";m.textContent="正在发送…";
-  diag("POST 表单 → Formspree");
+  diag("提交网页咨询");
   ;(window.AlvinToolConnect?.submitForm(el("leadForm"))||Promise.reject(new Error("请刷新后重试，或直接微信联系 neio24。")))
   .then(function(r){
     diag("HTTP "+r.status);
@@ -577,7 +567,7 @@ try{
   if(el("dataToggle"))el("dataToggle").addEventListener("click",function(){var hide=document.body.classList.toggle("hide-data");this.textContent=hide?"故事+数据":"只看故事";});
   if(el("leadNote"))el("leadNote").addEventListener("input",function(){if(allDone())el("leadPack").value=buildEmail();});
   if(el("leadForm"))el("leadForm").addEventListener("submit",function(e){e.preventDefault();submitLead();});
-  if(el("fbNative"))el("fbNative").addEventListener("click",nativeSubmit);
+
   if(el("fbRetry"))el("fbRetry").addEventListener("click",submitLead);
   if(el("fbCopy"))el("fbCopy").addEventListener("click",function(){
     var txt=fullText();
@@ -605,11 +595,6 @@ try{
   ensureMounted();
   document.addEventListener("DOMContentLoaded",ensureMounted);
   window.addEventListener("load",ensureMounted);
-  if(location.search.indexOf("sent=1")>=0){
-    el("leadBox").style.display="block";
-    el("leadForm").style.display="none";
-    el("leadOk").style.display="block";
-  }
 }catch(err){
   console.error("life quiz init error:",err);
   ensureMounted();

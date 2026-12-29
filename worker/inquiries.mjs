@@ -57,25 +57,17 @@ async function fileInquiry(request, env) {
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
-    if (url.pathname !== path && url.pathname !== path + '/check') {
+    if (url.pathname !== path) {
       if (url.pathname.startsWith(path + '/')) return reply(404);
       return env.ASSETS ? env.ASSETS.fetch(request) : new Response('Not found', {status:404});
     }
     if (url.search || !origins.has(url.origin)) return reply(404);
-    if (url.pathname.endsWith('/check') && request.method === 'GET') {
-      return new Response(`<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="robots" content="noindex"><title>咨询存储自检</title><body><button>测试临时存储</button><p>只写入固定测试标记，2 分钟后过期。不发送邮件。</p><script>const b=document.querySelector('button');b.onclick=async()=>{b.disabled=true;try{const res=await fetch(location.pathname,{method:'POST',headers:{'Content-Type':'application/json'},body:'{}'});const d=await res.json();document.querySelector('p').textContent=d.verified?'临时标记已写入并成功读回。未发信。':'未验证 '+res.status}finally{b.disabled=false}}</script></body></html>`, { headers:{...headers,'Content-Type':'text/html; charset=utf-8', 'Content-Security-Policy':"default-src 'none'; connect-src 'self'; script-src 'unsafe-inline'; frame-ancestors 'none'" } });
-    }
     if (request.method !== 'POST') return reply(405);
     if (request.headers.get('Origin') !== url.origin) return reply(403);
     if (request.headers.get('Content-Type')?.split(';')[0].trim().toLowerCase() !== 'application/json') return reply(415);
     try {
       const rate = await env.INQUIRY_RATE.limit({ key: request.headers.get('CF-Connecting-IP') || 'unknown' });
       if (!rate.success) return reply(429);
-      if (url.pathname.endsWith('/check')) {
-        const marker = 'KV-check-' + crypto.randomUUID();
-        await env.ALVIN_INBOX.put(marker,'ok',{expirationTtl:120});
-        return Response.json({verified:await env.ALVIN_INBOX.get(marker) === 'ok'}, {headers});
-      }
       return await fileInquiry(request, env);
     } catch {
       return reply(503);
