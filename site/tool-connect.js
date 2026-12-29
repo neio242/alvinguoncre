@@ -160,7 +160,7 @@ const interests=()=>[...new Set(selected().sort((a,b)=>Number(!!b.focus)-Number(
 function summaryText(){
   const list=selected(), questions=interests();
   const focus=questions.includes(priority)?priority:questions[0]||"核对所选记录和下一步安排";
-  const out=["想先请 Alvin 帮忙看这一项\n"+focus+"。"];
+  const out=["想先核实的事\n"+focus+"。"];
   const budgets=new Set(list.filter(e=>e.budget&&!e.example).map(e=>e.budget));
   if(budgets.size>1)out.push("各镇试算的预算不同，请分开看。");
   const source=[];
@@ -363,15 +363,15 @@ function propose(to){
     return {fields:{...buyInputs,schoolYears:term("years"),rent:term("rent"),rentGrow:term("resc"),carryOverride:term("carry")},desc:terms+"在校 "+val("years")+" 年，月租 "+inputMoney("rent")+"，年涨 "+val("resc")+"%，月持有 $"+val("carry")+"。暂用这笔月账代替税险、HOA 和维护分项。"};
   }
   if(to==="roi"&&(fromFour||fromRent)){
-    if(fromRent)return {fields:buyInputs,desc:terms+"自住月租不当作出租报价，租金与开销请单独核实。"};
+    if(fromRent)return {fields:buyInputs,desc:terms+"租金和开销请单独核实，下一页月租先显示示例。"};
     if($("carryBasis")&&!$("carryBasis").hidden)return {fields:{...buyInputs,rent:term("subRent")},desc:"新买入对照。"+terms+"出租月租 "+inputMoney("subRent")+"。税险与维护原来是合计，请在投资页重新拆分核对。"};
     const rent=term("subRent"),vac=term("vac")/12*100, maint=rent>0?p*term("maint")/(rent*12):Infinity;
-    const fields={...buyInputs,rent,taxrate:term("taxRate"),hoa:term("hoa"),ins:term("ins"),vac:+vac.toFixed(5),mgmt:0};
-    if(maint<=30)fields.maint=+maint.toFixed(6);
+    const fields={...buyInputs,rent,taxrate:term("taxRate"),hoa:term("hoa"),ins:term("ins"),vac:+vac.toFixed(2),mgmt:0};
+    if(maint<=30)fields.maint=+maint.toFixed(2);
     if(term("extraYears"))fields.hold=term("extraYears");
     return {fields,desc:"另算现在买来出租。毕业后沿用原贷款的结果留在本页。"+terms+
       "出租月租 "+money(rent)+"，每年空置 "+val("vac")+" 个月，年税率 "+val("taxRate")+"%，年险 "+inputMoney("ins")+"，HOA 每月 "+inputMoney("hoa")+"。管理费先按 0。"+
-      (maint<=30?"维护按同一金额折算成租金的 "+maint.toFixed(2)+"%。":"维护比例需另填。")+
+      (maint<=30?"维护折算约占租金的 "+maint.toFixed(2)+"%。":"维护比例需另填。")+
       (fields.hold?"持有 "+fields.hold+" 年。":"持有期另选。")};
   }
   if(to==="menu"&&town)return {fields:{town},desc:"看 "+town+" 的市场和预算，先保留示例预算。"};
