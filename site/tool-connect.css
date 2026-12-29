@@ -3,3 +3,33 @@
 .alvin-bridge *{box-sizing:border-box}.alvin-row{display:flex;flex-wrap:wrap;gap:9px 13px;align-items:center}.alvin-row button,.alvin-row a{font:650 14px/1.4 system-ui;color:#285344;text-decoration:none;border-radius:5px;padding:8px 11px;min-height:43px;display:inline-flex;align-items:center;gap:6px}.alvin-row button{background:#e8d9be;border:1px solid #a3834b;color:#4c3b20;cursor:pointer}.alvin-row button[disabled]{opacity:.48;cursor:default}.alvin-row a{background:#e2e9dc;border:1px solid #a3b59e;text-decoration:underline;text-underline-offset:3px}.alvin-related-label{color:inherit;font-size:13px}.alvin-book-status{font-size:13px;color:inherit}.alvin-row svg,.alvin-tray svg{width:18px;height:18px;stroke:currentColor;fill:none;flex:none}.alvin-context:not([hidden]){border:1px solid #a0b19c;border-radius:5px;background:#e4eadf;color:#18372e;padding:10px 13px;margin:0 0 11px;font:14px/1.6 system-ui}.alvin-context[hidden]{display:none!important}.alvin-context strong{display:block;margin-bottom:4px;color:#285344}.alvin-context p{color:#18372e!important;margin:3px 0!important}.alvin-context small{display:block;color:#536256;font-size:12px;margin-top:4px}
 .alvin-tray{position:fixed;right:17px;bottom:65px;z-index:5000;display:flex;align-items:center;gap:6px;min-height:45px;padding:9px 13px;background:#102d26;color:#dfbd78;border:1px solid #dfbd78;box-shadow:0 4px 18px #102d2629;border-radius:6px;font:700 14px/1.4 system-ui;cursor:pointer}.alvin-dialog{position:fixed;inset:0;margin:auto!important;height:max-content;max-height:88dvh;overflow:auto;width:min(540px,calc(100vw - 26px));max-width:calc(100vw - 26px);border:1px solid #967c49;background:#f1ebe0;color:#102d26;padding:0;border-radius:8px;box-shadow:0 20px 60px #0c221d66;box-sizing:border-box;font:16px/1.65 system-ui;text-align:left}.alvin-dialog::backdrop{background:#102d26ad}.alvin-dialog *{box-sizing:border-box}.alvin-dhead{position:sticky;top:0;background:#f1ebe0;z-index:1;padding:16px 19px;display:flex;gap:10px;align-items:flex-start;justify-content:space-between;border-bottom:1px solid #cfc4ae}.alvin-dhead h2{font:700 23px/1.35 Georgia,"Songti SC",serif;color:#102d26;margin:0!important;padding:0!important;position:static}.alvin-dhead button{border:1px solid #a8a08e;background:transparent;color:#102d26;padding:8px 12px;font:600 14px system-ui;border-radius:5px;cursor:pointer;white-space:nowrap}.alvin-dbody{padding:17px 19px}.alvin-dbody p{margin:0 0 12px;color:#525f53;font:15px/1.6 system-ui}.alvin-entry{display:grid;grid-template-columns:1fr auto;gap:10px;border-bottom:1px solid #cfc4ae;padding:12px 0}.alvin-entry b{font-size:15px;color:#102d26}.alvin-entry p{font-size:14px;margin:5px 0}.alvin-entry small{color:#525f53;font-size:12px;display:block}.alvin-entry button,.alvin-small{border:0;background:none;color:#79572f;text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:6px 0;font:600 13px/1.5 system-ui}.alvin-primary{display:block;width:100%;min-height:45px;padding:10px 14px;margin:12px 0 6px;border:1px solid #102d26;border-radius:5px;background:#102d26;color:#f1ebe0;font:700 15px/1.4 system-ui;cursor:pointer;text-align:center;text-decoration:none}.alvin-primary[disabled]{opacity:.5;cursor:default}.alvin-dbody input:not([type=checkbox]),.alvin-dbody textarea{display:block;width:100%;padding:11px;border:1px solid #bcb09a;border-radius:5px;background:#faf5e9;color:#102d26;font:16px/1.5 system-ui;min-height:44px}.alvin-dbody textarea{min-height:82px;resize:vertical}.alvin-dbody label{font:650 14px/1.4 system-ui;display:block;margin:10px 0 5px}.alvin-dbody .alvin-note{color:#6b5a42;font-size:12px}.alvin-summary{background:#faf5e9;border:1px solid #cfc4ae;color:#102d26;border-radius:5px;padding:13px;white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.6 system-ui;margin:12px 0}.alvin-dbody .alvin-copyarea{height:200px;min-height:100px;white-space:pre-wrap;font-size:15px}.alvin-tray:focus-visible,.alvin-row button:focus-visible,.alvin-dialog button:focus-visible{outline:3px solid #b98a38;outline-offset:3px}@media(max-width:650px){.alvin-tray{right:11px;bottom:65px;padding:8px 10px;font-size:13px}.alvin-row{gap:7px}.alvin-row button,.alvin-row a{font-size:13px;padding:8px 10px}.alvin-dbody{padding:16px}.alvin-dhead{padding:14px 16px}.alvin-context:not([hidden]){padding:10px}}
 .alvin-tray[hidden]{display:none!important}
+
+.alvin-entry label{margin:0;display:flex;align-items:flex-start;gap:8px;color:#102d26;cursor:pointer}
+.alvin-entry>div{min-width:0;overflow-wrap:anywhere}
+.alvin-entry input[type=checkbox]{width:18px;height:18px;flex:none;accent-color:#285344;margin:2px 0}
+.alvin-entry button{min-height:44px;align-self:start}
+.alvin-dbody select{width:100%;font:16px/1.4 system-ui;color:#102d26;background:#faf5e9;padding:10px 7px;border:1px solid #bcb09a;border-radius:6px}
+.alvin-dbody .alvin-alert{border-left:3px solid #ab4c2b;padding:8px 12px;color:#753817;background:#fff8f1}
+.alvin-dialog .alvin-primary{font-size:16px}
+.alvin-dialog .alvin-dbody p{overflow-wrap:anywhere}
+.alvin-dialog .alvin-entry p{white-space:pre-line}
+.alvin-entry label input{margin-right:6px}
+.alvin-dbody .alvin-small{min-height:42px}
+.alvin-dialog[open]{overscroll-behavior:contain}
+.alvin-dialog .alvin-entry button,.alvin-dialog button.alvin-small{white-space:normal}
+.alvin-dialog .alvin-entry button{white-space:nowrap}
+.alvin-dialog .alvin-primary{white-space:normal}
+#carryBasis[hidden],.ig .f[hidden]{display:none!important}
+.alvin-carried{overflow-wrap:anywhere}
+#monthlyCalc,#chartcard,#quiz,#inputs,#deck,#calc{scroll-margin-top:85px}
+.alvin-dialog [hidden]{display:none!important}
+.alvin-bridge button.alvin-book:disabled[data-label="已收藏"]{opacity:1;background:#e2e9dc;color:#285344;border-color:#a3b59e}
+.alvin-bridge .alvin-book-status{max-width:100%;line-height:1.55}
+.alvin-bridge .alvin-book-status:empty{display:none}
+.alvin-tray{bottom:calc(66px + env(safe-area-inset-bottom))}
+.alvin-dialog .alvin-summary{font-size:15px}
+#renterFields[hidden],#renterOut[hidden]{display:none!important}
+.alvin-note-inline{font:inherit;color:inherit;line-height:1.6;margin:10px 0}
+.alvin-carried{margin:10px 0;padding:11px 14px;font:500 15px/1.6 system-ui;color:#204535;background:#eaf0e3;border-left:3px solid #9b7944;border-radius:4px}
+.alvin-carried button{padding:5px 7px;margin-left:8px;font:inherit;color:inherit;background:transparent;border:0;text-decoration:underline;cursor:pointer}
+input[aria-invalid=true]{outline:2px solid #ae4b2b;outline-offset:1px}

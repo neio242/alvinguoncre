@@ -180,8 +180,8 @@ footer{background:var(--forest-900);color:var(--on-dark-soft);padding:34px 0 28p
 </style>
 
 <link rel="stylesheet" href="/brand-editorial.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","url":"https://alvinguonc.com/landing-90","dateModified":"2026-12-28"}</script>
-<link rel="stylesheet" href="/tool-connect.css"><script defer src="/tool-connect.js"></script></head>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","author":{"@id":"https://alvinguonc.com/who#alvin","name":"Alvin Guo","url":"https://alvinguonc.com/who"},"inLanguage":"zh-CN","url":"https://alvinguonc.com/landing-90","dateModified":"2026-12-28"}</script>
+<link rel="stylesheet" href="/tool-connect.css?v=20261228b"><script defer src="/tool-connect.js?v=20261228b"></script></head>
 <body>
 <div id="prog"></div>
 <header>
@@ -212,7 +212,7 @@ footer{background:var(--forest-900);color:var(--on-dark-soft);padding:34px 0 28p
 <div class="deck" id="deck">
   <div class="deck-in">
     <div class="ctrls">
-      <div class="cf"><label for="track">你的轨道</label><select id="track"><option value="contract" selected>在买 · 已签合同</option><option value="rent">先租落地</option><option value="closed">已过户入住</option></select></div>
+      <div class="cf"><label for="track">你的轨道</label><select id="track"><option value="plan" selected>还在规划，未签合同</option><option value="contract">在买 · 已签合同</option><option value="rent">先租落地</option><option value="closed">已过户入住</option></select></div>
       <div class="cf"><label for="land">落地日期</label><input id="land" type="date"></div>
       <div class="cf" id="cfClose"><label for="close">过户日（按合同填）</label><input id="close" type="date"></div>
       <div class="cf" id="cfMove"><label for="movein">搬进新房日期</label><input id="movein" type="date"></div>
@@ -294,7 +294,7 @@ footer{background:var(--forest-900);color:var(--on-dark-soft);padding:34px 0 28p
 
     <div class="lead">
       <h3>想让我按你的轨道和日期排一遍？留下联系方式（可选）</h3>
-      <p class="ls">不填完全没问题——清单和截止日你都已经拿到了。填了我会<strong>结合你的轨道、过户日、入住日和家庭情况</strong>回你一次：哪几件要提前、哪件可以放。不推销、不群发、不转手。</p>
+      <p class="ls">还没签合同，也可以先按落地日排计划。填了我会<strong>结合你的轨道、过户日、入住日和家庭情况</strong>回你一次：哪几件要提前、哪件可以放。不推销、不群发、不转手。</p>
       <form id="leadForm" action="https://formspree.io/f/xaejpjaw" method="POST" novalidate>
         <input type="hidden" name="_subject" id="leadSubject" value="落地 90 天 · 留资">
         <input type="hidden" name="_replyto" id="leadReply" value="">
@@ -306,7 +306,7 @@ footer{background:var(--forest-900);color:var(--on-dark-soft);padding:34px 0 28p
         <div class="lf"><label for="leadNote">补充说明（可选）</label><textarea id="leadNote" name="补充说明" rows="3" placeholder="例如：过户日定了吗、入住日、有没有车和孩子、就业日期"></textarea></div>
         <label class="sub" for="leadSub"><input id="leadSub" type="checkbox" name="订阅每月更新" value="是"><span><b>另外，我愿意每月收到一次</b>北卡搬迁成本与政策更新。<b>默认不勾</b>；不勾也会正常收到你这次的解读。这是一次联系同意，不是长期订阅。</span></label>
         <div class="lf"><label for="leadPack">随信发给我的精炼摘要（只读，自动生成）</label><textarea id="leadPack" name="精炼摘要" rows="4" readonly></textarea></div>
-        <div class="lbar"><button class="btn solid" type="submit" id="leadSend">发给我 →</button><span class="lmsg" id="leadMsg" role="status" aria-live="polite">填个联系方式就能发；不填也能继续用本页。</span></div>
+        <div class="lbar"><button class="btn solid" type="submit" id="leadSend">只发本页给 Alvin →</button><span class="lmsg" id="leadMsg" role="status" aria-live="polite">填个联系方式就能发；不填也能继续用本页。</span></div>
         <p class="lnote" style="font-size:.75rem;color:var(--soft);margin-top:11px">提交即表示你同意我用你留的方式联系你一次。表单由 Formspree 传输。工作时间微信 6 小时内回。</p>
       </form>
       <div class="lok" id="leadOk" style="display:none">已收到！我会结合你的轨道和日期尽快回你<small>急事可直接微信 neio24 或短信 919-904-3912。</small></div>
@@ -346,11 +346,12 @@ function pad(n){return String(n).padStart(2,"0");}
 function fmt(d){return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());}
 function addDays(d,n){var x=new Date(d.getTime());x.setDate(x.getDate()+n);return x;}
 function parse(v){if(!v)return null;var a=v.split("-");return new Date(+a[0],+a[1]-1,+a[2]);}
+var dateExample=true;
 var S={car:true,kid:true,done:{}};
 var LV=[{n:"优先核对",c:"#C05F3C",s:"按每项标签区分时限和提醒"},{n:"[建议] 会卡住生活／过户",c:"#D99A2B",s:"我的节奏，非法定"},{n:"[建议] 可以往后放",c:"#4E8A6E",s:"我的节奏，非法定"}];
 function anchors(){
   var L=parse($("land").value),C=parse($("close").value),Mi=parse($("movein").value),tr=$("track").value;
-  var P=tr==="rent"?L:Mi;
+  var P=tr==="rent"||tr==="plan"?L:Mi;
   return {L:L,C:C,P:P,tr:tr,R:parse($("residence").value),J:parse($("jobdate").value)};
 }
 function earlier(a,b){return !a?b:(!b||a<b?a:b);}
@@ -387,12 +388,12 @@ function items(){
   var a=anchors(),out=[];
   function push(o){out.push(o);}
   carItems(a,push);
-  if(a.tr==="rent"){
+  if(a.tr==="rent"||a.tr==="plan"){
     var schD=a.L?addDays(a.L,14):null;var schLab="落地 14 天内";
     var ss=parse($("schoolstart").value);
     if(ss){var pre=addDays(ss,-30);if(!schD||pre<schD){schD=pre;schLab="开学前 30 天（可能早于落地）";}}
-    push({id:"sch",lv:1,tag:"[建议]",t:"学区地址核验＋入学联系",p:"用租约地址查对口与容量；有孩子可能搬家前就要联系学校。",d:schD,off:0,lab:schLab,need:"kid",link:["/school-assignment","学区核验页"]});
-    push({id:"util",lv:1,tag:"[建议]",t:"水电网开户＋合规住址证明",p:"租约起始日开通；住址证明是后面换证登记的材料。",d:a.L,off:14,lab:"落地 14 天内"});
+    push({id:"sch",lv:1,tag:"[建议]",t:"学区地址核验＋入学联系",p:"用准备入住的门牌查对口与容量，有孩子可能搬家前就要联系学校。",d:schD,off:0,lab:schLab,need:"kid",link:["/school-assignment","学区核验页"]});
+    push({id:"util",lv:1,tag:"[建议]",t:"水电网开户＋合规住址证明",p:"入住时开通。住址证明是后面换证登记的材料。",d:a.L,off:14,lab:"落地 14 天内"});
     push({id:"addr",lv:1,tag:"[建议]",t:"银行、雇主、保险地址更新",p:"账单地址不一致会让审核和理赔变慢。",d:a.L,off:30,lab:"落地 30 天内"});
     push({id:"med",lv:2,tag:"[建议]",t:"家庭医生／牙医建档",p:"不急，但别等到生病才找。",d:a.L,off:60,lab:"落地 60 天内"});
     push({id:"lib",lv:2,tag:"[建议]",t:"图书馆卡／社区中心",p:"带娃熟悉社区最省钱的一步。",d:a.L,off:90,lab:"落地 90 天内"});
@@ -422,16 +423,16 @@ function tagStyle(tag){
 }
 function noteText(){
   var a=anchors(),tip=carWarning(a);
-  var intro=a.tr==="rent"?"先租落地，学区和水电网按租约地址核实。":
+  var intro=a.tr==="plan"?"还在规划，先按落地日排生活事项。签约后再按合同填过户日和入住日。":a.tr==="rent"?"先租落地，学区和水电网按租约地址核实。":
     a.tr==="contract"?"买房先核学区、保险和水电。尽调与估价看合同截止日。":"已过户，入住后的安排按搬进新房当天算。";
-  if(a.tr!=="rent"&&!a.P)intro+=" 新房入住日没填，相关日期暂留空。";
+  if(a.tr!=="rent"&&a.tr!=="plan"&&!a.P)intro+=" 新房入住日没填，相关日期暂留空。";
   if(a.tr==="contract"&&!a.C)intro+=" 请补上过户日，才能倒排过户前的安排。";
   return (tip?"<b>"+tip+"</b> ":"")+intro;
 }
 function render(){
-  $("tracknote").innerHTML=noteText();
-  $("cfClose").classList.toggle("hide",$("track").value==="rent");
-  $("cfMove").classList.toggle("hide",$("track").value==="rent");
+  $("tracknote").innerHTML=(dateExample?"落地日暂用 30 天后举例，可改。":"")+noteText();
+  $("cfClose").classList.toggle("hide",["rent","plan"].includes($("track").value));
+  $("cfMove").classList.toggle("hide",["rent","plan"].includes($("track").value));
   $("cfSchool").classList.toggle("hide",!S.kid);
   $("cfJob").classList.toggle("hide",!S.car);
   $("cfResidence").classList.toggle("hide",!S.car);
@@ -471,9 +472,9 @@ function render(){
 window.AlvinLandingSnapshot=function(){pack();return document.getElementById('leadPack').value};
 function pack(){
   var a=anchors(),tr=$("track").value;
-  var trTxt={rent:"先租落地",contract:"在买·已签合同",closed:"已过户入住"}[tr];
+  var trTxt={plan:"尚在规划",rent:"先租落地",contract:"在买·已签合同",closed:"已过户入住"}[tr];
   var L=["【落地北卡 90 天 · 我的清单】"];
-  L.push("轨道："+trTxt+"｜落地日："+(a.L?fmt(a.L):"未填")+(a.C&&tr!=="rent"?"｜过户日："+fmt(a.C):"")+(tr!=="rent"?"｜入住日："+(a.P?fmt(a.P):"未填"):"")+"｜开学日："+($("schoolstart").value||"未填")+"｜有车："+(S.car?"是":"否")+(S.car?"｜永久居住日："+($("residence").value||"未填")+"｜接受工作日："+($("jobdate").value||"未填"):"")+"｜孩子入学："+(S.kid?"是":"否"));
+  L.push("轨道："+trTxt+"｜落地日："+(a.L?fmt(a.L)+(dateExample?"（示例）":""):"未填")+(a.C&&tr!=="rent"&&tr!=="plan"?"｜过户日："+fmt(a.C):"")+(tr!=="rent"&&tr!=="plan"?"｜入住日："+(a.P?fmt(a.P):"未填"):"")+(S.kid?"｜开学日："+($("schoolstart").value||"未填"):"")+"｜有车："+(S.car?"是":"否")+(S.car?"｜永久居住日："+($("residence").value||"未填")+"｜接受工作日："+($("jobdate").value||"未填"):"")+"｜孩子入学："+(S.kid?"是":"否"));
   L.push("");
   var list=items();
   for(var lv=0;lv<3;lv++){
@@ -496,18 +497,27 @@ function pack(){
   return L.join("\n");
 }
 function packEmail(a,trTxt,list){
-  var urgent=list.filter(function(it){return it.lv===0&&!S.done[it.id];}).sort(function(a,b){
+  var urgent=list.filter(function(it){return !S.done[it.id];}).sort(function(a,b){
     function when(x){return x.id==="dd"?-Infinity:x.d?addDays(x.d,x.off).getTime():Infinity;}
-    return when(a)-when(b);
-  }).slice(0,3).map(function(it){return it.t+"（"+dueText(it)+"）";}).join("；");
-  return ["来源页：落地90天 landing-90","轨道："+trTxt+"｜落地日："+(a.L?fmt(a.L):"未填")+"｜有车："+(S.car?"是":"否")+(S.car?"｜永久居住日："+($("residence").value||"未填")+"｜接受工作日："+($("jobdate").value||"未填"):"")+"｜孩子入学："+(S.kid?"是":"否"),"最急三件："+(urgent||"无"),carWarning(a)].join("\n");
+    return (a.lv===0?0:1)-(b.lv===0?0:1)||when(a)-when(b)||a.lv-b.lv;
+  }).slice(0,3).map(function(it){return it.tag+" "+it.t+"（"+dueText(it)+"）";}).join("；");
+  var dates=["轨道："+trTxt,"落地日："+(a.L?fmt(a.L)+(dateExample?"（示例）":""):"未填")];
+  if(a.tr==="contract"||a.tr==="closed"){
+    dates.push("过户日："+(a.C?fmt(a.C):"未填"),"入住日："+(a.P?fmt(a.P):"未填"));
+  }
+  if(S.kid)dates.push("开学日："+($("schoolstart").value||"待核实"));
+  if(S.car&&a.R)dates.push("永久居住日："+fmt(a.R));
+  if(S.car&&a.J)dates.push("接受工作日："+fmt(a.J));
+  return ["来源页：落地90天 landing-90",dates.join("｜"),"待办提醒："+(urgent||"已勾完当前清单"),carWarning(a)].filter(Boolean).join("\n");
 }
 function initDates(){
   var t=new Date();t.setDate(t.getDate()+30);
-  $("land").value=fmt(t);
-  $("close").value=fmt(addDays(t,45));
-  $("movein").value=fmt(addDays(t,52));
+  dateExample=true;$("land").value=fmt(t);
+  $("close").value="";
+  $("movein").value="";
 }
+$("track").addEventListener("change",function(){S.done={};render();});
+["input","change"].forEach(function(t){$("land").addEventListener(t,function(){dateExample=false;});});
 ["land","close","movein","residence","jobdate","schoolstart","track"].forEach(function(i){$(i).addEventListener("change",render);$(i).addEventListener("input",render);});
 [["tgCar","car"],["tgKid","kid"]].forEach(function(p){
   $(p[0]).addEventListener("click",function(){
@@ -521,7 +531,7 @@ $("reset").addEventListener("click",function(){
   S={car:true,kid:true,done:{}};
   $("tgCar").classList.add("on");$("tgKid").classList.add("on");
   $("tgCar").setAttribute("aria-pressed","true");$("tgKid").setAttribute("aria-pressed","true");
-  $("track").value="contract";$("jobdate").value="";$("residence").value="";$("schoolstart").value="";
+  $("track").value="plan";$("jobdate").value="";$("residence").value="";$("schoolstart").value="";
   initDates();render();
 });
 $("copy").addEventListener("click",function(){

@@ -5,6 +5,8 @@ const tool=panel?.dataset.alvinTool||"home";
 const names={menu:"点菜式选镇",zip:"邮编行情图",cost:"每月养房账",rent:"先租还是买",landing:"落地90天",cash:"落地现金自测",radar:"六镇五维对比",life:"六问安家剧本",roi:"投资回报率",four:"以买代租四年对照"};
 const urls={menu:"/menu",zip:"/zip-market-map",cost:"/moving-cost-600k",rent:"/rent-first-or-buy",landing:"/landing-90",cash:"/tools/relocation-check",radar:"/town-radar",life:"/life",roi:"/tools/roi",four:"/tools/rent-vs-buy"};
 const ZIPS={"Cary":["27513","27511","27519","27518"],"Apex":["27502","27523"],"Morrisville":["27560"],"Raleigh":["27617"],"Durham":["27713","27703"],"Chapel Hill":["27514","27516"]};
+Object.assign(names,{gap:"估价缺口",overlap:"两套房重叠开支",tax:"地税重估",deadline:"尽调截止时间"});
+Object.assign(urls,{gap:"/appraisal-gap",overlap:"/buy-before-sell",tax:"/tax-reassessment",deadline:"/remote-buy"});
 const BOOK='<svg viewBox="0 0 24 24" aria-hidden="true" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3.5h12v17l-6-4-6 4z"/></svg>',key="alvin-tool-collection-v1";
 const $=id=>document.getElementById(id),txt=id=>$(id)?.innerText?.trim()||"",val=id=>$(id)?.value||"",norm=s=>String(s||"").trim(),esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])),money=n=>Number(n).toLocaleString("en-US",{style:"currency",currency:"USD",maximumFractionDigits:0});
 let store=null, mode="本机浏览器", entries=[], draft={email:"",note:""}, sending=false;
@@ -14,51 +16,463 @@ const dlg=document.createElement("dialog");dlg.className="alvin-dialog";dlg.id="
 function renderCount(){tray.hidden=tool==="home"&&!entries.length;tray.innerHTML=BOOK+'<span>我的收藏 · '+entries.length+'</span>'}
 function readLatest(){if(store)try{const a=JSON.parse(store.getItem(key)||"[]");if(Array.isArray(a))entries=a.filter(e=>e&&typeof e.key==="string"&&typeof e.text==="string").slice(0,40)}catch{}renderCount()}
 function persist(){if(store)try{store.setItem(key,JSON.stringify(entries))}catch{store=null;mode="本页暂存"}renderCount()}
-readLatest();window.addEventListener("storage",e=>{if(e.key===key)readLatest()});window.addEventListener("pageshow",readLatest);
-function open(title,body){dlg.innerHTML='<div class="alvin-dhead"><h2>'+esc(title)+'</h2><button type="button" data-ac="close">关闭</button></div><div class="alvin-dbody">'+body+'</div>';if(!dlg.open){if(typeof dlg.showModal==="function")dlg.showModal();else dlg.setAttribute("open","")}}
+readLatest();
+function open(title,body){dlg.innerHTML='<div class="alvin-dhead"><h2>'+esc(title)+'</h2><button type="button" data-ac="close">关闭</button></div><div class="alvin-dbody">'+body+'</div>';dlg.scrollTop=0;if(!dlg.open){if(typeof dlg.showModal==="function")dlg.showModal();else dlg.setAttribute("open","")}}
 const ready=()=>{const b=$("leadSend");return !b||!b.disabled};
 function packLines(){return norm(val("leadPack")).split(/\n+/).filter(s=>s&&!/^来源页：/.test(s))}
 function validPack(){let a=packLines();return ready()&&a.length&&!/还没生成|还没填齐|数字还没填|先出结果|待确认，暂未测算|请先补齐|先答完/.test(a.join(" "))}
+const book=panel?.querySelector(".alvin-book"),status=panel?.querySelector(".alvin-book-status");
+const townForZip=z=>Object.keys(ZIPS).find(k=>ZIPS[k].includes(z))||"";
+const option=id=>norm($(id)?.selectedOptions?.[0]?.textContent);
+const inputMoney=id=>money(+val(id));
+let touched=false;
+const allLines=()=>packLines().join("。").replace(/。+/g,"。").replace(/。；/g,"。");
 function snapshot(){
-let base={key:tool,title:names[tool],text:"",scope:"",url:urls[tool],savedAt:new Date().toISOString().slice(0,10)},s;
-switch(tool){
-case"menu":s=window.AlvinMenuSnapshot?.();if(!s)return null;return {...base,...s};
-case"zip":{let z=val("zipSelect"),place=$("zipSelect")?.selectedOptions?.[0]?.textContent||"";if(!z||!txt("inv"))return null;return {...base,key:"zip-"+z,title:place,text:"库存 "+txt("inv")+"；平均挂牌 "+txt("dom")+"；成交/最终挂牌 "+txt("ratio")+"；"+txt("prices").replace(/\n+/g,"；"),town:Object.keys(ZIPS).find(k=>ZIPS[k].includes(z))||"",scope:"Doorify MLS 住宅汇总 · "+txt("statsNote")+"；邮编不等于市界或税区，非具体房源成交预测。"}}
-case"cost":if(!txt("totalN"))return null;return {...base,title:"Cary · 60万美元应税估值例",text:"每月 "+txt("totalN")+"（不含房贷本息与水电）；"+norm(document.querySelector(".seglg span")?.textContent)+"，保险 "+txt("lgIns")+"，HOA "+txt("lgHoa")+"，维护 "+txt("lgMnt"),scope:"固定 $600,000 应税估值 · Cary Wake 税区示例，保险与维护是估算，非个案报价。"};
-case"radar":{let a=[...document.querySelectorAll("#rank .r")].slice(0,3).map(e=>norm(e.querySelector(".nm")?.textContent)+" "+norm(e.querySelector(".sc")?.textContent));if(!a.length)return null;return {...base,title:"六镇五维 · "+norm(document.querySelector(".presetrow .on")?.textContent),text:"前三参考："+a.join("、")+"；"+txt("rankNote"),scope:"相对评分与权重假设；不代表社区或单套房绝对好坏。"}}
-case"life":{let choices=window.AlvinLifePreferences?.();if(!choices?.length)return null;return {...base,title:"生活偏好记录",text:choices.join("；"),scope:"仅保留客户选择的通勤、房屋维护及日常便利偏好，不作为区域推荐；具体位置和需求待核实。"}}
-case"landing":{let p=window.AlvinLandingSnapshot?.();if(!p)return null;let a=p.split(/\n/),h=a.find(x=>/^轨道：/.test(x))||"",urgent=a.find(x=>/^最急三件：/.test(x))||"";h=h.split("｜有车")[0];return {...base,text:[h,urgent].filter(Boolean).join("；"),scope:"以填入时间为依据的清单，官方时限和个人日期仍需核实。"}}
-case"rent":if(!validPack())return null;return {...base,text:packLines().filter(x=>/^关键输入：|^结论：/.test(x)).join("；"),scope:"假设测算，非收益预测；房贷、房价与租金等变化会改变结论。"};
-case"cash":if(!validPack()||!txt("oTotal")||txt("oTotal")==="—")return null;return {...base,text:packLines().filter(x=>!/^关键选择：/.test(x)).join("；"),scope:"工具现金安排区间，按本页假设；未对贷款或结算单作承诺。"};
-case"roi":if(!validPack())return null;return {...base,text:packLines().join("；")+"；贷款利率：15年 "+val("rate15")+"%，30年 "+val("rate")+"%。",scope:"仅按所填假设的税前情境模拟，不是收益、租金或升值承诺。"};
-case"four":if(!validPack())return null;return {...base,text:packLines().join("；"),scope:"在校期间及后续持有情境试算；房价、租金及成本假设可变。"};
-default:return null;
-}}
+  const t=tool, x={key:t,title:names[t],url:urls[t],scope:"",savedAt:new Date().toISOString().slice(0,10)};
+  let text="",ask="",scope="",brief="";
+  switch(t){
+    case "menu": {
+      const m=window.AlvinMenuSnapshot?.();
+      if(!m)return null;
+      return {...x,...m,ask:"这个预算在关注的镇能买到什么"};
+    }
+    case "zip":{
+      const z=val("zipSelect");
+      if(!z||!txt("inv"))return null;
+      return {...x,key:"zip-"+z,title:option("zipSelect"),town:townForZip(z),
+        text:"库存 "+txt("inv")+"，平均挂牌 "+txt("dom")+"，成交价与最终挂牌价之比 "+txt("ratio")+"。"+txt("prices").replace(/\s*\n+/g," · "),
+        brief:txt("statsNote")+" 库存 "+txt("inv")+"，平均挂牌 "+txt("dom")+"，成交与挂牌比 "+txt("ratio"),
+        ask:"核对关注邮编的近期成交和在售情况",scope:"Doorify MLS 住宅汇总 · "+txt("statsNote")+"。邮编不等于市界或税区。"};
+    }
+    case "cost":
+      if($("copySum")?.disabled||!txt("totalN")||txt("totalN")==="—")return null;
+      x.title=(option("taxArea")||"Cary · Wake")+" 月账";
+      text="房价 "+(val("homePrice")?inputMoney("homePrice"):"$600,000")+"，应税估值假设 "+(val("taxValue")?inputMoney("taxValue"):"$600,000")+"。月持有 "+txt("totalN")+"，地税 "+(txt("lgTax")||"$452.30")+"，保险 "+txt("lgIns")+"，HOA "+txt("lgHoa")+"，维护 "+txt("lgMnt")+"。不含房贷本息与水电。";
+      scope="税区按地址复核，未含学区等附加税费。保险与维护是估算。";
+      ask="核实这套房的税区、保险和 HOA";break;
+    case "radar":{
+      const preset=document.querySelector(".presetrow .on");
+      const a=[...document.querySelectorAll("#rank .r")].slice(0,3).map(e=>norm(e.querySelector(".nm")?.textContent)+" "+norm(e.querySelector(".sc")?.textContent));
+      if(!a.length||!preset)return null;
+      x.key="radar-"+preset.dataset.p;x.title="六镇五维 · "+norm(preset.textContent);
+      text="前三参考 "+a.join("、")+"。"+txt("rankNote");
+      brief="前三参考 "+a.join("、")+"。"+txt("rankNote").split("。")[0];
+      scope="按所选权重比较，单套房情况需核实。";ask="对照这几项偏好，看看哪些条件需要取舍";break;
+    }
+    case "life":{
+      const choices=window.AlvinLifePreferences?.();if(!choices?.length)return null;
+      return {...x,title:"生活偏好记录",text:choices.join("；"),scope:"仅保留客户选择的通勤、房屋维护及日常便利偏好，不作为区域推荐；具体位置和需求待核实。"};
+    }
+    case "landing":{
+      const p=window.AlvinLandingSnapshot?.();if(!p)return null;
+      const lines=p.split(/\n/).filter(s=>s&&!s.startsWith("来源页"));
+      text=lines.join("。");brief=lines.slice(0,2).join("。").replace("轨道：","").replaceAll(" [","[");
+      scope="时间按所填日期倒排，合同和官方时限另核实。";ask="按搬家时间核对最近的待办";break;
+    }
+    case "cash":{
+      if(!validPack()||!txt("oTotal")||txt("oTotal")==="—")return null;
+      const concerns={appr:"估价低时要另备多少现金",tax:"地税重估对月账的影响",wire:"首付资金和汇款材料",hoa:"HOA 出租限制",sign:"人在海外怎么签字",ddf:"尽调期限和退出成本"};
+      ask=concerns[val("q10")]||"核对落地资金和付款时间";
+      const facts=[val("q1")!=="unsure"?option("q1"):"",val("q2")!=="0"?option("q2")+"落地":"",option("q3"),option("q7"),cashDown()===100?"全款":option("q5"),val("q8")==="yes"?"旧房未售":val("q8")==="no"?"没有待售旧房":"",val("q9")==="yes"?"担心验房维修":"",val("q10")!=="unsure"?"最担心"+option("q10"):""].filter(Boolean).join(" · ");
+      const lines=packLines().filter(s=>!s.startsWith("关键选择"));
+      if(val("q10")!=="unsure")x.focus=true;
+      text=facts+"。\n"+lines.join("\n");
+      brief=facts+"。"+lines.map(s=>s.replace(/，其中房款外开支.*/,"").replace(/（不含搬家与另付杂费）/,"").replace(/。$/,"")).join("。");
+      scope="签约款已计入正常成交合计。租房、买房、额外压力情景分别核对。";
+      break;
+    }
+    case "rent":
+      if(!validPack())return null;
+      text=allLines().replace("六个选择：。","");
+      brief=text.includes("纯投资")?text:text.replace("六个选择：","").replace("关键输入：","").replace("结论：","");scope="房价和租金为试算假设，未计首付机会成本。";
+      ask=text.includes("纯投资")?"核实租金、费用和出租限制":"按实际居住年数复核租买差额";break;
+    case "roi":
+      if(!validPack())return null;
+      text=allLines();scope="税前试算，实际租金、开支和转售价待核。";
+      brief=text.replace(/。年税率 .*?。房价不涨时/,"。房价不涨时");
+      ask=txt("exitGap")?"核实出售时是否还要补钱还贷":"核实租金、HOA 和每月现金流";break;
+    case "four":
+      if(!validPack())return null;
+      text=allLines();scope="在校租买同年限，毕业后继续持有另算。";
+      brief=text.replace(/，年税率 .*?，买入费/,"，买入费").replace(/扣空置后共收租 .*?，比毕业就卖/,"比毕业就卖").replace(/在校 (\d+) 年，租与买各算 \d+ 年。租金 .*?，毕业就卖净成本 .*?，/,"在校 $1 年，毕业卖房，");
+      ask=+val("extraYears")?"比较毕业就卖和沿用原贷款出租":"核对在校期间租房和买房的开销";break;
+    case "gap":
+      if($("copyCalc").disabled)return null;
+      text="成交价 "+inputMoney("price")+"，假设估价 "+inputMoney("appr")+"，首付 "+val("down")+"%，另需 "+txt("oGap")+"。";
+      scope="贷款成数不变的情景，按贷款方书面结果核实。";ask="估价低时要另备多少现金";break;
+    case "overlap":
+      if($("copyCalc").disabled)return null;
+      text="旧房每月 "+inputMoney("old")+"，新房 "+inputMoney("new")+"，重叠 "+val("mon")+" 个月合计 "+txt("oTot")+"，其中旧房多支出 "+txt("oExtra")+"。";
+      if(+val("rent"))text+="若每月抵消 "+inputMoney("rent")+"，净压力 "+money(Math.max(0,(+val("old")+ +val("new")- +val("rent"))*+val("mon")))+"。";
+      scope="旧房支出已计入重叠期合计。";ask="旧房未售期间要留多少现金";break;
+    case "tax":
+      if($("copyCalc").disabled)return null;
+      text="估值 "+inputMoney("ov")+" → "+inputMoney("nv")+"，税率固定 "+val("rt")+"%，税额变化 "+txt("oDiff")+"。";
+      scope="未计税率变化及附加税费。";ask="地税重估对月账的影响";break;
+    case "deadline":
+      text=window.AlvinDeadlineSnapshot?.();if(!text)return null;
+      scope="只换算时区，实际截止时间及送达要求按合同核实。";ask="核对尽调截止日和两地时间";break;
+    default:return null;
+  }
+  if(["rent","roi","four","gap","overlap","tax","deadline","cost"].includes(t)&&!touched)x.title+="（示例）";
+  return {...x,text,scope,ask,brief:brief||text};
+}
 function current(){try{const x=snapshot();return x&&norm(x.text)?x:null}catch{return null}}
-const book=panel?.querySelector(".alvin-book"),status=panel?.querySelector(".alvin-book-status");if(book)book.innerHTML=BOOK+"收藏此结论";
-function save(){readLatest();const x=current();if(!x){status.textContent="请先生成有效结果。";return}let idx=entries.findIndex(e=>e.key===x.key);if(idx<0&&entries.length>=40){status.textContent="已收藏40条，先移除不需要的条目。";return}if(idx>=0)entries[idx]=x;else entries.push(x);persist();status.textContent=(idx>=0?"已更新":"已收藏")+" · "+mode+"保存"}
+const groupOf=e=>e.group||e.key;
+const same=(a,b)=>a&&b&&a.title===b.title&&a.text===b.text&&a.scope===b.scope;
+const variants=x=>x?entries.filter(e=>groupOf(e)===x.key):[];
+const closeDialog=()=>{if(typeof dlg.close==="function")dlg.close();else dlg.removeAttribute("open")};
+function paint(){
+  if(!book)return;
+  const x=current(), list=variants(x), saved=list.some(e=>same(e,x));
+  const changed=x&&list.length&&!saved;
+  book.disabled=!x||saved;
+  const label=saved?"已收藏":changed?"更新或另存":"收藏此结论";
+  if(book.dataset.label!==label){book.dataset.label=label;book.innerHTML=BOOK+label}
+  status.textContent=changed?"这次结果有变化，收藏里仍是原方案。":saved?mode+"保存":!x&&entries.some(e=>groupOf(e)===tool)?"输入未完成，收藏里仍是原方案。":"";
+}
+function finishSave(x,replace){
+  readLatest();
+  if(!same(x,current())){closeDialog();paint();return}
+  if(variants(x).some(e=>same(e,x))){closeDialog();paint();return}
+  const i=replace?entries.findIndex(e=>e.key===replace.key&&same(e,replace)):-1;
+  if(replace&&i<0){showTray("收藏已变，请重新选择。");return}
+  if(i<0&&entries.length>=40){showTray("已满 40 条，请先移除一项。");return}
+  const item={...x,group:x.key,key:i>=0?replace.key:entries.some(e=>e.key===x.key)?x.key+"-"+Date.now():x.key};
+  if(i>=0)entries[i]=item;else entries.push(item);
+  excluded.delete(item.key);
+  persist();closeDialog();paint();
+}
+function save(){
+  readLatest();const x=current();if(!x){paint();return}
+  const list=variants(x);
+  if(!list.length||list.some(e=>same(e,x)))return finishSave(x);
+  open("要保留两份吗？",'<p><b>这次</b>　'+esc(x.brief||x.text)+'</p><button class="alvin-primary" type="button" id="alvinFork">另存一份，保留原方案</button>'+
+    list.map((e,i)=>'<div class="alvin-entry"><div><b>'+esc(e.title)+'</b><p>'+esc(e.brief||e.text)+'</p></div><button type="button" data-replace="'+i+'">更新这份</button></div>').join(""));
+  $("alvinFork").onclick=()=>finishSave(x);
+  dlg.querySelectorAll("[data-replace]").forEach(b=>b.onclick=()=>finishSave(x,list[+b.dataset.replace]));
+}
 if(book)book.onclick=save;
-function summaryText(){let out=[],buds=[...new Set(entries.filter(x=>x.budget).map(x=>x.budget))];if(buds.length===1)out.push("选镇自报预算："+money(buds[0]));if(buds.length>1)out.push("不同选镇记录预算："+buds.map(money).join(" / ")+"（待确认）");for(const e of entries){out.push("【"+e.title+"】"+e.text+"\n口径："+e.scope+"\n来源：https://alvinguonc.com"+e.url)}return out.join("\n\n")}
-function showTray(){readLatest();const content=entries.length?'<p>只保留你主动收藏的结论。任何一项都可以移除。</p>'+entries.map(e=>'<div class="alvin-entry"><div><b>'+esc(e.title)+'</b><p>'+esc(e.text)+'</p><small>'+esc(e.scope)+'</small></div><button type="button" data-ac="remove" data-key="'+esc(e.key)+'">移除</button></div>').join("")+'<button class="alvin-primary" type="button" data-ac="form">发送汇总给 Alvin</button><button class="alvin-small" type="button" data-ac="clear">清空收藏</button>':'<p>遇到有用的分析，点一下书签就可以收藏。无需登录，不必用完其他工具。</p>';open("我的收藏 · "+entries.length,content+'<p class="alvin-note">'+esc(mode)+'保存；默认不上传。清除浏览器数据可能丢失。</p>')}
-function showForm(){readLatest();if(!entries.length){showTray();return}open("把收藏的小结发给 Alvin",'<p>下方是将发送的全部内容。保留你需要的条目即可。</p><div class="alvin-summary" id="alvinPayload">'+esc(summaryText())+'</div><button class="alvin-small" type="button" data-ac="copy-summary">复制小结</button><form id="alvinMail"><label for="alvinMailEmail">邮箱</label><input required type="email" id="alvinMailEmail" autocomplete="email" placeholder="you@example.com" value="'+esc(draft.email)+'"><label for="alvinMailNote">备注（选填）</label><textarea id="alvinMailNote" maxlength="1000" placeholder="例如：想核实实际房源、预算和搬家计划。">'+esc(draft.note)+'</textarea><button type="submit" class="alvin-primary" id="alvinMailSend">确认发送给 Alvin</button><p id="alvinMailStatus" role="status" class="alvin-note">按下即发送上述小结和你填的邮箱及备注，由 Formspree 传输，仅用于回复本次咨询，不订阅、不群发。</p></form><button class="alvin-small" type="button" data-ac="tray">返回修改收藏</button>')}
-async function send(e){e.preventDefault();if(sending)return;let email=$("alvinMailEmail"),note=$("alvinMailNote"),btn=$("alvinMailSend"),message=$("alvinMailStatus"),payload=$("alvinPayload");if(!email?.checkValidity()){email?.reportValidity();return}if(!payload?.textContent)return;draft={email:email.value.trim(),note:note.value.trim()};sending=true;btn.disabled=true;btn.textContent="发送中…";const data=new FormData;data.set("_subject","网站工具收藏汇总咨询");data.set("email",draft.email);data.set("精炼摘要",payload.textContent);data.set("备注",draft.note);try{const r=await fetch("https://formspree.io/f/xaejpjaw",{method:"POST",body:data,headers:{Accept:"application/json"}});if(!r.ok)throw Error("发送未成功");draft={email:"",note:""};open("小结已发送",'<p>已收到你的咨询，Alvin 会用你留下的邮箱回复。收藏仍保留在本机。</p><button class="alvin-primary" type="button" data-ac="close">关闭</button>')}catch{message.textContent="发送未成功，内容已保留。请重试，或复制小结自行邮件联系 alvin.ncre@gmail.com。";btn.disabled=false;btn.textContent="重试发送"}finally{sending=false}}
+let excluded=new Set(),previewVersion="",trayVersion="",priority="";
+const selected=()=>entries.filter(e=>!excluded.has(e.key));
+const version=()=>JSON.stringify(entries);
+const interests=()=>[...new Set(selected().sort((a,b)=>Number(!!b.focus)-Number(!!a.focus)).map(e=>e.ask).filter(Boolean))];
+function summaryText(){
+  const list=selected(), questions=interests();
+  const focus=questions.includes(priority)?priority:questions[0]||"核对所选记录和下一步安排";
+  const out=["想先请 Alvin 帮忙看这一项\n"+focus+"。"];
+  const budgets=new Set(list.filter(e=>e.budget&&!e.example).map(e=>e.budget));
+  if(budgets.size>1)out.push("各镇试算的预算不同，请分开看。");
+  const source=[];
+  list.sort((a,b)=>Number(b.ask===focus)-Number(a.ask===focus));
+  const versions=new Map();
+  for(const e of list)versions.set(e.title,(versions.get(e.title)||0)+1);
+  const ordinal=new Map();
+  for(const e of list){
+    const path=String(e.url||"").split("#")[0];
+    if(Object.values(urls).includes(path)&&!source.includes(path))source.push(path);
+    const legacy=e.budget&&!e.text.includes("预算 $")?"试算 "+money(e.budget)+"。":"";
+    ordinal.set(e.title,(ordinal.get(e.title)||0)+1);
+    const label=versions.get(e.title)>1?" · 方案 "+ordinal.get(e.title):"";
+    out.push("【"+e.title+label+"】"+legacy+(e.brief||e.text));
+  }
+  out.push("试算用于核对，不能当作实际报价或预测。不同方案与额外开支请分开看。");
+  if(source.length)out.push("https://alvinguonc.com"+(source.length===1?source[0]:"/#tools"));
+  return out.join("\n\n");
+}
+function remember(){
+  if($("alvinMail"))draft={email:val("alvinMailEmail"),note:val("alvinMailNote")};
+}
+function showTray(notice=""){
+  readLatest();trayVersion=version();
+  const x=current(),changed=touched&&(x?variants(x).length&&!variants(x).some(e=>same(e,x)):entries.some(e=>groupOf(e)===tool));
+  const content=entries.length?
+    (changed&&x?'<p class="alvin-alert">本页刚改过，下面仍是已存方案。要发新结果，请先更新或另存。</p><button class="alvin-small" type="button" data-ac="save">更新或另存本页结果</button>':changed?'<p class="alvin-alert">本页有未完成的输入。下方只列出之前保存的方案。</p>':'')+
+    '<p>勾选这次想聊的内容。取消勾选不会删掉收藏。</p>'+
+    entries.map((e,i)=>'<div class="alvin-entry"><div><label><input type="checkbox" data-include="'+i+'" '+(excluded.has(e.key)?'':'checked')+'> '+esc(e.title)+'</label><p>'+esc(e.text)+'</p><small>'+esc(e.scope)+'</small></div><button type="button" data-ac="remove" data-key="'+esc(e.key)+'">移除</button></div>').join("")+
+    '<button class="alvin-primary" id="alvinContinue" type="button" data-ac="form"></button><button class="alvin-small" type="button" data-ac="clear">清空收藏</button>':
+    '<p>看到有用的结果就可以收藏。无需登录，只存一项也能发。</p>';
+  open("我的收藏 · "+entries.length,(notice?'<p role="status" class="alvin-alert">'+esc(notice)+'</p>':'')+content+'<p class="alvin-note">'+esc(mode)+'保存，默认不上传。清除浏览器数据可能丢失。</p>');
+  function count(){
+    const b=$("alvinContinue");if(!b)return;
+    b.textContent=changed?"只预览已保存的 "+selected().length+" 项":"预览要发给 Alvin 的 "+selected().length+" 项";
+    b.disabled=!selected().length;
+  }
+  count();
+  dlg.querySelectorAll("[data-include]").forEach(b=>b.onchange=()=>{
+    const k=entries[+b.dataset.include]?.key;
+    if(b.checked)excluded.delete(k);else excluded.add(k);
+    count();
+  });
+}
+function showForm(){
+  readLatest();
+  if(version()!==trayVersion||!selected().length){showTray("收藏已变，请重新核对。");return}
+  previewVersion=version();
+  const questions=interests();
+  if(!questions.includes(priority))priority=questions[0]||"";
+  const choose=questions.length>1?'<label for="alvinFocus">想让我先看哪件事？</label><select id="alvinFocus">'+questions.map((q,i)=>'<option value="'+i+'" '+(q===priority?'selected':'')+'>'+esc(q)+'</option>').join("")+'</select>':"";
+  const localNote=norm(val("leadNote")||val("leadMessage"));
+  const importNote=localNote&&selected().some(x=>x.url===urls[tool])?'<button class="alvin-small" type="button" id="alvinImport">带上本页的补充说明</button>':"";
+  open("发给 Alvin · "+selected().length+" 项",choose+'<div class="alvin-summary" id="alvinPayload">'+esc(summaryText())+'</div><button class="alvin-small" type="button" data-ac="copy-summary">复制小结</button><form id="alvinMail"><label for="alvinMailEmail">回复邮箱</label><input required type="email" id="alvinMailEmail" autocomplete="email" placeholder="you@example.com" value="'+esc(draft.email)+'"><label for="alvinMailNote">补充说明（选填）</label><textarea id="alvinMailNote" maxlength="1000" placeholder="有房源链接或想先核实的事，可以写在这里。">'+esc(draft.note)+'</textarea>'+importNote+'<button type="submit" class="alvin-primary" id="alvinMailSend">确认发送给 Alvin</button><p id="alvinMailStatus" role="status" class="alvin-note">只提交上方小结、邮箱和补充说明。由 Formspree 传输，仅用于本次咨询，不订阅。</p></form><button class="alvin-small" type="button" data-ac="tray">返回修改收藏</button>');
+  if($("alvinFocus"))$("alvinFocus").onchange=()=>{priority=questions[+val("alvinFocus")];$("alvinPayload").textContent=summaryText()};
+  if($("alvinImport"))$("alvinImport").onclick=()=>{
+    const el=$("alvinMailNote"),s=[el.value,localNote].filter(Boolean).join("\n");
+    if(s.length>1000){$("alvinMailStatus").textContent="合计超过 1000 字，请先精简。";return}
+    el.value=s;$("alvinImport").hidden=true;
+  };
+}
+function changedElsewhere(){
+  remember();readLatest();paint();
+  if(!entries.length){draft={email:"",note:""};priority="";excluded.clear()}
+  if(dlg.open&&!sending&&($("alvinMail")||$("alvinContinue")||$("alvinFork")||dlg.querySelector('[data-ac="form"]'))&&trayVersion!==version())showTray("收藏刚刚变了，请重新核对内容。");
+}
+window.addEventListener("storage",e=>{if(e.key===key||e.key===null)changedElsewhere()});
+window.addEventListener("pageshow",changedElsewhere);
+async function send(e){
+  e.preventDefault();if(sending)return;
+  readLatest();
+  if(version()!==previewVersion||!selected().length||$("alvinPayload")?.textContent!==summaryText().replace(/\r\n?/g,"\n")){
+    remember();if(!entries.length)draft={email:"",note:""};
+    showTray("收藏已变，本次没有发送。请重新核对。");return;
+  }
+  const email=$("alvinMailEmail"),btn=$("alvinMailSend"),message=$("alvinMailStatus");
+  if(!email?.checkValidity()){email?.reportValidity();return}
+  remember();sending=true;btn.disabled=true;btn.textContent="发送中…";
+  const data=new FormData;
+  data.set("_subject","网站工具收藏汇总咨询");
+  data.set("email",draft.email.trim());
+  data.set("精炼摘要",$("alvinPayload").textContent);
+  data.set("备注",draft.note.trim());
+  try{
+    const r=await fetch("https://formspree.io/f/xaejpjaw",{method:"POST",body:data,headers:{Accept:"application/json"}});
+    if(!r.ok)throw Error("发送未成功");
+    draft={email:"",note:""};priority="";
+    open("小结已发送",'<p>咨询已提交，Alvin 会用你留下的邮箱回复。收藏仍留在本机。</p><button class="alvin-primary" type="button" data-ac="close">关闭</button>');
+  }catch{
+    message.textContent="发送未成功。请重试，或复制小结发到 alvin.ncre@gmail.com。";btn.disabled=false;btn.textContent="重试发送";
+  }finally{sending=false}
+}
+
 function copyDialog(text,back){open("复制这份结论",'<p>若浏览器限制自动复制，请长按下方文字，全选并复制。</p><textarea readonly id="alvinCopyText" class="alvin-copyarea">'+esc(text)+'</textarea><button type="button" id="alvinCopyNow" class="alvin-primary">复制全文</button><p id="alvinCopyState" role="status">内容已准备好。</p>'+(back?'<button class="alvin-small" type="button" data-ac="form">返回邮件小结</button>':""));const attempt=async()=>{let area=$("alvinCopyText"),state=$("alvinCopyState");if(!area||!state)return;try{if(!navigator.clipboard?.writeText)throw Error();await navigator.clipboard.writeText(text);state.textContent="已复制到剪贴板。"}catch{area.focus();area.select();try{area.setSelectionRange(0,area.value.length)}catch{}state.textContent="自动复制未获允许，请长按文本全选复制。"}};$("alvinCopyNow").onclick=attempt;attempt()}
 window.AlvinToolConnect={copy:text=>copyDialog(String(text||""),false)};
-tray.onclick=showTray;
-dlg.addEventListener("click",e=>{let b=e.target.closest("button[data-ac]");if(!b||sending)return;switch(b.dataset.ac){case"close":if(typeof dlg.close==="function")dlg.close();else dlg.removeAttribute("open");break;case"remove":readLatest();entries=entries.filter(x=>x.key!==b.dataset.key);persist();showTray();break;case"clear":entries=[];draft={email:"",note:""};persist();showTray();break;case"form":showForm();break;case"tray":draft={email:$("alvinMailEmail")?.value||draft.email,note:$("alvinMailNote")?.value||draft.note};showTray();break;case"copy-summary":draft={email:$("alvinMailEmail").value,note:$("alvinMailNote").value};copyDialog($("alvinPayload").textContent,true);break}});
+tray.onclick=()=>showTray();
+dlg.addEventListener("click",e=>{
+  const b=e.target.closest("button[data-ac]");if(!b||sending)return;
+  switch(b.dataset.ac){
+    case"close":remember();closeDialog();break;
+    case"save":save();break;
+    case"clear":
+    case"remove":{
+      readLatest();if(trayVersion!==version()){showTray("收藏已变。请重新核对。");break}
+      entries=b.dataset.ac==="clear"?[]:entries.filter(x=>x.key!==b.dataset.key);
+      if(!entries.length){draft={email:"",note:""};priority="";excluded.clear()}
+      persist();paint();showTray();break;
+    }
+    case"form":showForm();break;
+    case"tray":remember();showTray();break;
+    case"copy-summary":remember();copyDialog($("alvinPayload").textContent,true);break;
+  }
+});
 dlg.addEventListener("submit",e=>{if(e.target.id==="alvinMail")send(e)});
-dlg.addEventListener("cancel",e=>{if(sending)e.preventDefault()});
+dlg.addEventListener("cancel",e=>{if(sending)e.preventDefault();else remember()});
+
 /* Read public, same-origin data tables at runtime: no copied monthly values and no customer data in URL. */
 const context=panel?.querySelector(".alvin-context");let zipDoc=null,costDoc=null,loading=null;
 async function doc(path){let r=await fetch(path,{credentials:"same-origin"});if(!r.ok)throw Error();return new DOMParser().parseFromString(await r.text(),"text/html")}
 function getTown(){if(tool==="menu")return current()?.town;if(tool==="zip")return Object.keys(ZIPS).find(k=>ZIPS[k].includes(val("zipSelect")));return ""}
-function updateContext(){if(tool!=="zip"&&tool!=="menu")return;let town=getTown();if(!town){context.hidden=true;return}
+function updateContext(){if(tool!=="zip"&&tool!=="menu")return;let town=getTown();if(!town){
+   const other=tool==="zip"&&val("zipSelect")==="27540";
+   context.hidden=!other;
+   context.textContent=other?"27540 的邮编行情见上方。Holly Springs 不在下方六镇税费对照范围内。":"";
+   return;
+ }
  if(!loading)loading=Promise.allSettled([tool==="zip"?Promise.resolve(document):doc("/zip-market-map"),doc("/moving-cost-600k")]).then(results=>{zipDoc=results[0].status==="fulfilled"?results[0].value:null;costDoc=results[1].status==="fulfilled"?results[1].value:null;updateContext()});
  let parts=[];if(zipDoc){let list=ZIPS[town]||[];let rows=[...zipDoc.querySelectorAll("#tbl tbody tr")].filter(r=>list.includes(norm(r.cells[0]?.querySelector("b")?.textContent))).map(r=>Number.parseFloat(r.cells[2]?.textContent)).filter(Number.isFinite);let period=norm(zipDoc.querySelector("#statsNote")?.textContent)||"当期";if(rows.length>1)parts.push("<p><b>相关邮编：</b>"+rows.length+" 个已覆盖邮编的库存约 "+Math.min(...rows).toFixed(2)+"–"+Math.max(...rows).toFixed(2)+" 个月（"+esc(period)+"，Doorify MLS 住宅汇总）。</p>");else if(rows.length===1&&tool==="menu")parts.push("<p><b>邮编行情：</b>已覆盖邮编库存 "+rows[0].toFixed(2)+" 个月（"+esc(period)+"，Doorify MLS 住宅汇总）。</p>")}
  if(costDoc&&/60 万|60万|600,000/.test(costDoc.querySelector("h1")?.textContent||"")){let row=[...costDoc.querySelectorAll("#townTable tr")].find(r=>norm(r.cells[0]?.textContent).startsWith(town+" ·"));if(row&&row.cells[2]){let area=norm(row.cells[0].textContent);parts.push("<p><b>地税参考例：</b>"+esc(area)+"，60万美元应税估值，基础月地税 "+esc(norm(row.cells[2].textContent))+"。"+(town==="Chapel Hill"?"学区税另核实。":"")+"</p>")}}
  context.hidden=!parts.length;context.innerHTML=parts.length?"<strong>关联数据 · 多看一层</strong>"+parts.join("")+"<small>邮编不等于市界或税区。地税按门牌和应税估值复核，不是单套房报价或预测。</small>":""
 }
-function sync(){if(!book)return;const x=current();book.disabled=!x;updateContext()}
-document.addEventListener("input",()=>requestAnimationFrame(sync));document.addEventListener("change",()=>requestAnimationFrame(sync));document.addEventListener("click",()=>requestAnimationFrame(sync));if(tool==="menu"&&$("detail"))new MutationObserver(sync).observe($("detail"),{childList:true,subtree:true});if(tool==="zip"&&$("inv"))new MutationObserver(sync).observe($("inv"),{childList:true,subtree:true,characterData:true});
+// Offer a single confirmed, same-tab handoff. Do not put client values in a link or in analytics.
+const transferKey=key+"-once";
+const pickTown=()=>current()?.town||townForZip(val("zipSelect"))||"";
+const noExtraRate="示例税区按门牌复核，购房预算不等于应税估值。";
+const targetOf=href=>Object.keys(urls).find(k=>urls[k]===href);
+const term=k=>Number(k==="q4"?val(k).replace(/^exact-/,""):val(k));
+
+const cashDown=()=>val("q5")==="cash"?100:term("downPct");
+function propose(to){
+  const town=pickTown(), src=current();
+  if(!src||to===tool)return;
+  const p=term("price"),d=term("down"),r=term("rate");
+  const fromCash=tool==="cash",fromCost=tool==="cost",fromFour=tool==="four",fromRent=tool==="rent";
+  const inv=!!document.querySelector('[data-k="who"][data-v="invest"].on');
+  const buyInputs={price:p,down:d,rate:r,grow:term(fromRent?"appr":"grow"),cbuy:term("cbuy"),csell:term("csell")};
+  const terms="房价 "+money(p)+(d===100?"，全款":"，首付 "+d+"%，30 年利率 "+r+"%")+"，房价假设年涨 "+buyInputs.grow+"%，买入费 "+buyInputs.cbuy+"%，卖出费 "+buyInputs.csell+"%。";
+  if(to==="landing"){
+    if(fromCash&&val("q3")==="rent")return {fields:{track:"rent"},desc:"按先租落地排时间，搬家日由你填。"};
+    if((fromCash||fromRent)&&!inv)return {choices:[["plan","还在规划，没签约"],["rent","按先租安排"]],key:"track",desc:"只带入搬家阶段，不推算签约和过户日期。"};
+  }
+  if(to==="cash"){
+    if(tool==="landing"&&val("track")==="rent")return {fields:{q3:"rent"},desc:"按先租后买算入住开支，租金和押金留给你填。"};
+    if(fromCost||fromRent||fromFour||tool==="roi"){
+      const price=fromCost?term("homePrice"):p;
+      const fields={q4:price};
+      if(!fromCost)Object.assign(fields,{q5:d===100?"cash":"loan",downPct:d});
+      if(fromFour)fields.q3="student";
+      if(inv||tool==="roi")fields.q7="invest";
+      return {fields,desc:"购房试算价 "+money(price)+(fromCost?"":"，首付 "+d+"%")+(fromFour?"，以买代租":"")+(fields.q7?"，投资出租":"")+"。其余情况请按实际选择。"};
+    }
+  }
+  if(to==="cost"){
+    if(fromFour&&$("carryBasis")&&!$("carryBasis").hidden)return;
+    const fields={};
+    let desc="";
+    if(town){fields.taxArea=town;desc+=town+" 对照税区。"}
+    if(tool==="zip"&&!town)return;
+    const price=tool==="menu"&&!src.example?src.budget:fromCash?term("q4"):p;
+    if(price>0){
+      fields.homePrice=fields.taxValue=price;
+      desc+="用 "+money(price)+" 同时举例算房价和估值，两项可分开改。";
+    }
+    if(!town&&!price)return;
+    if(fromFour||tool==="roi"){
+      const mnt=fromFour?term("maint")/100:term("maint")/100*term("rent")*12/p;
+      Object.assign(fields,{ins:+(term("ins")/12).toFixed(6),hoa:term("hoa"),mnt:+mnt.toFixed(9)});
+      const tax=term(fromFour?"taxRate":"taxrate");
+      fields.testRate=tax;
+      desc+="年税率 "+tax+"%，年保险 "+inputMoney("ins")+"，每月 HOA "+inputMoney("hoa")+"，年维护折算 "+money(mnt*p)+"。不计空置和管理费。";
+    }else if(!town)desc+="先用 Cary · Wake 举例，税区可换。";
+    return {fields,desc:desc+noExtraRate};
+  }
+  if(to==="rent"){
+    if(fromCost&&term("homePrice")>=50000){
+      const carry=Number(txt("totalN").replace(/[$,]/g,""));
+      return {fields:{price:term("homePrice"),carry},desc:"房价 "+inputMoney("homePrice")+"，月持有 "+txt("totalN")+"，不含房贷本息。其他数字重新核对。"};
+    }
+    if(fromFour){
+      const carry=(!$("carryBasis").hidden)?Number(txt("carryValue").replace("$","")):+(p*(term("taxRate")+term("maint"))/1200+term("hoa")+term("ins")/12).toFixed(2);
+      return {fields:{price:p,down:d,rate:r,appr:buyInputs.grow,cbuy:buyInputs.cbuy,csell:buyInputs.csell,years:term("schoolYears"),rent:term("rent"),resc:term("rentGrow"),carry},desc:terms+"在校 "+val("schoolYears")+" 年，月租 "+inputMoney("rent")+"，年涨 "+val("rentGrow")+"%，月持有 $"+carry+"。不计毕业后出租。"};
+    }
+  }
+  if(fromCash&&["gap","four","rent","roi"].includes(to)){
+    const fields={price:term("q4"),down:cashDown()};
+    const desc="沿用预算里的试算价 "+money(fields.price)+"、首付 "+fields.down+"%。";
+    return {fields,desc:desc+(to==="gap"?"请另填估价，不能把预算当成银行估价。":"其余数字仍是示例。")};
+  }
+  if(fromRent&&to==="four"&&!inv&&term("years")<=10&&term("resc")<=10){
+    return {fields:{...buyInputs,schoolYears:term("years"),rent:term("rent"),rentGrow:term("resc"),carryOverride:term("carry")},desc:terms+"在校 "+val("years")+" 年，月租 "+inputMoney("rent")+"，年涨 "+val("resc")+"%，月持有 $"+val("carry")+"。暂用这笔月账代替税险、HOA 和维护分项。"};
+  }
+  if(to==="roi"&&(fromFour||fromRent)){
+    if(fromRent)return {fields:buyInputs,desc:terms+"自住月租不当作出租报价，租金与开销请单独核实。"};
+    if($("carryBasis")&&!$("carryBasis").hidden)return {fields:{...buyInputs,rent:term("subRent")},desc:"新买入对照。"+terms+"出租月租 "+inputMoney("subRent")+"。税险与维护原来是合计，请在投资页重新拆分核对。"};
+    const rent=term("subRent"),vac=term("vac")/12*100, maint=rent>0?p*term("maint")/(rent*12):Infinity;
+    const fields={...buyInputs,rent,taxrate:term("taxRate"),hoa:term("hoa"),ins:term("ins"),vac:+vac.toFixed(5),mgmt:0};
+    if(maint<=30)fields.maint=+maint.toFixed(6);
+    if(term("extraYears"))fields.hold=term("extraYears");
+    return {fields,desc:"另算现在买来出租。毕业后沿用原贷款的结果留在本页。"+terms+
+      "出租月租 "+money(rent)+"，每年空置 "+val("vac")+" 个月，年税率 "+val("taxRate")+"%，年险 "+inputMoney("ins")+"，HOA 每月 "+inputMoney("hoa")+"。管理费先按 0。"+
+      (maint<=30?"维护按同一金额折算成租金的 "+maint.toFixed(2)+"%。":"维护比例需另填。")+
+      (fields.hold?"持有 "+fields.hold+" 年。":"持有期另选。")};
+  }
+  if(to==="menu"&&town)return {fields:{town},desc:"看 "+town+" 的市场和预算，先保留示例预算。"};
+  if(to==="zip"&&town)return {choices:ZIPS[town].map(z=>[z,town+" · "+z]),key:"zipSelect",desc:"选择想查的邮编。邮编和市界并不完全重合。"};
+  if((tool==="radar"&&(to==="menu"||to==="zip"))||(tool==="roi"&&to==="zip")){
+    const towns=tool==="radar"?[...document.querySelectorAll("#rank .r .nm")].map(i=>norm(i.textContent)).filter(k=>ZIPS[k]):Object.keys(ZIPS);
+    const options=to==="zip"?towns.flatMap(k=>ZIPS[k].map(z=>[z,k+" · "+z])):towns.map(k=>[k,k]);
+    if(tool==="roi")options.push(["27540","Holly Springs · 27540"]);
+    if(options.length)return {choices:options,key:to==="zip"?"zipSelect":"town",desc:"选一个想细看的地方。只带地点，不把地区行情当成这套房的价格。"};
+  }
+}
+const anchors={roi:"inputs",four:"deck",landing:"deck",menu:"deck",cost:"monthlyCalc",gap:"calc",cash:"quiz",rent:"chartcard",tax:"calc",overlap:"calc",deadline:"clock"};
+function forward(e){
+  const a=e.target.closest("a[href]");
+  if(!a||e.defaultPrevented||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||e.button>0||a.target==="_blank")return;
+  if(!a.closest(".alvin-bridge,#next,#checklist,.lb,.hit,.lead,.actions,.hits,.alvin-note-inline,.related,.qa,.faq-a"))return;
+  const url=new URL(a.href,location.href),to=targetOf(url.pathname);
+  if(!to||url.origin!==location.origin)return;
+  const offer=propose(to);
+  if(!offer)return;
+  try{sessionStorage.setItem(transferKey+"-test","1");sessionStorage.removeItem(transferKey+"-test")}catch{return}
+  e.preventDefault();
+  const choices=offer.choices?'<label for="alvinWhich">这次看哪一项</label><select id="alvinWhich">'+offer.choices.map(([v,l])=>'<option value="'+esc(v)+'">'+esc(l)+'</option>').join("")+'</select>':"";
+  open("去"+names[to]+"，沿用吗？",'<p>'+esc(offer.desc)+'</p>'+choices+'<button type="button" class="alvin-primary" id="alvinAccept">确认带入</button><button type="button" class="alvin-small" id="alvinSkip">不带入，直接打开</button>');
+  $("alvinSkip").onclick=()=>{try{sessionStorage.removeItem(transferKey)}catch{}closeDialog();location.assign(url.href)};
+  $("alvinAccept").onclick=()=>{
+    const fields=offer.fields||{[offer.key]:val("alvinWhich")};
+    try{sessionStorage.setItem(transferKey,JSON.stringify({to,from:tool,fields,at:Date.now()}))}
+    catch{open("没能带入",'<p>浏览器不支持本次暂存。可以直接打开再填。</p><a href="'+esc(url.href)+'">直接打开</a>');return}
+    if(anchors[to])url.hash=anchors[to];
+    closeDialog();location.assign(url.href);
+  };
+}
+function receive(){
+  let packet;
+  try{const raw=sessionStorage.getItem(transferKey);if(!raw)return;sessionStorage.removeItem(transferKey);packet=JSON.parse(raw)}catch{return}
+  if(!packet||packet.to!==tool||!names[packet.from]||!packet.fields||Date.now()-packet.at>90000)return;
+  const from=packet.from,fields=packet.fields;
+  const allowed={rent:"price down rate rent resc carry appr cbuy csell years",cash:"q3 q4 q5 q7 downPct",cost:"taxArea taxValue homePrice ins hoa mnt testRate",gap:"price down",landing:"track",four:"price down rate rent rentGrow grow cbuy csell schoolYears carryOverride",roi:"price down rate rent grow taxrate ins hoa cbuy csell maint vac mgmt hold",zip:"zipSelect",menu:"town"};
+  const permitted=(allowed[tool]||"").split(" ");
+  if(!Object.keys(fields).every(k=>permitted.includes(k)))return;
+  const insert=(el,v,title)=>{
+    const o=document.createElement("option");o.value=String(v);o.textContent=title;el.appendChild(o);
+  };
+  let warn="";
+  for(const [k,v] of Object.entries(fields)){
+    if(k==="town"){if(ZIPS[v])window.AlvinPickTown?.(v);continue}
+    if(typeof v!=="number"&&!["track","q3","q5","q7","taxArea","zipSelect"].includes(k))continue;
+    if(typeof v==="number"&&!Number.isFinite(v))continue;
+    if(tool==="cost"&&k==="testRate"){window.AlvinCostRate?.(v);continue}
+    if(tool==="four"&&k==="carryOverride"){window.AlvinUseCarry?.(v);continue}
+    const el=$(k);if(!el)continue;
+    if(tool==="cash"&&k==="q4"){
+      insert(el,"exact-"+v,"带入的试算价 "+money(v));
+      el.value="exact-"+v;
+    }else{
+      if(tool==="cost"&&["ins","mnt"].includes(k)&&![...el.options].some(o=>o.value===String(v))){
+        insert(el,v,k==="ins"?"带入月险 $"+(+v.toFixed(2)):"带入年维护 "+(v*100).toFixed(3)+"%");
+      }
+      el.value=String(v);
+      if(String(el.value)!==String(v)&&(!el.value||Number(el.value)!==Number(v))){
+        warn="部分数值超出本页范围，请重新核对。";continue;
+      }
+    }
+    for(const type of ["input","change"])el.dispatchEvent(new Event(type,{bubbles:true}));
+  }
+  if(tool==="gap"){$("appr").placeholder="请填估价";$("appr").value="";$("appr").dispatchEvent(new Event("input",{bubbles:true}))}
+  if(tool==="roi"&&from==="four"&&fields.maint===undefined&&fields.ins!==undefined){$("maint").value="";$("maint").dispatchEvent(new Event("input",{bubbles:true}))}
+  touched=true;
+  const first={rent:"price",roi:"price",four:"price",cash:"q1",landing:"track",menu:"budget",zip:"zipSelect",gap:"price",cost:"taxArea"}[tool];
+  const target=$(first)?.closest(".cin,.ig,.ctrls,.frow,.fields,.inputs,.calc,.grid,.formrow,.toolbar,.grid2,.stats")||$(first)?.parentElement;
+  if(target){
+    const notice=document.createElement("div");notice.className="alvin-carried";notice.setAttribute("role","status");
+    notice.textContent="已从「"+names[from]+"」带入确认的项目。"+(warn||"其他数值请按实际核对。");
+    if(from==="four"&&tool==="roi")notice.textContent+=" 本页按现在购入算，毕业后续租仍在原页算。";
+    target.before(notice);
+    document.addEventListener("click",e=>{if(e.target.closest("#reset,#resetCalc,#resetBtn,[data-pre]"))notice.remove()});
+  }
+}
+document.addEventListener("click",forward);
+receive();
+
+function sync(){
+  if(!book)return;
+  paint();updateContext();
+  if(tool==="life"&&$("leadSend")&&$("leadSend").textContent==="发给我 →")$("leadSend").textContent="只发本页给 Alvin →";
+  const a=tool==="rent"&&panel.querySelector(".alvin-row a");
+  if(a){
+    const pure=!!document.querySelector('[data-k="who"][data-v="invest"].on');
+    a.href=pure?urls.roi:urls.landing;a.textContent=pure?"核对投资现金流":"按搬家时间安排计划";
+  }
+}
+function schedule(e){
+  if(e.composedPath?.().some(n=>n===dlg||n===tray||n===book)||dlg.contains(e.target)||tray.contains(e.target)||book?.contains(e.target)||e.target.closest("form"))return;
+  if(e.type!=="click"||e.target.closest("[data-p],[data-add],[data-k],[data-v],.tcard,.zip,#choose15,#choose30,[data-loan],[data-hpi]"))touched=true;
+  if(e.target.closest("#reset,#resetBtn,#resetCalc,[data-pre]"))touched=false;
+  requestAnimationFrame(sync);
+}
+["input","change","click"].forEach(t=>document.addEventListener(t,schedule));
+if(tool==="menu"&&$("detail"))new MutationObserver(sync).observe($("detail"),{childList:true,subtree:true});
+if(tool==="zip"&&$("inv"))new MutationObserver(sync).observe($("inv"),{childList:true,subtree:true,characterData:true});
 sync();
+
 })();

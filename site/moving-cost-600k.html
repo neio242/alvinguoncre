@@ -20,8 +20,8 @@
 <link rel="stylesheet" href="style.css">
 <script>const SITE={name:"Alvin Guo",license:"297862",brokerage:"Cary Raleigh Realty",wechat:"neio24",phone:"919-904-3912",email:"alvin.ncre@gmail.com"};</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://alvinguonc.com/"},{"@type":"ListItem","position":2,"name":"60 万每月养房成本","item":"https://alvinguonc.com/moving-cost-600k"}]}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"60 万买在 Cary，每个月养房要多少钱？","datePublished":"2026-12-21","dateModified":"2026-12-28","author":{"@id":"https://alvinguonc.com/who#alvin"},"publisher":{"@id":"https://alvinguonc.com/who#alvin"},"mainEntityOfPage":"https://alvinguonc.com/moving-cost-600k"}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"每月 850–1000 美元够覆盖全部开销吗？","acceptedAnswer":{"@type":"Answer","text":"不够。这个数只覆盖地税、房屋保险、HOA 和房屋维护预留金四项，不含房贷本金利息、水电燃气、网络、草坪、特别评估费和一次性维修。"}},{"@type":"Question","name":"文中的 600,000 是成交价还是县政府评估值？","acceptedAnswer":{"@type":"Answer","text":"地税计算假设县里的应税估值也是 600,000 美元。成交价和 assessed value 不能直接画等号，具体房子要查该 parcel 的应税估值和税区。"}},{"@type":"Question","name":"同样叫 Cary，税率为什么不一样？","acceptedAnswer":{"@type":"Answer","text":"Cary 横跨 Wake County 和 Durham County。本文 0.9046% 是 Wake 部分；Durham County 部分为 0.9467%。Morrisville 同样跨县，Wake 0.8871%、Durham 0.9292%。"}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"60 万买在 Cary，每个月养房要多少钱？","datePublished":"2026-12-21","dateModified":"2026-12-28","author":{"@id":"https://alvinguonc.com/who#alvin","name":"Alvin Guo","url":"https://alvinguonc.com/who"},"publisher":{"@id":"https://alvinguonc.com/who#alvin"},"mainEntityOfPage":"https://alvinguonc.com/moving-cost-600k","inLanguage":"zh-CN","url":"https://alvinguonc.com/moving-cost-600k"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"$850–$1,000 够覆盖全部开销吗？","acceptedAnswer":{"@type":"Answer","text":"不够。这个数只覆盖地税、房屋保险、HOA 和房屋维护预留金四项，不含房贷本金利息、水电燃气、网络、草坪、特别评估费和一次性维修。"}},{"@type":"Question","name":"$600,000 是成交价还是县政府估值？","acceptedAnswer":{"@type":"Answer","text":"地税计算假设县里的应税估值也是 600,000 美元。成交价和 assessed value 不能直接画等号，具体房子要查该 parcel 的应税估值和税区。"}},{"@type":"Question","name":"同样叫 Cary，税率为什么不一样？","acceptedAnswer":{"@type":"Answer","text":"Cary 横跨 Wake County 和 Durham County。本文 0.9046% 是 Wake 部分；Durham County 部分为 0.9467%。Morrisville 同样跨县，Wake 0.8871%、Durham 0.9292%。"}},{"@type":"Question","name":"同样 60 万美元，Cary 和 Apex 每月地税差多少？","acceptedAnswer":{"@type":"Answer","text":"按下表 Wake 县两个税区和同样 60 万美元应税估值，Cary 每月 452.30 美元，Apex 每月 455.30 美元，差 3 美元。换成具体房子，先核对税区和应税估值。收到了新估值，可以单独算估值变化对月账的影响。"}}]}</script>
 <style>
 :root{--pine-950:#0B241D;--pine-900:#193D32;--pine-700:#275340;--pine-500:#387458;--paper:#F8F6F0;--surface:#FFFEFA;--amber:#DFBD78;--amber-deep:#8D6128;--clay:#BF5B3D;--teal:#3E9C8C;--line:rgba(12,56,51,.13);--ink:#223027;--soft:#515D55}
 body{background:var(--paper);color:var(--ink)}
@@ -61,7 +61,7 @@ strong{color:var(--pine-900);font-weight:800}
 .ctrls{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:14px;margin-bottom:16px}
 .cf{display:flex;flex-direction:column;gap:6px}
 .cf label{font-size:.78rem;font-weight:800;color:var(--pine-900)}
-.cf select{border:1.5px solid var(--line);border-radius:10px;padding:9px 11px;font-size:.9rem;font-family:var(--sans);color:var(--ink);background:#fff;outline:none}
+.cf select,.cf input[type=number]{width:100%;min-width:0;box-sizing:border-box;border:1.5px solid var(--line);border-radius:10px;padding:9px 11px;font-size:.9rem;font-family:var(--sans);color:var(--ink);background:#fff;outline:none}
 .cf select:focus{border-color:var(--pine-500);box-shadow:0 0 0 3px rgba(42,124,110,.16)}
 .cf input[type=range]{width:100%;accent-color:var(--amber-deep)}
 .cf .rv{font-family:var(--serif);font-weight:800;color:var(--amber-deep);font-size:.95rem}
@@ -114,7 +114,7 @@ tr.hl .tbar i{background:linear-gradient(90deg,#D9765A,var(--clay))}
 </style>
 
 <link rel="stylesheet" href="/brand-editorial.css">
-<link rel="stylesheet" href="/tool-connect.css"><script defer src="/tool-connect.js"></script></head>
+<link rel="stylesheet" href="/tool-connect.css?v=20261228b"><script defer src="/tool-connect.js?v=20261228b"></script></head>
 <body>
 <div id="prog"></div>
 <header><nav class="nav" aria-label="主导航">
@@ -144,21 +144,27 @@ tr.hl .tbar i{background:linear-gradient(90deg,#D9765A,var(--clay))}
 <h2 id="four">每月这四笔钱</h2>
 <p>按<strong>应税估值 $600,000、位于 Wake County 的 Cary</strong> 算：县税加镇税综合 <strong>0.9046%</strong>，一年地税 $5,427.60，摊到每月 <strong>$452.30</strong>。</p>
 
-<div class="calc rise">
+<div class="calc rise" id="monthlyCalc">
 <div class="ctrls">
-<div class="cf"><label for="hoa">HOA 每月 <span class="rv" id="hoaV">$75</span></label><input id="hoa" type="range" min="0" max="200" step="25" value="75"></div>
+<div class="cf"><label for="taxArea">参考税区（按门牌核实）</label><select id="taxArea"></select></div>
+<div class="cf"><label for="taxValue">应税估值假设（美元）</label><input type="number" id="taxValue" min="1" step="any" value="600000"></div>
+<div class="cf"><label for="homePrice">维护按房价（美元）算</label><input type="number" id="homePrice" min="1" step="any" value="600000"></div>
+</div>
+<p class="note" id="taxBasis"></p>
+<div class="ctrls">
+<div class="cf"><label for="hoa">HOA 每月 <span class="rv" id="hoaV">$75</span></label><input id="hoa" type="number" min="0" step="any" value="75"></div>
 <div class="cf"><label for="ins">房屋保险／月</label><select id="ins"><option value="150" selected>$150（预算占位）</option><option value="200">$200</option><option value="250">$250</option><option value="300">$300</option></select></div>
 <div class="cf"><label for="mnt">维护预留／年</label><select id="mnt"><option value="0.005" selected>房价 0.5%（新房）</option><option value="0.01">房价 1%（老房）</option></select></div>
 </div>
 <div class="segbar" id="bar" role="img" aria-label="四项持有成本占比">
 <i id="sTax" style="background:#275340"></i><i id="sIns" style="background:#3E9C8C"></i><i id="sHoa" style="background:#DFBD78"></i><i id="sMnt" style="background:#BF5B3D"></i>
 </div>
-<div class="seglg"><span><i style="background:#275340"></i>地税 $452.30</span><span><i style="background:#3E9C8C"></i>保险 <b id="lgIns">$150</b></span><span><i style="background:#DFBD78"></i>HOA <b id="lgHoa">$75</b></span><span><i style="background:#BF5B3D"></i>维护 <b id="lgMnt">$250</b></span></div>
+<div class="seglg"><span><i style="background:#275340"></i>地税 <b id="lgTax">$452.30</b></span><span><i style="background:#3E9C8C"></i>保险 <b id="lgIns">$150</b></span><span><i style="background:#DFBD78"></i>HOA <b id="lgHoa">$75</b></span><span><i style="background:#BF5B3D"></i>维护 <b id="lgMnt">$250</b></span></div>
 <div class="total"><span class="t" id="totalN">$927.30</span><span class="l">每月合计 · 不含房贷本息与水电</span></div>
 <div class="acts"><button type="button" class="solid" id="copySum">复制这份月账</button><button type="button" id="resetCalc">回到默认</button></div>
 </div>
 
-<aside class="alvin-bridge" data-alvin-tool="cost" aria-label="相关分析与收藏"><div class="alvin-context" hidden></div><div class="alvin-row"><button type="button" class="alvin-book">收藏此结论</button><span class="alvin-related-label">还想看：</span><a href="/tools/relocation-check">算买房所需现金</a><a href="/rent-first-or-buy">对照租买总账</a><span class="alvin-book-status" role="status"></span></div></aside><div class="tscroll"><table class="cost">
+<aside class="alvin-bridge" data-alvin-tool="cost" aria-label="相关分析与收藏"><div class="alvin-context" hidden></div><div class="alvin-row"><button type="button" class="alvin-book">收藏此结论</button><span class="alvin-related-label">还想看：</span><a href="/tools/relocation-check">算买房所需现金</a><a href="/rent-first-or-buy">对照租买总账</a><span class="alvin-book-status" role="status"></span></div></aside><p class="note">下表保留 Cary 的 60 万美元原例，方便和上面你改过的月账对照。</p><div class="tscroll"><table class="cost">
 <tr><th>项目</th><th>月预算</th><th>怎么来的</th></tr>
 <tr><td>房产税</td><td class="num">$452.30</td><td>Cary（Wake）综合 0.9046% × $600,000 ÷ 12</td></tr>
 <tr><td>房屋保险</td><td class="num">$150</td><td><strong>预算占位，不是报价</strong>；按地址、屋顶、房龄、保额询价</td></tr>
@@ -210,8 +216,10 @@ tr.hl .tbar i{background:linear-gradient(90deg,#D9765A,var(--clay))}
 <a href="/tools/relocation-check">打开落地 10 问 →</a>
 </div>
 
-<h2>三个常被问到的</h2>
+<h2>常见问题</h2>
 <div class="faq">
+<div class="faq-item"><button class="faq-q" aria-expanded="false">同样 60 万美元，Cary 和 Apex 每月地税差多少？<span class="ic">＋</span></button><div class="faq-a"><div><p>按下表 Wake 县两个税区和同样 60 万美元应税估值，Cary 每月 452.30 美元，Apex 每月 455.30 美元，差 3 美元。换成具体房子，先核对税区和应税估值。收到了新估值，可以单独算<a href="/tax-reassessment#calc">估值变化对月账的影响</a>。</p></div></div></div>
+
 <div class="faq-item"><button class="faq-q" aria-expanded="false">$850–$1,000 够覆盖全部开销吗？<span class="ic">＋</span></button><div class="faq-a"><div><p>不够。只覆盖地税、保险（按 $150 预算）、HOA 和维护预留四项。<strong>不含</strong>房贷本息、水电燃气、网络、草坪、特别评估费、PMI 和一次性维修。</p></div></div></div>
 <div class="faq-item"><button class="faq-q" aria-expanded="false">$600,000 是成交价还是县政府估值？<span class="ic">＋</span></button><div class="faq-a"><div><p>本文假设应税估值也是 $600,000。<strong>成交价和 assessed value 不能画等号</strong>，具体房子要查该 parcel 的应税估值和税区。</p></div></div></div>
 <div class="faq-item"><button class="faq-q" aria-expanded="false">同样叫 Cary，税率为什么不一样？<span class="ic">＋</span></button><div class="faq-a"><div><p>Cary 跨 Wake 和 Durham 两县。本文 0.9046% 是 Wake 部分，Durham County 部分 0.9467%。还要看该 parcel 有没有其他税区项目。</p></div></div></div>
@@ -258,8 +266,37 @@ tr.hl .tbar i{background:linear-gradient(90deg,#D9765A,var(--clay))}
 function $(i){return document.getElementById(i);}
 function money(n){return "$"+n.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});}
 function money0(n){return "$"+Math.round(n).toLocaleString("en-US");}
-var TAX=452.30, PRICE=600000;
+var TAX=452.30, PRICE=600000,areas={};
+Array.from($("townTable").querySelectorAll("tr")).slice(1).forEach(function(row){
+  var name=row.cells[0].textContent.trim(),town=name.split(" · ")[0];
+  areas[town]={name:name,rate:parseFloat(row.cells[1].textContent)};
+  var op=document.createElement("option");
+  op.value=town;op.textContent=name;
+  $("taxArea").appendChild(op);
+});
+$("taxArea").value="Cary";
+window.AlvinCostRate=function(rate){
+  if(rate<0||rate>5)return;
+  areas.custom={name:"带入的税率假设",rate:rate};
+  var op=document.createElement("option");op.value="custom";op.textContent="带入的税率 "+rate+"%";
+  $("taxArea").appendChild(op);$("taxArea").value="custom";calc();
+};
 function calc(){
+  var area=areas[$("taxArea").value],assessed=+$("taxValue").value;
+  PRICE=+$("homePrice").value;
+  var valid=area&&$("hoa").value!==""&&+$("hoa").value>=0&&+$("hoa").value<=1e10&&assessed>0&&PRICE>0&&assessed<=1e10&&PRICE<=1e10;
+  $("copySum").disabled=!valid;
+  if(!valid){
+    $("taxBasis").textContent="请填正数估值、房价和每月 HOA，没有 HOA 填 0。";
+    $("totalN").textContent="—";
+    ["lgTax","lgIns","lgHoa","lgMnt"].forEach(function(k){$(k).textContent="—";});
+    $("bar").style.visibility="hidden";return null;
+  }
+  $("bar").style.visibility="";
+  TAX=assessed*area.rate/1200;
+  $("lgTax").textContent=money(TAX);
+  $("taxBasis").textContent=area.name+" · "+area.rate+"%。房价和应税估值可以不同。"+($("taxArea").value==="Chapel Hill"?"未含学区附加税，请按地址复核。":"特殊税费另核实。");
+
   var hoa=+$("hoa").value, ins=+$("ins").value, rate=+$("mnt").value;
   var mnt=PRICE*rate/12, tot=TAX+ins+hoa+mnt;
   $("hoaV").textContent=money0(hoa);
@@ -273,11 +310,12 @@ function calc(){
   $("sMnt").style.width=(mnt/tot*100)+"%";
   return {hoa:hoa,ins:ins,mnt:mnt,tot:tot,rate:rate};
 }
-["hoa","ins","mnt"].forEach(function(id){$(id).addEventListener("input",calc);});
-$("resetCalc").addEventListener("click",function(){$("hoa").value=75;$("ins").value="150";$("mnt").value="0.005";calc();});
+["hoa","ins","mnt","taxArea","taxValue","homePrice"].forEach(function(id){$(id).addEventListener("input",calc);$(id).addEventListener("change",calc);});
+$("resetCalc").addEventListener("click",function(){$("taxArea").value="Cary";$("taxValue").value=$("homePrice").value=600000;$("hoa").value=75;$("ins").value="150";$("mnt").value="0.005";calc();});
 $("copySum").addEventListener("click",function(){
   var c=calc();
-  var txt="【60 万 Cary 每月养房账】\n房产税 "+money(TAX)+"（Wake+Cary 综合 0.9046%）\n房屋保险 "+money0(c.ins)+"（预算占位，非报价）\nHOA "+money0(c.hoa)+"\n维护预留 "+money0(c.mnt)+"（房价 "+(c.rate*100).toFixed(1)+"%/年）\n合计 "+money(c.tot)+" / 月\n不含房贷本息与水电等生活账单。经验预算，非承诺。\n— Alvin Guo · NC 执照 297862 · alvinguonc.com/moving-cost-600k";
+  if(!c)return;
+  var txt="【"+areas[$("taxArea").value].name+" 每月养房账】房价 "+money0(PRICE)+"，应税估值假设 "+money0(+$("taxValue").value)+"。\n"+$("taxBasis").textContent+"\n房产税 "+money(TAX)+"\n房屋保险 "+money0(c.ins)+"（预算占位，非报价）\nHOA "+money0(c.hoa)+"\n维护预留 "+money0(c.mnt)+"（房价 "+(c.rate*100).toFixed(1)+"%/年）\n合计 "+money(c.tot)+" / 月\n不含房贷本息与水电等生活账单。经验预算，非承诺。\n— Alvin Guo · NC 执照 297862 · alvinguonc.com/moving-cost-600k";
   var t=$("toast");
   function ok(){if(t){t.textContent="已复制，去微信粘贴";t.classList.add("show");setTimeout(function(){t.classList.remove("show");},2200);}}
   if(window.AlvinToolConnect){window.AlvinToolConnect.copy(txt);return;}

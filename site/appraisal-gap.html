@@ -20,8 +20,8 @@
 <link rel="stylesheet" href="style.css">
 <script>const SITE={name:"Alvin Guo",license:"297862",brokerage:"Cary Raleigh Realty",wechat:"neio24",phone:"919-904-3912",email:"alvin.ncre@gmail.com"};</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://alvinguonc.com/"},{"@type":"ListItem","position":2,"name":"估价低了怎么办","item":"https://alvinguonc.com/appraisal-gap"}]}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"北卡买房，银行估价比我的成交价低了几万美元，我必须自己掏现金补差价吗？","datePublished":"2026-12-16","dateModified":"2026-12-28","author":{"@id":"https://alvinguonc.com/who#alvin"},"publisher":{"@id":"https://alvinguonc.com/who#alvin"},"mainEntityOfPage":"https://alvinguonc.com/appraisal-gap"}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"估价低了，我要补的是全额差额吗？","acceptedAnswer":{"@type":"Answer","text":"不是。银行按成交价与估价较低者算 LTV，所以额外现金约等于差额乘以贷款成数（1 减首付比例）。例如差额 25000、首付 20%（贷款成数 80%），额外现金约 20000。首付比例越高，缺口越小。"}},{"@type":"Question","name":"卖家必须降价吗？","acceptedAnswer":{"@type":"Answer","text":"不必须。除非合同有条款要求，降价是谈判不是义务。卖家可以不降，然后看你还愿不愿意补现金。"}},{"@type":"Question","name":"可以申请重新估价吗？","acceptedAnswer":{"@type":"Answer","text":"可以走 Reconsideration of Value（ROV），但每个 appraisal 通常最多一次，是否改值由估价师与贷款机构决定。ROV 不是换估价师重抽一次，而是让现有报告被复核。"}},{"@type":"Question","name":"估价低了能在尽调期内退出吗？","acceptedAnswer":{"@type":"Answer","text":"可以。尽调期内书面通知终止，诚意金通常退、尽调费不退。截止日是约定日期下午 5:00，晚一分钟也算过期；期后再退出通常构成买家违约。"}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"北卡买房，银行估价比我的成交价低了几万美元，我必须自己掏现金补差价吗？","datePublished":"2026-12-16","dateModified":"2026-12-28","author":{"@id":"https://alvinguonc.com/who#alvin","name":"Alvin Guo","url":"https://alvinguonc.com/who"},"publisher":{"@id":"https://alvinguonc.com/who#alvin"},"mainEntityOfPage":"https://alvinguonc.com/appraisal-gap","inLanguage":"zh-CN","url":"https://alvinguonc.com/appraisal-gap"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"我要补的是全额差额吗？","acceptedAnswer":{"@type":"Answer","text":"不是。银行按成交价与估价较低者算 LTV，所以额外现金约等于差额乘以贷款成数（1 减首付比例）。例如差额 25000、首付 20%（贷款成数 80%），额外现金约 20000。首付比例越高，缺口越小。"}},{"@type":"Question","name":"卖家必须降价吗？","acceptedAnswer":{"@type":"Answer","text":"不必须。除非合同有条款要求，降价是谈判不是义务。卖家可以不降，然后看你还愿不愿意补现金。"}},{"@type":"Question","name":"能申请重新估价吗？","acceptedAnswer":{"@type":"Answer","text":"可以走 Reconsideration of Value（ROV），但每个 appraisal 通常最多一次，是否改值由估价师与贷款机构决定。ROV 不是换估价师重抽一次，而是让现有报告被复核。"}},{"@type":"Question","name":"尽调期内能退出吗？","acceptedAnswer":{"@type":"Answer","text":"可以。尽调期内书面通知终止，诚意金通常退、尽调费不退。截止日是约定日期下午 5:00，晚一分钟也算过期；期后再退出通常构成买家违约。"}},{"@type":"Question","name":"估价低了，旧房还在卖，现金缺口会不会算重复？","acceptedAnswer":{"@type":"Answer","text":"贷款少批的部分，先看过户时能不能补上。旧房每月还要花的钱，单独按两套房重叠的月数算。两份结果可一起收藏，再与正常成交要备的现金核对。"}}]}</script>
 <style>
 :root{--pine-950:#102D26;--pine-900:#193D32;--pine-700:#275340;--moss:#387458;--amber:#DFBD78;--amber-deep:#8D6128;--clay:#C05F3C;--teal:#2E8C93;--indigo:#3D5A8A;
 --bg:#F8F6F0;--surface:#FFFEFA;--inset:#EEEAE1;--line:#D4CDC0;--line-soft:#E0DCD2;--ink:#223027;--soft:#515D55;--on-dark:#F5F3E9;--on-dark-soft:#D2DED5;
@@ -95,6 +95,7 @@ strong{color:var(--pine-950);font-weight:800}
 </style>
 
 <link rel="stylesheet" href="/brand-editorial.css">
+<link rel="stylesheet" href="/tool-connect.css?v=20261228b"><script defer src="/tool-connect.js?v=20261228b"></script>
 </head>
 <body>
 <div id="prog"></div>
@@ -132,6 +133,7 @@ strong{color:var(--pine-950);font-weight:800}
 </div>
 <p class="formula" id="fLine">—</p>
 <div class="cacts"><button class="solid" type="button" id="copyCalc">复制这份测算</button><button type="button" id="resetCalc">回到默认</button></div>
+<aside class="alvin-bridge" data-alvin-tool="gap" aria-label="收藏测算"><div class="alvin-row"><button type="button" class="alvin-book">收藏此结论</button><span class="alvin-book-status" role="status"></span></div></aside>
 </div>
 
 <p>这就是谈判桌上要解决的数：卖家降价、双方分摊、卖家出 closing credit、或你自己补。相关贷款路径见<a href="/h1b-mortgage">H-1B 与薄信用怎么贷</a>。</p>
@@ -160,6 +162,8 @@ strong{color:var(--pine-950);font-weight:800}
 
 <h2>常见问题</h2>
 <div class="faq">
+<div class="faq-item"><button class="faq-q" aria-expanded="false">估价低了，旧房还在卖，现金缺口会不会算重复？<span class="ic">＋</span></button><div class="faq-a"><div><p>贷款少批的部分，先看过户时能不能补上。旧房每月还要花的钱，单独按<a href="/buy-before-sell#calc">两套房重叠的月数</a>算。两份结果可一起收藏，再与<a href="/tools/relocation-check">正常成交要备的现金</a>核对。</p></div></div></div>
+
 <div class="faq-item"><button class="faq-q" aria-expanded="false">我要补的是全额差额吗？<span class="ic">＋</span></button><div class="faq-a"><div><p>不是。额外现金约等于差额 × 贷款成数（1 − 首付%）。差额 25,000、首付 20% 时约 20,000。首付越高缺口越小。</p></div></div></div>
 <div class="faq-item"><button class="faq-q" aria-expanded="false">卖家必须降价吗？<span class="ic">＋</span></button><div class="faq-a"><div><p>不必须。除非合同有条款要求，降价是谈判不是义务。卖家可以不降，然后看你还愿不愿意补现金。</p></div></div></div>
 <div class="faq-item"><button class="faq-q" aria-expanded="false">能申请重新估价吗？<span class="ic">＋</span></button><div class="faq-a"><div><p>可以走 ROV，但每个 appraisal 通常最多一次，是否改值由估价师和贷款机构决定。ROV 不是换估价师重抽一次，是让现有报告被复核。</p></div></div></div>
@@ -208,6 +212,16 @@ function num(i){var v=parseFloat($(i).value);return isFinite(v)?v:0;}
 function money(x){var s=Math.round(Math.abs(x)).toString().replace(/\B(?=(\d{3})+(?!\d))/g,",");return (x<0?"-$":"$")+s;}
 function toast(m){var t=$("toast");if(!t)return;t.textContent=m;t.classList.add("show");clearTimeout(toast._t);toast._t=setTimeout(function(){t.classList.remove("show");},2200);}
 function calc(){
+  var invalid="price appr down".split(" ").some(function(id){
+    var el=$(id),x=+el.value;
+    return el.value===""||!Number.isFinite(x)||x<0||x>1e10||(el.max!==""&&x>+el.max)||
+      ("price appr".split(" ").includes(id)&&x===0)||(id==="mon"&&(x<1||!Number.isInteger(x)));
+  });
+  $("copyCalc").disabled=invalid;
+  if(invalid){
+    "oByPrice oByAppr oGap".split(" ").forEach(function(id){$(id).textContent="—";});
+    $("fLine").textContent="请核对输入，填好有效数字再算。";return null;
+  }
   var p=num("price"),a=num("appr"),d=Math.min(100,Math.max(0,num("down")))/100;
   var ltv=1-d;
   var byP=p*ltv, byA=Math.min(p,a)*ltv;
@@ -216,7 +230,7 @@ function calc(){
   $("oByPrice").textContent=money(byP);
   $("oByAppr").textContent=money(byA);
   $("oGap").textContent=money(gap);
-  $("fLine").innerHTML="<b>公式：</b>额外现金 ＝ 差额 × 贷款成数。本例差额 "+money(diff)+" × 贷款成数 "+(ltv*100).toFixed(0)+"%（首付 "+(d*100).toFixed(0)+"%）＝ <b>"+money(gap)+"</b>。"
+  $("fLine").innerHTML="<b>公式：</b>额外现金 ＝ 差额 × 贷款成数。本例差额 "+money(diff)+" × 贷款成数 "+ +(ltv*100).toFixed(3)+"%（首付 "+ +(d*100).toFixed(3)+"%）＝ <b>"+money(gap)+"</b>。"
     +(a>=p?"估价不低于成交价，银行按成交价算，没有额外缺口。":"首付比例越高，缺口越小；低首付产品缺口更接近全额差额。")
     +" 实际以 lender 书面 Loan Estimate 为准，本工具为算术演示。";
   return {p:p,a:a,d:d,ltv:ltv,byP:byP,byA:byA,gap:gap,diff:diff};
@@ -224,8 +238,9 @@ function calc(){
 ["price","appr","down"].forEach(function(i){$(i).addEventListener("input",calc);});
 $("resetCalc").addEventListener("click",function(){$("price").value=500000;$("appr").value=475000;$("down").value=20;calc();});
 $("copyCalc").addEventListener("click",function(){
-  var c=calc();
-  var txt="【估价缺口测算】成交价 "+money(c.p)+"，银行估价 "+money(c.a)+"，首付 "+(c.d*100).toFixed(0)+"%（贷款成数 "+(c.ltv*100).toFixed(0)+"%）。\n按成交价可贷 "+money(c.byP)+"；按估价可贷 "+money(c.byA)+"。\n额外现金缺口 "+money(c.gap)+" ＝ 差额 "+money(c.diff)+" × 贷款成数。\n退出窗口只有尽调期，截止日下午 5:00；期内退出诚意金退、尽调费不退。ROV 每个 appraisal 通常一次。\n算术演示非承诺，以 lender 书面文件为准。— Alvin Guo · NC 执照 297862 · alvinguonc.com/appraisal-gap";
+  var c=calc();if(!c)return;
+  var txt="【估价缺口测算】成交价 "+money(c.p)+"，银行估价 "+money(c.a)+"，首付 "+ +(c.d*100).toFixed(3)+"%（贷款成数 "+ +(c.ltv*100).toFixed(3)+"%）。\n按成交价可贷 "+money(c.byP)+"；按估价可贷 "+money(c.byA)+"。\n额外现金缺口 "+money(c.gap)+" ＝ 差额 "+money(c.diff)+" × 贷款成数。\n退出窗口只有尽调期，截止日下午 5:00；期内退出诚意金退、尽调费不退。ROV 每个 appraisal 通常一次。\n算术演示非承诺，以 lender 书面文件为准。— Alvin Guo · NC 执照 297862 · alvinguonc.com/appraisal-gap";
+  if(window.AlvinToolConnect){window.AlvinToolConnect.copy(txt);return;}
   if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(function(){toast("已复制，去微信粘贴");},function(){toast("复制失败，请手动复制");});}else{toast("此浏览器不支持自动复制");}
 });
 calc();
