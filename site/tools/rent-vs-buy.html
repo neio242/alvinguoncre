@@ -225,8 +225,8 @@ footer{background:var(--forest-900);color:var(--on-dark-soft);padding:34px 0 28p
 .deck:has(.hpi details[open]){position:static}
 </style>
 
-<link rel="stylesheet" href="/brand-editorial.css">
-<link rel="stylesheet" href="/tool-connect.css?v=20261228b"><script defer src="/tool-connect.js?v=20261228c"></script></head>
+<link rel="stylesheet" href="/brand-editorial.css?v=20261229a">
+<link rel="stylesheet" href="/tool-connect.css?v=20261229a"><script defer src="/tool-connect.js?v=20261229a"></script></head>
 <body>
 <div id="prog"></div>
 <header>
@@ -422,9 +422,9 @@ footer{background:var(--forest-900);color:var(--on-dark-soft);padding:34px 0 28p
         <label class="sub" for="leadSub"><input id="leadSub" type="checkbox" name="订阅每月更新" value="是"><span><b>另外，我愿意每月收到一次</b>北卡搬迁成本与政策更新。<b>默认不勾</b>；不勾也会正常收到你这次的解读。这是一次联系同意，不是长期订阅。</span></label>
         <div class="lf"><label for="leadPack">随信发给我的精炼摘要（只读，自动生成）</label><textarea id="leadPack" name="精炼摘要" rows="4" readonly></textarea></div>
         <div class="lbar"><button class="btn solid" type="submit" id="leadSend">只发本页给 Alvin →</button><span class="lmsg" id="leadMsg" role="status" aria-live="polite">填个联系方式就能发；不填也能继续用本页。</span></div>
-        <p style="font-size:.75rem;color:var(--soft);margin-top:11px">提交即表示你同意我用你留的方式联系你一次。表单由 Formspree 传输。工作时间微信 6 小时内回。</p>
+        <p style="font-size:.75rem;color:var(--soft);margin-top:11px">网页表单由 Formspree 传输。提交即同意我就本次咨询联系你。工作时间微信 6 小时内回。</p>
       </form>
-      <div class="lok" id="leadOk" style="display:none">已收到！我会结合你这组假设尽快回你<small>急事可直接微信 neio24 或短信 919-904-3912。</small></div>
+      <div class="lok" id="leadOk" style="display:none">网页表单已提交，暂时无法确认邮件送达。<small>急事可直接微信 neio24 或短信 919-904-3912。</small></div>
     </div>
 
     <h2 class="sec">别在这儿重复算</h2>
@@ -713,7 +713,7 @@ $("leadForm").addEventListener("submit",function(e){
   if(!LAST||b.disabled){m.textContent="先核对输入，重新测算后再发。";return;}
   $("leadPack").value=packEmail(LAST.v,LAST.m);
   b.disabled=true;b.textContent="发送中…";m.className="lmsg";m.textContent="正在发送…";
-  fetch("https://formspree.io/f/xaejpjaw",{method:"POST",body:new FormData($("leadForm")),headers:{Accept:"application/json"}})
+  ;(window.AlvinToolConnect?.submitForm($("leadForm"))||Promise.reject(new Error("请刷新后重试，或直接微信联系 neio24。")))
   .then(function(r){
     if(r.ok){$("leadForm").style.display="none";$("leadOk").style.display="block";$("leadOk").scrollIntoView({behavior:"smooth",block:"center"});return null;}
     return r.text().then(function(t){var d="";try{var j=JSON.parse(t);if(j&&j.errors)d=j.errors.map(function(x){return x.message;}).join("；");}catch(_){}throw new Error("HTTP "+r.status+(d?"："+d:""));});

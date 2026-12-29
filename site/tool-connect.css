@@ -33,3 +33,58 @@
 .alvin-carried{margin:10px 0;padding:11px 14px;font:500 15px/1.6 system-ui;color:#204535;background:#eaf0e3;border-left:3px solid #9b7944;border-radius:4px}
 .alvin-carried button{padding:5px 7px;margin-left:8px;font:inherit;color:inherit;background:transparent;border:0;text-decoration:underline;cursor:pointer}
 input[aria-invalid=true]{outline:2px solid #ae4b2b;outline-offset:1px}
+
+.alvin-dialog .alvin-actions{display:flex;justify-content:space-between;align-items:center;gap:4px 12px;flex-wrap:wrap}
+.alvin-dialog p.alvin-address{font-size:14px;margin:8px 0 2px;user-select:text}
+.alvin-dialog .alvin-online{margin:9px 0 0;border:0;border-top:1px solid #cfc4ae;padding:9px 0 0;background:transparent;color:#285344}
+.alvin-dialog .alvin-online summary{display:list-item;list-style:disclosure-closed inside;color:#285344;cursor:pointer;padding:10px 0;font:600 15px/1.5 system-ui}
+.alvin-dialog .alvin-online[open] summary{list-style-type:disclosure-open}
+.alvin-dialog .alvin-online summary::after{display:none}
+.alvin-dialog .alvin-online .alvin-note{font-size:14px;margin-top:8px}
+.alvin-dialog #alvinCopyState{font-size:14px;margin-top:10px}
+.alvin-dialog #alvinPasteMail+.alvin-small{margin-right:18px}
+form button.alvin-single{color:inherit;background:transparent;border:0;text-decoration:underline;text-underline-offset:3px;cursor:pointer;font:600 14px/1.5 system-ui;min-height:44px;margin:0;padding:7px 6px;width:auto;box-shadow:none}
+form button.alvin-single:disabled{opacity:.55;cursor:default}
+.alvin-single-hint:not(:empty){display:block;flex-basis:100%;font-size:14px;line-height:1.5;overflow-wrap:anywhere}
+
+/* Keep controls usable even when the keyboard or an in-app browser reduces the viewport. */
+.alvin-dialog{max-height:88vh;max-height:88dvh}
+.alvin-dialog .alvin-entry>*{min-width:0;overflow-wrap:anywhere}
+.alvin-dialog .alvin-entry b,.alvin-dialog .alvin-entry small,.alvin-dialog .alvin-dhead h2{overflow-wrap:anywhere}
+@media(max-width:1024px){
+  #alvinTray{position:static;z-index:auto;min-height:44px;padding:8px 11px;box-shadow:none;white-space:nowrap;line-height:1.4;font-size:14px;border:1px solid #102d26;color:#f9dc9d;background:#102d26;width:auto}
+  #tools #alvinTray{margin:0 0 15px}
+  .alvin-row .alvin-book{min-height:44px}
+  .alvin-row .alvin-related-label{flex-basis:100%;font-size:14px}
+  .alvin-row a{min-height:44px}
+  .alvin-dialog .alvin-dbody input,.alvin-dialog .alvin-dbody select,.alvin-dialog .alvin-dbody textarea,#leadDemo input,#leadDemo textarea,#zipSelect{font-size:16px;min-width:0;max-width:100%;box-sizing:border-box}
+  .alvin-dialog .alvin-dhead{position:static}
+  .alvin-dialog .alvin-dhead button,.alvin-dialog button.alvin-small,.alvin-dialog .alvin-entry button{min-height:44px;min-width:44px}
+  .alvin-dialog .alvin-entry label{display:block}
+  .alvin-dialog input,.alvin-dialog textarea,.alvin-dialog select{scroll-margin-block:18px}
+  .alvin-dialog .alvin-actions{gap:0 12px}
+}
+@media(max-width:365px){
+  .alvin-row{gap:8px}
+  .alvin-row .alvin-book,#alvinTray{padding:8px}
+  .alvin-row .alvin-book svg,#alvinTray svg{display:none}
+  .alvin-dialog .alvin-dhead,.alvin-dialog .alvin-dbody{padding:12px}
+  .alvin-dialog .alvin-dhead h2{font-size:19px}
+}
+@media(max-height:450px){
+  .alvin-dialog .alvin-dhead{position:static;padding:8px 14px;align-items:center}
+}
+
+@media(max-width:1024px){
+  .alvin-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,130px),1fr));gap:9px}
+  .alvin-row .alvin-book,.alvin-row #alvinTray,.alvin-row a{justify-content:center;text-align:center;min-width:0;margin:0}
+  .alvin-row .alvin-related-label,.alvin-row .alvin-book-status{grid-column:1/-1}
+  .alvin-row .alvin-related-label{margin-bottom:-4px}
+  .alvin-row a{line-height:1.45;height:100%}
+  .alvin-row #alvinTray span{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Noto Sans SC",sans-serif}
+  .alvin-dialog .alvin-dbody,.alvin-dialog .alvin-entry{overflow-wrap:anywhere}
+}
+
+.alvin-saved-menu{display:block;text-align:left;min-height:44px;width:100%;background:#102d26;color:#f9dc9d;padding:9px 13px;border:0;border-radius:5px;font:600 16px/1.4 sans-serif;cursor:pointer}
+.alvin-saved-menu[hidden]{display:none!important}
+.alvin-dialog input[type=email],.alvin-dialog textarea{font-size:16px}

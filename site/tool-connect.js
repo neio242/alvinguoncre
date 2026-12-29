@@ -1,6 +1,8 @@
 (function(){
 "use strict";
-const panel=document.querySelector(".alvin-bridge");if(!panel&&!document.body.hasAttribute("data-alvin-home"))return;
+const panel=document.querySelector(".alvin-bridge");
+const inquiry=document.body.dataset.alvinInquiry;
+if(!panel&&!inquiry&&!document.body.hasAttribute("data-alvin-home"))return;
 const tool=panel?.dataset.alvinTool||"home";
 const names={menu:"点菜式选镇",zip:"邮编行情图",cost:"每月养房账",rent:"先租还是买",landing:"落地90天",cash:"落地现金自测",radar:"六镇五维对比",life:"六问安家剧本",roi:"投资回报率",four:"以买代租四年对照"};
 const urls={menu:"/menu",zip:"/zip-market-map",cost:"/moving-cost-600k",rent:"/rent-first-or-buy",landing:"/landing-90",cash:"/tools/relocation-check",radar:"/town-radar",life:"/life",roi:"/tools/roi",four:"/tools/rent-vs-buy"};
@@ -8,20 +10,53 @@ const ZIPS={"Cary":["27513","27511","27519","27518"],"Apex":["27502","27523"],"M
 Object.assign(names,{gap:"估价缺口",overlap:"两套房重叠开支",tax:"地税重估",deadline:"尽调截止时间"});
 Object.assign(urls,{gap:"/appraisal-gap",overlap:"/buy-before-sell",tax:"/tax-reassessment",deadline:"/remote-buy"});
 const BOOK='<svg viewBox="0 0 24 24" aria-hidden="true" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3.5h12v17l-6-4-6 4z"/></svg>',key="alvin-tool-collection-v1";
-const $=id=>document.getElementById(id),txt=id=>$(id)?.innerText?.trim()||"",val=id=>$(id)?.value||"",norm=s=>String(s||"").trim(),esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])),money=n=>Number(n).toLocaleString("en-US",{style:"currency",currency:"USD",maximumFractionDigits:0});
+const $=id=>document.getElementById(id),txt=id=>$(id)?.innerText?.trim()||"",val=id=>$(id)?.value||"",norm=s=>String(s||"").trim(),esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])),money=n=>Number(n).toLocaleString("en-US",{style:"currency",currency:"USD",minimumFractionDigits:0,maximumFractionDigits:0});
 let store=null, mode="本机浏览器", entries=[], draft={email:"",note:""}, sending=false;
-try{localStorage.setItem(key+"-check","1");localStorage.removeItem(key+"-check");store=localStorage}catch{try{sessionStorage.setItem(key+"-check","1");sessionStorage.removeItem(key+"-check");store=sessionStorage;mode="本次浏览"}catch{mode="本页暂存"}}
-const tray=document.createElement("button");tray.type="button";tray.className="alvin-tray";tray.id="alvinTray";tray.setAttribute("aria-label","查看我的收藏");document.body.appendChild(tray);
+if(!inquiry)try{localStorage.setItem(key+"-check","1");localStorage.removeItem(key+"-check");store=localStorage}catch{try{sessionStorage.setItem(key+"-check","1");sessionStorage.removeItem(key+"-check");store=sessionStorage;mode="本次浏览"}catch{mode="本页暂存"}}
+const tray=document.createElement("button");tray.type="button";tray.className="alvin-tray";tray.id="alvinTray";tray.setAttribute("aria-label","查看我的收藏");if(!inquiry)document.body.appendChild(tray);
 const dlg=document.createElement("dialog");dlg.className="alvin-dialog";dlg.id="alvinDialog";dlg.setAttribute("aria-label","我的收藏");document.body.appendChild(dlg);
-function renderCount(){tray.hidden=tool==="home"&&!entries.length;tray.innerHTML=BOOK+'<span>我的收藏 · '+entries.length+'</span>'}
+let savedMenu;
+function addSavedMenu(){
+  const list=document.querySelector(".article-menu>div,#mobilePanel");
+  if(!panel||!list||savedMenu)return;
+  savedMenu=document.createElement("button");
+  savedMenu.type="button";savedMenu.className="alvin-saved-menu";
+  savedMenu.onclick=()=>{
+    const menu=savedMenu.closest("details");
+    if(menu)menu.open=false;
+    else if($("menuBtn")?.getAttribute("aria-expanded")==="true")$("menuBtn").click();
+    showTray();
+  };
+  list.appendChild(savedMenu);
+  renderCount();
+}
+if(document.readyState==="loading"||document.readyState==="interactive")document.addEventListener("DOMContentLoaded",addSavedMenu,{once:true});
+else addSavedMenu();
+function renderCount(){
+  if(savedMenu){
+    savedMenu.hidden=!entries.length;
+    savedMenu.textContent="我的收藏 · "+entries.length;
+  }
+  tray.hidden=tool==="home"&&!entries.length;tray.setAttribute("aria-label","查看我的收藏，"+entries.length+" 项");tray.innerHTML=BOOK+'<span>我的收藏 · '+entries.length+'</span>'}
 function readLatest(){if(store)try{const a=JSON.parse(store.getItem(key)||"[]");if(Array.isArray(a))entries=a.filter(e=>e&&typeof e.key==="string"&&typeof e.text==="string").slice(0,40)}catch{}renderCount()}
 function persist(){if(store)try{store.setItem(key,JSON.stringify(entries))}catch{store=null;mode="本页暂存"}renderCount()}
 readLatest();
-function open(title,body){dlg.innerHTML='<div class="alvin-dhead"><h2>'+esc(title)+'</h2><button type="button" data-ac="close">关闭</button></div><div class="alvin-dbody">'+body+'</div>';dlg.scrollTop=0;if(!dlg.open){if(typeof dlg.showModal==="function")dlg.showModal();else dlg.setAttribute("open","")}}
+function open(title,body){dlg.setAttribute("aria-label",title);dlg.innerHTML='<div class="alvin-dhead"><h2>'+esc(title)+'</h2><button type="button" data-ac="close">关闭</button></div><div class="alvin-dbody">'+body+'</div>';dlg.scrollTop=0;if(!dlg.open){if(typeof dlg.showModal==="function")dlg.showModal();else dlg.setAttribute("open","")}}
 const ready=()=>{const b=$("leadSend");return !b||!b.disabled};
 function packLines(){return norm(val("leadPack")).split(/\n+/).filter(s=>s&&!/^来源页：/.test(s))}
 function validPack(){let a=packLines();return ready()&&a.length&&!/还没生成|还没填齐|数字还没填|先出结果|待确认，暂未测算|请先补齐|先答完/.test(a.join(" "))}
 const book=panel?.querySelector(".alvin-book"),status=panel?.querySelector(".alvin-book-status");
+const compact=window.matchMedia("(max-width: 1024px)");
+function placeTray(){
+  if(inquiry)return;
+  if(!compact.matches){document.body.insertBefore(tray,dlg);return}
+  const slot=book||document.querySelector("#tools .section-head");
+  if(slot)slot.after(tray);
+}
+placeTray();
+if(compact.addEventListener)compact.addEventListener("change",placeTray);
+else if(compact.addListener)compact.addListener(placeTray);
+
 const townForZip=z=>Object.keys(ZIPS).find(k=>ZIPS[k].includes(z))||"";
 const option=id=>norm($(id)?.selectedOptions?.[0]?.textContent);
 const inputMoney=id=>money(+val(id));
@@ -163,21 +198,17 @@ function summaryText(){
   const out=["想先核实的事\n"+focus+"。"];
   const budgets=new Set(list.filter(e=>e.budget&&!e.example).map(e=>e.budget));
   if(budgets.size>1)out.push("各镇试算的预算不同，请分开看。");
-  const source=[];
   list.sort((a,b)=>Number(b.ask===focus)-Number(a.ask===focus));
   const versions=new Map();
   for(const e of list)versions.set(e.title,(versions.get(e.title)||0)+1);
   const ordinal=new Map();
   for(const e of list){
-    const path=String(e.url||"").split("#")[0];
-    if(Object.values(urls).includes(path)&&!source.includes(path))source.push(path);
     const legacy=e.budget&&!e.text.includes("预算 $")?"试算 "+money(e.budget)+"。":"";
     ordinal.set(e.title,(ordinal.get(e.title)||0)+1);
     const label=versions.get(e.title)>1?" · 方案 "+ordinal.get(e.title):"";
     out.push("【"+e.title+label+"】"+legacy+(e.brief||e.text));
   }
-  out.push("试算用于核对，不能当作实际报价或预测。不同方案与额外开支请分开看。");
-  if(source.length)out.push("https://alvinguonc.com"+(source.length===1?source[0]:"/#tools"));
+  out.push("仅供核对，非报价或预测。各方案请分开看。");
   return out.join("\n\n");
 }
 function remember(){
@@ -205,6 +236,31 @@ function showTray(notice=""){
     count();
   });
 }
+const mailbox="alvin.ncre@gmail.com",collectionSubject="三角区房产咨询 · 工具收藏";
+const cleanLines=s=>s.replace(/\r\n?/g,"\n").trim();
+const withNote=(summary,note)=>[cleanLines(summary),note.trim()&&"补充说明\n"+cleanLines(note)].filter(Boolean).join("\n\n");
+function mailLink(subject,body=""){
+  // Fixed recipient and subject. Only these local drafts use mailto, never a web URL.
+  const encode=s=>encodeURIComponent(typeof s.toWellFormed==="function"?s.toWellFormed():s.replace(/[\uD800-\uDBFF][\uDC00-\uDFFF]|[\uD800-\uDFFF]/g,c=>c.length===2?c:"�"));
+  return "mailto:"+mailbox+"?subject="+encode(subject)+(body?"&body="+encode(body.replace(/\r\n?|\n/g,"\r\n")):"");
+}
+// Keep large drafts out of URI handlers that might silently cut off the end.
+const draftLimit=1900;
+function compose(subject,body,back,status){
+  const href=mailLink(subject,body);
+  if(href.length>draftLimit){copyDialog(body,back,subject);return}
+  status.textContent="请在邮件里核对后点「发送」。若没打开，复制全文发到 "+mailbox+"。";
+  try{window.location.assign(href)}catch{copyDialog(body,back,subject)}
+}
+function checkPreview(){
+  readLatest();
+  if(version()===previewVersion&&selected().length&&$("alvinPayload")?.textContent===summaryText().replace(/\r\n?/g,"\n"))return true;
+  remember();
+  if(!entries.length){draft={email:"",note:""};excluded.clear();priority=""}
+  showTray("收藏已变，请重新核对后再发。");
+  return false;
+}
+function collectionBody(){return withNote($("alvinPayload").textContent,val("alvinMailNote"))}
 function showForm(){
   readLatest();
   if(version()!==trayVersion||!selected().length){showTray("收藏已变，请重新核对。");return}
@@ -214,48 +270,122 @@ function showForm(){
   const choose=questions.length>1?'<label for="alvinFocus">想让我先看哪件事？</label><select id="alvinFocus">'+questions.map((q,i)=>'<option value="'+i+'" '+(q===priority?'selected':'')+'>'+esc(q)+'</option>').join("")+'</select>':"";
   const localNote=norm(val("leadNote")||val("leadMessage"));
   const importNote=localNote&&selected().some(x=>x.url===urls[tool])?'<button class="alvin-small" type="button" id="alvinImport">带上本页的补充说明</button>':"";
-  open("发给 Alvin · "+selected().length+" 项",choose+'<div class="alvin-summary" id="alvinPayload">'+esc(summaryText())+'</div><button class="alvin-small" type="button" data-ac="copy-summary">复制小结</button><form id="alvinMail"><label for="alvinMailEmail">回复邮箱</label><input required type="email" id="alvinMailEmail" autocomplete="email" placeholder="you@example.com" value="'+esc(draft.email)+'"><label for="alvinMailNote">补充说明（选填）</label><textarea id="alvinMailNote" maxlength="1000" placeholder="有房源链接或想先核实的事，可以写在这里。">'+esc(draft.note)+'</textarea>'+importNote+'<button type="submit" class="alvin-primary" id="alvinMailSend">确认发送给 Alvin</button><p id="alvinMailStatus" role="status" class="alvin-note">只提交上方小结、邮箱和补充说明。由 Formspree 传输，仅用于本次咨询，不订阅。</p></form><button class="alvin-small" type="button" data-ac="tray">返回修改收藏</button>');
-  if($("alvinFocus"))$("alvinFocus").onchange=()=>{priority=questions[+val("alvinFocus")];$("alvinPayload").textContent=summaryText()};
+  open("发给 Alvin · "+selected().length+" 项",choose+
+    '<div class="alvin-summary" id="alvinPayload">'+esc(summaryText())+'</div>'+
+    '<label for="alvinMailNote">补充说明（选填）</label><textarea id="alvinMailNote" maxlength="1000" rows="2" placeholder="可以贴房源链接，或说说你的顾虑。"></textarea>'+importNote+
+    '<button type="button" class="alvin-primary" id="alvinDirect" data-ac="direct">用自己的邮箱发给 Alvin</button>'+
+    '<p class="alvin-note alvin-address" id="alvinDirectStatus" role="status"></p>'+
+    '<div class="alvin-actions"><button class="alvin-small" type="button" data-ac="copy-summary">复制全文发微信或邮件</button><button class="alvin-small" type="button" data-ac="tray">返回修改收藏</button></div>'+
+    '<details id="alvinOnline" class="alvin-online"><summary>没有邮件应用？用网页表单提交</summary>'+
+    '<form id="alvinMail"><label for="alvinMailEmail">回复邮箱</label><input required type="email" id="alvinMailEmail" autocomplete="email" placeholder="you@example.com" >'+
+    '<p id="alvinMailStatus" role="status" class="alvin-note">小结、补充说明和回复邮箱会通过 Formspree 提交，可能被过滤。急事请微信联系 neio24。</p>'+
+    '<button type="submit" class="alvin-primary" id="alvinMailSend">确认提交网页表单</button></form></details>');
+  $("alvinMailNote").value=draft.note;
+  $("alvinMailEmail").value=draft.email;
+  const updateDraft=()=>{
+    const long=mailLink(collectionSubject,collectionBody()).length>draftLimit;
+    $("alvinDirect").textContent=long?"复制全文，再打开邮箱":"用自己的邮箱发给 Alvin";
+    $("alvinDirectStatus").textContent=long?"内容较长，请复制后粘贴到邮件，发给 "+mailbox+"。":"收件人 "+mailbox+"。请在邮件里点「发送」。";
+  };
+  $("alvinMailNote").oninput=updateDraft;
+  if($("alvinFocus"))$("alvinFocus").onchange=()=>{priority=questions[+val("alvinFocus")];$("alvinPayload").textContent=summaryText();updateDraft()};
   if($("alvinImport"))$("alvinImport").onclick=()=>{
     const el=$("alvinMailNote"),s=[el.value,localNote].filter(Boolean).join("\n");
-    if(s.length>1000){$("alvinMailStatus").textContent="合计超过 1000 字，请先精简。";return}
-    el.value=s;$("alvinImport").hidden=true;
+    if(s.length>1000){$("alvinDirectStatus").textContent="合计超过 1000 字，请先精简。";return}
+    el.value=s;$("alvinImport").hidden=true;updateDraft();
   };
+  updateDraft();
 }
 function changedElsewhere(){
   remember();readLatest();paint();
   if(!entries.length){draft={email:"",note:""};priority="";excluded.clear()}
   if(dlg.open&&!sending&&($("alvinMail")||$("alvinContinue")||$("alvinFork")||dlg.querySelector('[data-ac="form"]'))&&trayVersion!==version())showTray("收藏刚刚变了，请重新核对内容。");
 }
-window.addEventListener("storage",e=>{if(e.key===key||e.key===null)changedElsewhere()});
-window.addEventListener("pageshow",changedElsewhere);
+if(!inquiry)window.addEventListener("storage",e=>{if(e.key===key||e.key===null)changedElsewhere()});
+if(!inquiry)window.addEventListener("pageshow",changedElsewhere);
+// A form acknowledgement is never a delivery receipt. Never retry automatically.
+async function postInquiry(data){
+  const controller=typeof AbortController==="function"?new AbortController():null;
+  const timer=controller?setTimeout(()=>controller.abort(),18000):null;
+  try{
+    const r=await fetch("https://formspree.io/f/xaejpjaw",{method:"POST",body:data,headers:{Accept:"application/json"},...(controller?{signal:controller.signal}:{})});
+    if(!r.ok||r.redirected)throw Error();
+    const reply=await r.json();
+    if(reply?.ok!==true||reply.error||reply.errors?.length||reply.spam===true)throw Error();
+    return r;
+  }catch{
+    throw Error("未能确认提交，请用自己的邮箱发送或联系微信 neio24。");
+  }finally{clearTimeout(timer)}
+}
+function submitForm(form){
+  const data=new FormData(form);
+  if(data.has("_subject")){data.set("subject",data.get("_subject"));data.delete("_subject")}
+  const reply=norm(data.get("email")||data.get("_replyto")||data.get("联系方式"));
+  data.delete("_replyto");
+  if(/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(reply))data.set("email",reply);
+  else if(!data.get("email"))data.delete("email");
+  return postInquiry(data);
+}
 async function send(e){
-  e.preventDefault();if(sending)return;
-  readLatest();
-  if(version()!==previewVersion||!selected().length||$("alvinPayload")?.textContent!==summaryText().replace(/\r\n?/g,"\n")){
-    remember();if(!entries.length)draft={email:"",note:""};
-    showTray("收藏已变，本次没有发送。请重新核对。");return;
-  }
+  e.preventDefault();if(sending||!checkPreview())return;
   const email=$("alvinMailEmail"),btn=$("alvinMailSend"),message=$("alvinMailStatus");
   if(!email?.checkValidity()){email?.reportValidity();return}
-  remember();sending=true;btn.disabled=true;btn.textContent="发送中…";
-  const data=new FormData;
-  data.set("_subject","网站工具收藏汇总咨询");
-  data.set("email",draft.email.trim());
-  data.set("精炼摘要",$("alvinPayload").textContent);
-  data.set("备注",draft.note.trim());
+  const text=collectionBody(),data=new FormData;
+  data.set("subject",collectionSubject);
+  data.set("email",email.value.trim());
+  data.set("message",text);
+  remember();sending=true;
+  const controls=[...dlg.querySelectorAll("input,textarea,select,button")].filter(x=>!x.disabled);
+  controls.forEach(x=>x.disabled=true);
+  btn.textContent="提交中…";
   try{
-    const r=await fetch("https://formspree.io/f/xaejpjaw",{method:"POST",body:data,headers:{Accept:"application/json"}});
-    if(!r.ok)throw Error("发送未成功");
+    await postInquiry(data);
     draft={email:"",note:""};priority="";
-    open("小结已发送",'<p>咨询已提交，Alvin 会用你留下的邮箱回复。收藏仍留在本机。</p><button class="alvin-primary" type="button" data-ac="close">关闭</button>');
+    open("网页表单已提交",'<p>网站无法确认邮件是否送达。急事可直接微信联系 neio24，或发到 '+mailbox+'。</p><p>收藏仍在本机。</p><button type="button" class="alvin-small" id="alvinReceiptCopy">复制刚提交的全文</button><button type="button" class="alvin-primary" data-ac="close">关闭</button>');
+    $("alvinReceiptCopy").onclick=()=>copyDialog(text,false);
   }catch{
-    message.textContent="发送未成功。请重试，或复制小结发到 alvin.ncre@gmail.com。";btn.disabled=false;btn.textContent="重试发送";
-  }finally{sending=false}
+    message.textContent="未能确认提交。小结还在，请用上方的邮箱或复制全文发微信 neio24。";
+    btn.textContent="重新提交网页表单";
+  }finally{
+    sending=false;
+    controls.forEach(x=>x.disabled=false);
+    if($("alvinMail"))changedElsewhere();
+  }
 }
 
-function copyDialog(text,back){open("复制这份结论",'<p>若浏览器限制自动复制，请长按下方文字，全选并复制。</p><textarea readonly id="alvinCopyText" class="alvin-copyarea">'+esc(text)+'</textarea><button type="button" id="alvinCopyNow" class="alvin-primary">复制全文</button><p id="alvinCopyState" role="status">内容已准备好。</p>'+(back?'<button class="alvin-small" type="button" data-ac="form">返回邮件小结</button>':""));const attempt=async()=>{let area=$("alvinCopyText"),state=$("alvinCopyState");if(!area||!state)return;try{if(!navigator.clipboard?.writeText)throw Error();await navigator.clipboard.writeText(text);state.textContent="已复制到剪贴板。"}catch{area.focus();area.select();try{area.setSelectionRange(0,area.value.length)}catch{}state.textContent="自动复制未获允许，请长按文本全选复制。"}};$("alvinCopyNow").onclick=attempt;attempt()}
-window.AlvinToolConnect={copy:text=>copyDialog(String(text||""),false)};
+function copyDialog(text,back,subject=""){
+  const heading=subject?"复制后粘贴到邮件":back?"复制咨询全文":"复制这份结论";
+  open(heading,(subject||back?'<p class="alvin-address">邮箱 '+mailbox+'　微信 neio24</p>':'')+
+    (subject?'<p>内容较长，打开邮件后请粘贴下方全文，再点「发送」。</p>':'')+
+    '<textarea readonly id="alvinCopyText" aria-label="要复制的全文" class="alvin-copyarea"></textarea>'+
+    '<p id="alvinCopyState" role="status">正在复制…</p>'+
+    (subject?'<button type="button" id="alvinPasteMail" class="alvin-primary">打开邮箱，粘贴后发送</button>':'')+
+    '<button type="button" id="alvinCopyNow" class="'+(subject?'alvin-small':'alvin-primary')+'">复制全文</button>'+
+    (back?'<button class="alvin-small" type="button" data-ac="form">返回邮件小结</button>':""));
+  $("alvinCopyText").value=text;
+  const attempt=async()=>{
+    const area=$("alvinCopyText"),state=$("alvinCopyState");if(!area||!state)return;
+    try{
+      if(!navigator.clipboard?.writeText)throw Error();
+      await navigator.clipboard.writeText(text);
+      state.textContent=subject?"全文已复制。打开邮箱后请粘贴。":"已复制到剪贴板。";
+    }catch{
+      area.focus();area.select();
+      try{area.setSelectionRange(0,area.value.length)}catch{}
+      state.textContent="自动复制未获允许，请长按文本全选复制。";
+    }
+  };
+  if(subject)$("alvinPasteMail").onclick=()=>{
+    if(back){
+      readLatest();
+      if(previewVersion!==version()){changedElsewhere();return}
+    }
+    $("alvinCopyState").textContent="请在邮件正文里粘贴全文。若邮箱没打开，也可以发微信 neio24。";
+    try{window.location.assign(mailLink(subject))}catch{}
+  };
+  $("alvinCopyNow").onclick=attempt;attempt();
+}
+window.AlvinToolConnect={submitForm,copy:text=>copyDialog(String(text||""),false)};
 tray.onclick=()=>showTray();
 dlg.addEventListener("click",e=>{
   const b=e.target.closest("button[data-ac]");if(!b||sending)return;
@@ -271,11 +401,64 @@ dlg.addEventListener("click",e=>{
     }
     case"form":showForm();break;
     case"tray":remember();showTray();break;
-    case"copy-summary":remember();copyDialog($("alvinPayload").textContent,true);break;
+    case"direct":
+    case"copy-summary":
+      if(!checkPreview())break;
+      remember();
+      if(b.dataset.ac==="direct")compose(collectionSubject,collectionBody(),true,$("alvinDirectStatus"));
+      else copyDialog(collectionBody(),true);
+      break;
   }
 });
 dlg.addEventListener("submit",e=>{if(e.target.id==="alvinMail")send(e)});
+// Keep the active field inside the dialog as a software keyboard opens.
+function revealField(){
+  if(!dlg.open)return;
+  const e=document.activeElement;
+  if(!e||!dlg.contains(e)||!e.matches("input,textarea,select"))return;
+  const d=dlg.getBoundingClientRect(),r=e.getBoundingClientRect(),v=window.visualViewport;
+  const top=Math.max(d.top,v?.offsetTop||0)+12;
+  const bottom=Math.min(d.bottom,v?v.offsetTop+v.height:window.innerHeight)-12;
+  if(bottom>top&&(r.top<top||r.bottom>bottom))dlg.scrollTop+=(r.top+r.bottom-top-bottom)/2;
+}
+dlg.addEventListener("focusin",()=>requestAnimationFrame(revealField));
+window.addEventListener("resize",()=>{if(dlg.open)requestAnimationFrame(revealField)});
+window.visualViewport?.addEventListener("resize",()=>{if(dlg.open)requestAnimationFrame(revealField)});
 dlg.addEventListener("cancel",e=>{if(sending)e.preventDefault();else remember()});
+
+// A single-tool inquiry deliberately never reads the collection or its draft.
+function singleBody(){
+  const contact=norm(val("leadContact")||val("leadEmail")),name=norm(val("leadName"));
+  const summary=tool==="zip"?norm(val("leadSnapshot")):norm(val("leadPack"));
+  if(!summary||($("leadSend")&&!validPack()))return "";
+  return [name&&"称呼 "+name,contact&&"联系方式 "+contact,
+    withNote(summary,val("leadNote")||val("leadMessage")),
+    $("leadSub")?.checked?"希望收到本页的每月更新。":""].filter(Boolean).join("\n\n");
+}
+function addDirectButton(){
+  const form=$("leadForm")||$("leadDemo");
+  const web=form?.querySelector('button[type="submit"]');
+  if(!web||(!$("leadPack")&&!$("leadSnapshot")))return;
+  const own=document.createElement("button"),hint=document.createElement("span");
+  own.id="alvinSingleMail";own.type="button";own.className="alvin-small alvin-single";
+  own.textContent="用自己的邮箱发本页";
+  hint.id="alvinSingleStatus";hint.setAttribute("role","status");hint.className="alvin-single-hint";
+  web.after(own,hint);
+  function toggle(){own.disabled=web.disabled}
+  new MutationObserver(toggle).observe(web,{attributes:true,attributeFilter:["disabled"]});toggle();
+  own.onclick=()=>{
+    const body=singleBody();
+    if(!body||web.disabled){hint.textContent="先在上面生成完整结果。";return}
+    compose("三角区房产咨询 · "+(inquiry||names[tool]),body,false,hint);
+    if(dlg.open)return;
+    const copy=document.createElement("button");
+    copy.type="button";copy.className="alvin-small alvin-single";copy.textContent="复制本页咨询全文";
+    copy.onclick=()=>{const currentText=singleBody();if(currentText)copyDialog(currentText,false)};
+    hint.appendChild(copy);
+  };
+}
+addDirectButton();
+if(inquiry)return;
 
 /* Read public, same-origin data tables at runtime: no copied monthly values and no customer data in URL. */
 const context=panel?.querySelector(".alvin-context");let zipDoc=null,costDoc=null,loading=null;

@@ -32,6 +32,36 @@ function injectNav(){
   });
 }
 injectNav();
+function addArticleMenu(){
+  var nav=document.querySelector("header .nav");
+  if(!nav||!nav.querySelector(".back")||nav.querySelector("button,details"))return;
+  var links=nav.querySelectorAll("a.back");
+  if(links.length<2)return;
+  var menu=document.createElement("details"), list=document.createElement("div");
+  var toggle=document.createElement("summary");
+  menu.className="article-menu";
+  toggle.textContent="菜单";
+  menu.appendChild(toggle);
+  links.forEach(function(link){
+    var item=document.createElement("a");
+    item.href=link.href;
+    item.textContent=link.textContent.replace("←","").trim();
+    list.appendChild(item);
+  });
+  menu.appendChild(list);
+  nav.classList.add("article-nav");
+  nav.appendChild(menu);
+  document.addEventListener("click",function(e){
+    if(menu.open&&(!menu.contains(e.target)||list.contains(e.target)))menu.open=false;
+  });
+  document.addEventListener("keydown",function(e){
+    if(menu.open&&e.key==="Escape"){menu.open=false;toggle.focus();}
+  });
+  nav.addEventListener("focusout",function(e){
+    if(e.relatedTarget&&!nav.contains(e.relatedTarget))menu.open=false;
+  });
+}
+addArticleMenu();
 var TRUST={license:"297862",brokerage:"Cary Raleigh Realty",profile:"https://caryraleighrealty.com/agent/alvin-guo",zillow:"https://www.zillow.com/profile/alvin%20ncre",logo:"/broker-logo.png"};
 function trustHTML(){
   return '<div class="trustline" style="margin-top:12px;padding-top:12px;border-top:1px solid rgba(14,58,45,.14);display:flex;gap:16px;flex-wrap:wrap;align-items:center;font-size:.84rem">'

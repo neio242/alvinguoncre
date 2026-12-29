@@ -143,7 +143,7 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
 .lf textarea{resize:vertical;line-height:1.7}
 .lf textarea[readonly]{background:#F1EFE6;color:var(--muted);font-size:.79rem}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
-.sub{display:flex;gap:10px;align-items:flex-start;background:#F1EFE6;border:1px dashed var(--line);border-radius:11px;padding:12px 14px;margin:0 0 12px;cursor:pointer}
+label.sub{display:flex;gap:10px;align-items:flex-start;background:#F1EFE6;border:1px dashed var(--line);border-radius:11px;padding:12px 14px;margin:0 0 12px;cursor:pointer}
 .sub input{margin-top:3px;width:17px;height:17px;accent-color:var(--pine-500);flex:0 0 auto}
 .sub span{font-size:.83rem;line-height:1.75;color:#33423B}
 .lbar{display:flex;gap:11px;align-items:center;flex-wrap:wrap}
@@ -191,8 +191,8 @@ footer a{color:var(--amber)}
  .hpi a{color:#244f42;text-decoration:underline}
 </style>
 
-<link rel="stylesheet" href="/brand-editorial.css">
-<link rel="stylesheet" href="/tool-connect.css?v=20261228b"><script defer src="/tool-connect.js?v=20261228c"></script></head>
+<link rel="stylesheet" href="/brand-editorial.css?v=20261229a">
+<link rel="stylesheet" href="/tool-connect.css?v=20261229a"><script defer src="/tool-connect.js?v=20261229a"></script></head>
 <body>
 <header>
   <nav class="nav" aria-label="主导航">
@@ -207,7 +207,7 @@ footer a{color:var(--amber)}
 <section class="hero">
   <div class="wrap">
     <p class="crumb"><a href="/">首页</a> ／ <a href="/articles">文章目录</a> ／ 工具 ／ 回报率模拟器</p>
-    <h1>出租房每月要贴钱，卖掉会亏吗？</h1>
+    <h1>出租房每月要贴钱，<span style="display:inline-block">卖掉会亏吗？</span></h1>
     <p>先看租金差多少，再看贷款还了多少。选个打算卖房的年份，把买入、持有和卖出的费用都算上。</p>
   </div>
 </section>
@@ -374,9 +374,9 @@ footer a{color:var(--amber)}
         <label class="sub" for="leadSub"><input id="leadSub" type="checkbox" name="订阅每月更新" value="是"><span><b>另外，我愿意每月收到一次</b>北卡投资房与政策更新。<b>默认不勾</b>；不勾也会正常收到你这次的解读。这是一次联系同意，不是长期订阅。</span></label>
         <div class="lf"><label for="leadPack">随信发给我的精炼摘要（只读，自动生成）</label><textarea id="leadPack" name="精炼摘要" rows="4" readonly></textarea></div>
         <div class="lbar"><button class="btn pine" type="submit" id="leadSend">只发本页给 Alvin →</button><span class="lmsg" id="leadMsg" role="status" aria-live="polite">已带上你刚才的结果，填个联系方式就能发。</span></div>
-        <p class="lnote">提交即表示你同意我用你留的方式联系你一次。表单由 Formspree 传输。工作时间微信 6 小时内回。</p>
+        <p class="lnote">网页表单由 Formspree 传输。提交即同意我就本次咨询联系你。工作时间微信 6 小时内回。</p>
       </form>
-      <div class="lok" id="leadOk" style="display:none">已收到！我会结合你的结果尽快联系你<small>急事可直接微信 neio24 或短信 919-904-3912。</small></div>
+      <div class="lok" id="leadOk" style="display:none">网页表单已提交，暂时无法确认邮件送达。<small>急事可直接微信 neio24 或短信 919-904-3912。</small></div>
     </div>
 
     <h2 class="serif" style="font-size:1.3rem;color:var(--pine-900);margin:26px 0 10px">常见问题</h2>
@@ -716,7 +716,7 @@ $("leadForm").addEventListener("submit",function(e){
   $("leadReply").value=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(c)?c:"";
   $("leadPack").value=packEmail();
   b.disabled=true;b.textContent="发送中…";m.className="lmsg";m.textContent="正在发送…";
-  fetch("https://formspree.io/f/xaejpjaw",{method:"POST",body:new FormData($("leadForm")),headers:{Accept:"application/json"}})
+  ;(window.AlvinToolConnect?.submitForm($("leadForm"))||Promise.reject(new Error("请刷新后重试，或直接微信联系 neio24。")))
   .then(function(r){
     if(r.ok){$("leadForm").style.display="none";$("leadOk").style.display="block";$("leadOk").scrollIntoView({behavior:"smooth",block:"center"});return null;}
     return r.text().then(function(t){var d="";try{var j=JSON.parse(t);if(j&&j.errors)d=j.errors.map(function(x){return x.message;}).join("；");}catch(_){}throw new Error("HTTP "+r.status+(d?"："+d:""));});

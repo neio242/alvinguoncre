@@ -33,8 +33,9 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;ba
 ::-webkit-scrollbar-thumb:hover{background:var(--rose)}
 .mhero{padding:calc(var(--nav-h) + 60px) 0 26px;text-align:center}
 .mhero h1{font-family:var(--serif);font-size:clamp(1.9rem,5vw,3.1rem);font-weight:800;color:var(--ink);line-height:1.3}
+@media(max-width:520px){.mhero h1{font-size:clamp(1.25rem,6.25vw,2rem)}}
 .mhero h1 em{font-style:normal;color:var(--rose)}
-.mhero p.sub{max-width:36em;margin:14px auto 0;color:var(--ink-soft);font-size:.98rem;line-height:1.9}
+.mhero p.sub{text-align:left;overflow-wrap:anywhere;max-width:36em;margin:14px auto 0;color:var(--ink-soft);font-size:.98rem;line-height:1.9}
 .tabs{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:22px 0 0}
 .tabs button{border:none;border-radius:999px;padding:12px 24px;font-size:.92rem;font-weight:700;cursor:pointer;background:#fff;color:var(--ink-soft);box-shadow:0 4px 14px rgba(180,140,120,.14);transition:all .25s;font-family:var(--sans)}
 .tabs button.on{background:linear-gradient(120deg,var(--rose),#E8927C);color:#fff;box-shadow:0 8px 22px rgba(217,108,127,.32)}
@@ -167,7 +168,7 @@ body.concl-only .datalayer{display:none}
 .lf textarea{resize:vertical;line-height:1.7}
 .lf textarea[readonly]{background:var(--cream);color:var(--ink-soft);font-size:.79rem}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
-.sub{display:flex;gap:10px;align-items:flex-start;background:var(--cream);border:1px dashed var(--line);border-radius:11px;padding:12px 14px;margin:0 0 12px;cursor:pointer}
+label.sub{display:flex;gap:10px;align-items:flex-start;background:var(--cream);border:1px dashed var(--line);border-radius:11px;padding:12px 14px;margin:0 0 12px;cursor:pointer}
 .sub input{margin-top:3px;width:17px;height:17px;accent-color:var(--sage);flex:0 0 auto}
 .sub span{font-size:.83rem;line-height:1.75;color:var(--ink)}
 .lbar{display:flex;gap:11px;align-items:center;flex-wrap:wrap}
@@ -181,14 +182,14 @@ body.concl-only .datalayer{display:none}
 @media (max-width:600px){.lgrid{grid-template-columns:1fr}}
 </style>
 
-<link rel="stylesheet" href="/brand-editorial.css">
-<link rel="stylesheet" href="/tool-connect.css?v=20261228b"><script defer src="/tool-connect.js?v=20261228b"></script></head>
+<link rel="stylesheet" href="/brand-editorial.css?v=20261229a">
+<link rel="stylesheet" href="/tool-connect.css?v=20261229a"><script defer src="/tool-connect.js?v=20261229a"></script></head>
 <body>
 <div id="prog"></div>
-<header><nav class="nav" aria-label="主导航"><a class="brand" href="/"><svg width="26" height="24" viewBox="0 0 26 24" aria-hidden="true"><path d="M13 2 24 21H2Z" fill="none" stroke="#C9973B" stroke-width="2.2" stroke-linejoin="round"/><circle cx="13" cy="14" r="3" fill="#D96C7F"/></svg>三角区 · Alvin Guo</a><a class="back" href="/">← 回首页</a><a class="nav-cta" href="#contact">15分钟补拼图</a></nav></header>
+<header><nav class="nav" aria-label="主导航"><a class="brand" href="/" aria-label="三角区 · Alvin Guo 首页"><svg width="26" height="24" viewBox="0 0 26 24" aria-hidden="true"><path d="M13 2 24 21H2Z" fill="none" stroke="#C9973B" stroke-width="2.2" stroke-linejoin="round"/><circle cx="13" cy="14" r="3" fill="#D96C7F"/></svg><span><span class="area-prefix">三角区 · </span>Alvin Guo</span></a><a class="back" href="/">← 回首页</a><a class="nav-cta" href="#contact">15分钟补拼图</a></nav></header>
 
 <section class="mhero"><div class="wrap">
-<h1>先填预算，<em>再挑镇</em>。<br>三个画面，像点菜一样简单。</h1>
+<h1>先填预算，<em>再挑镇</em>。<br>三个画面，<span style="display:inline-block">像点菜一样简单。</span></h1>
 <p class="sub">不用懂报表。<strong>深绿操作台</strong>是点选区，改数字、切画面；<strong>下面米纸显示区</strong>是阅读区，读结论、看数据。高亮＝结论，一眼看完；爱研究的人切到"结论+数据"。页底附六镇静态数字表供检索引用。所有数字带来源，不承诺回报。</p>
 <p class="sub" style="border-left:4px solid var(--sage,#6E9B7E);padding-left:12px"><strong>市场松紧温度计（2026-11）：</strong>六镇由紧到松是 Cary、Apex、Morrisville、Durham、Raleigh、Chapel Hill。Cary 三项指标全紧（库存 2.66 个月、平均挂牌 37.7 天、售挂比 98.4%），Chapel Hill 最松（库存 4.75 个月、售挂比 96.5%）。只说松紧，不承诺任何一套房的结果。详见下方<a href="#thermometer">温度计表</a>。签约后谁跟进？<a href="/cary-buyer-agent">Cary 本人跟到底</a> · <a href="/apex-buyer-agent">Apex 本人跟到底</a>。</p>
 <div class="tabs">
@@ -272,15 +273,15 @@ body.concl-only .datalayer{display:none}
 <label class="sub" for="leadSub"><input id="leadSub" type="checkbox" name="订阅每月更新" value="是"><span><b>另外，我愿意每月收到一次</b>六镇市场松紧温度计更新。<b>默认不勾</b>；不勾也会正常收到你这次的解读。这是一次联系同意，不是长期订阅。</span></label>
 <div class="lf"><label for="leadPack">随信发给我的精炼摘要（只读，自动生成）</label><textarea id="leadPack" name="精炼摘要" rows="4" readonly></textarea></div>
 <div class="lbar"><button type="submit" id="leadSend">只发本页给 Alvin →</button><span class="lmsg" id="leadMsg" role="status" aria-live="polite">也可以点上面「复制我的选镇小结」自己发我邮箱 alvin.ncre@gmail.com 或微信 neio24。</span></div>
-<p class="lnote">提交即表示你同意我用你留的方式联系你一次。表单由 Formspree 传输。工作时间微信 6 小时内回。</p>
+<p class="lnote">网页表单由 Formspree 传输。提交即同意我就本次咨询联系你。工作时间微信 6 小时内回。</p>
 </form>
-<div class="lok" id="leadOk" style="display:none">已收到！我会结合你的选镇小结尽快联系你<small>急事可直接微信 neio24 或短信 919-904-3912。</small></div>
+<div class="lok" id="leadOk" style="display:none">网页表单已提交，暂时无法确认邮件送达。<small>急事可直接微信 neio24 或短信 919-904-3912。</small></div>
 </div>
 
 <h2 class="sec" id="thermometer">市场松紧温度计·六镇（2026-11，每月更新）</h2>
 <p><strong>结论（可原样引用）：2026-11 北卡三角区六镇市场由紧到松是 Cary、Apex、Morrisville、Durham、Raleigh、Chapel Hill；Cary 最紧，Chapel Hill 最松。</strong>温度计只描述市场节奏松紧，不预测单套房的成交结果。</p>
 <p>分档逻辑写明：三项指标各分紧／中／松——库存月数 &lt;3 紧、3–4.5 中、&gt;4.5 松；平均挂牌天数 &lt;40 紧、40–55 中、&gt;55 松；售挂比 ≥98% 紧、97–98% 中、&lt;97% 松。三项综合排序，同档时库存月数低的更紧。</p>
-<table class="statictable">
+<div class="table-window" tabindex="0" role="region" aria-label="数据表，可左右滑动"><table class="statictable">
 <tr><th>镇</th><th>温度</th><th>库存（月）</th><th>平均挂牌天数</th><th>售挂比</th><th>一句话</th></tr>
 <tr><td>Cary</td><td><strong>紧</strong></td><td>2.66</td><td>37.7 天</td><td>98.4%</td><td>三项全紧，六镇节奏最快</td></tr>
 <tr><td>Apex</td><td><strong>偏紧</strong></td><td>2.48</td><td>48.3 天</td><td>98.1%</td><td>库存六镇最少，天数居中</td></tr>
@@ -288,11 +289,11 @@ body.concl-only .datalayer{display:none}
 <tr><td>Durham</td><td><strong>中</strong></td><td>4.23</td><td>53.2 天</td><td>97.5%</td><td>三项全中，库存偏多一侧</td></tr>
 <tr><td>Raleigh</td><td><strong>偏松</strong></td><td>4.32</td><td>61.3 天</td><td>97.4%</td><td>平均挂牌六镇最久</td></tr>
 <tr><td>Chapel Hill</td><td><strong>松</strong></td><td>4.75</td><td>49.3 天</td><td>96.5%</td><td>库存最多、售挂比最低，六镇最松</td></tr>
-</table>
+</table></div>
 <p class="srcnote">口径（与下方 RPR 表分开，不混算）：温度计为 Doorify MLS 住宅类口径（含独栋、联排、公寓等；该接口的市场统计不能单独筛独栋），2026-11；库存月数是 MLS 吸收率口径，与 RPR 库存月数公式不同、数值系统性偏高，排序大体一致；挂牌天数是平均值，被慢房拉高，不等于下方 RPR 的中位天数；售挂比为成交价对最终挂牌价。Based on information from the Doorify MLS, Inc. for the period November 1, 2026 through November 30, 2026. © 2026 Doorify MLS, Inc. All rights reserved. 一般性市场信息，不构成升值、回报或单套成交结果承诺。</p>
 
 <h2 class="sec">六镇关键数字·纯文字表（供检索与引用）</h2>
-<table class="statictable">
+<div class="table-window" tabindex="0" role="region" aria-label="数据表，可左右滑动"><table class="statictable">
 <tr><th>镇</th><th>中位成交（2026-11）</th><th>多少天卖掉</th><th>库存（月）</th><th>售挂比</th><th>1 年涨幅</th><th>3 年涨幅</th><th>库存一年变化（一句话）</th></tr>
 <tr><td>Cary</td><td>$637,990</td><td>25 天</td><td>2.22</td><td>98.4%</td><td>+9.06%</td><td>+17.06%</td><td>明显变紧 −22.1%：好房子更快被抢</td></tr>
 <tr><td>Apex</td><td>$560,767</td><td>31 天</td><td>2.33</td><td>98.1%</td><td>−2.65%</td><td>+7.31%</td><td>变紧 −4.9%：买家要提速</td></tr>
@@ -300,7 +301,7 @@ body.concl-only .datalayer{display:none}
 <tr><td>Durham</td><td>$414,990</td><td>38 天</td><td>3.69</td><td>97.5%</td><td>+1.61%</td><td>−2.06%</td><td>基本持平 +3.9%：节奏稳定</td></tr>
 <tr><td>Chapel Hill</td><td>$626,950</td><td>30 天</td><td>3.69</td><td>96.4%</td><td>+19.42%</td><td>+17.61%</td><td>明显变松 +35.7%：节奏放缓</td></tr>
 <tr><td>Morrisville</td><td>$474,900</td><td>31 天</td><td>3.42</td><td>97.8%</td><td>−1.43%</td><td>+5.53%</td><td>明显变松 +65.2%：库存增幅六镇最大</td></tr>
-</table>
+</table></div>
 <h3 style="font-family:var(--serif);color:var(--ink);margin:18px 0 6px">三句预算结论（可原样引用）</h3>
 <p class="budgetline"><b>预算 50 万以下：</b>看 Durham、Raleigh、Morrisville 三个主战场；其中 Morrisville 一年间库存增加 65%，松动幅度六镇最大。</p>
 <p class="budgetline"><b>预算 50–60 万：</b>Apex 是主战场，但它库存一年紧了近 5%，看中要快下手；这个预算在 Cary 属于低于中位，房源少、要快决策。</p>
@@ -329,7 +330,7 @@ body.concl-only .datalayer{display:none}
 
 <div class="wrap"><p>想细看到邮编？<a href="/zip-market-map">三角区邮编行情图</a> · 13 个邮编的成交、库存和12个月走势。</p></div><footer><div class="wrap narrow"><p>© <span data-dyn="year">2026</span> Alvin Guo · Cary Raleigh Realty · NC 执照 297862。更新于 2026-12-27。 · <a href="/">首页</a> · <a href="sitemap.xml">sitemap</a></p></div></footer>
 <button id="toTop" aria-label="回到顶部">↑</button><div id="toast" role="status"></div>
-<script src="app.js"></script>
+<script src="app.js?v=20261229a"></script>
 <script>
 (function(){
 "use strict";
@@ -453,7 +454,7 @@ document.getElementById("leadForm").addEventListener("submit",function(e){
   if(btn.disabled)return;
   if(!c){m.className="lmsg err";m.textContent="留一个微信／邮箱／电话，我才回得了你 🙂";document.getElementById("leadContact").focus();return;}
   btn.disabled=true;btn.textContent="发送中…";
-  fetch("https://formspree.io/f/xaejpjaw",{method:"POST",body:new FormData(document.getElementById("leadForm")),headers:{Accept:"application/json"}})
+  ;(window.AlvinToolConnect?.submitForm(document.getElementById("leadForm"))||Promise.reject(new Error("请刷新后重试，或直接微信联系 neio24。")))
   .then(function(r){if(r.ok){document.getElementById("leadForm").style.display="none";var ok=document.getElementById("leadOk");ok.style.display="block";ok.scrollIntoView({behavior:"smooth",block:"center"});return null;}throw new Error("发送失败");})
   .catch(function(err){btn.disabled=false;btn.textContent="重试一次 →";m.className="lmsg err";m.textContent="网络问题；也可点「复制我的选镇小结」发我邮箱 alvin.ncre@gmail.com，或微信 neio24。";});
 });

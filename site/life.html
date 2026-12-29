@@ -178,12 +178,12 @@ footer a{color:var(--sage-deep)}
 @media (max-width:720px){.opts{grid-template-columns:1fr}.tophead{gap:14px}.lgrid{grid-template-columns:1fr}.leadbox,.keybox{padding:18px}}
 </style>
 
-<link rel="stylesheet" href="/brand-editorial.css">
+<link rel="stylesheet" href="/brand-editorial.css?v=20261229a">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","url":"https://alvinguonc.com/life","dateModified":"2026-12-28"}</script>
-<link rel="stylesheet" href="/tool-connect.css"><script defer src="/tool-connect.js"></script></head>
+<link rel="stylesheet" href="/tool-connect.css?v=20261229a"><script defer src="/tool-connect.js?v=20261229a"></script></head>
 <body>
 <div id="prog"></div>
-<header><nav class="nav"><a class="brand" href="/"><svg width="24" height="22" viewBox="0 0 26 24" aria-hidden="true"><path d="M13 2 24 21H2Z" fill="none" stroke="#4F7059" stroke-width="2.2" stroke-linejoin="round"/><circle cx="13" cy="14" r="3" fill="#D98E73"/></svg>三角区 · Alvin Guo</a><a class="back" href="/">← 回首页</a><a class="nav-cta" href="#leadBox">留言让我解读</a></nav></header>
+<header><nav class="nav"><a class="brand" href="/" aria-label="三角区 · Alvin Guo 首页"><svg width="24" height="22" viewBox="0 0 26 24" aria-hidden="true"><path d="M13 2 24 21H2Z" fill="none" stroke="#4F7059" stroke-width="2.2" stroke-linejoin="round"/><circle cx="13" cy="14" r="3" fill="#D98E73"/></svg><span><span class="area-prefix">三角区 · </span>Alvin Guo</span></a><a class="back" href="/">← 回首页</a><a class="nav-cta" href="#leadBox">留言让我解读</a></nav></header>
 
 <section class="hero"><div class="wrap">
 <span class="eyebrow">🏡 不卖房 · 先帮你想清楚日子</span>
@@ -265,7 +265,7 @@ footer a{color:var(--sage-deep)}
 </div>
 <p class="lnote">提交即表示你同意我用你留的方式联系你一次。表单由 Formspree 传输，我不会把你加进任何群发名单。工作时间微信 6 小时内回。</p>
 </form>
-<div class="lok" id="leadOk" style="display:none">已收到！我会结合你的自检结果尽快联系你<small>急事可直接微信 neio24 或短信 919-904-3912。工作时间微信 6 小时内回。</small></div>
+<div class="lok" id="leadOk" style="display:none">网页表单已提交，暂时无法确认邮件送达。<small>急事可直接微信 neio24 或短信 919-904-3912。工作时间微信 6 小时内回。</small></div>
 <div class="lfallback" id="leadFallback" style="display:none">
 <p id="fbReason">自动提交没走通。别丢这份结果——点下面任一个，照样能发到我手上。</p>
 <div class="fbbtns">
@@ -326,11 +326,10 @@ footer a{color:var(--sage-deep)}
 <footer><div class="wrap">© <span id="yr">2026</span> Alvin Guo · Cary Raleigh Realty · NC 执照 297862 · 更新于 2026-12-22 · <a href="/">首页</a> · <a href="sitemap.xml">sitemap</a></div></footer>
 <button type="button" id="toTop" aria-label="回到顶部">↑</button><div id="toast" role="status"></div>
 
-<script src="app.js" defer onerror="window.__appJsFailed=true"></script>
+<script src="app.js?v=20261229a" defer onerror="window.__appJsFailed=true"></script>
 <script>
 (function(){
 "use strict";
-var ENDPOINT="https://formspree.io/f/xaejpjaw";
 var T={
  cary:{n:"Cary",c:"#4F7059",seg:"Professional Pride 29.5% + Top Tier",age:39.8,hh:2.57,comm:22,home:"较新·业主自住单户为主",day:1.08,
   tags:["kids","youthsports","organic","family","wfh","suburb","newer","hoa","lowmaint","quiet","privacy","upscale","commute_mid","medical","mid","tech"],
@@ -533,7 +532,7 @@ function submitLead(){
   b.disabled=true;b.textContent="发送中…";
   m.className="lmsg";m.textContent="正在发送…";
   diag("POST 表单 → Formspree");
-  fetch(ENDPOINT,{method:"POST",body:new FormData(el("leadForm")),headers:{Accept:"application/json"}})
+  ;(window.AlvinToolConnect?.submitForm(el("leadForm"))||Promise.reject(new Error("请刷新后重试，或直接微信联系 neio24。")))
   .then(function(r){
     diag("HTTP "+r.status);
     if(r.ok){showOk();return null;}

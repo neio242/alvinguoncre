@@ -65,14 +65,14 @@ body{background:var(--paper);color:#223027}
 .srclist{margin:14px 0 0 20px;font-size:.84rem;color:var(--muted)}
 .srclist li{margin:6px 0}
 .srclist a{color:var(--pine-700);font-weight:700}
-@media (max-width:760px){.tscroll{overflow-x:auto}.tscroll table{min-width:640px}}
+.tscroll{max-width:100%;min-width:0;overflow-x:auto}.tscroll table{min-width:640px}
 </style>
 
-<link rel="stylesheet" href="/brand-editorial.css">
-<link rel="stylesheet" href="/tool-connect.css?v=20261228b"><script defer src="/tool-connect.js?v=20261228b"></script></head>
+<link rel="stylesheet" href="/brand-editorial.css?v=20261229a">
+<link rel="stylesheet" href="/tool-connect.css?v=20261229a"><script defer src="/tool-connect.js?v=20261229a"></script></head>
 <body>
 <div id="prog"></div>
-<header><nav class="nav" aria-label="主导航"><a class="brand" href="/"><svg width="26" height="24" viewBox="0 0 26 24" aria-hidden="true"><path d="M13 2 24 21H2Z" fill="none" stroke="#DFBD78" stroke-width="2.2" stroke-linejoin="round"/><circle cx="13" cy="14" r="3" fill="#E4572E"/></svg>三角区 · Alvin Guo</a><a class="back" href="/">← 回首页</a><a class="nav-cta" href="#contact">15分钟补拼图</a></nav></header>
+<header><nav class="nav" aria-label="主导航"><a class="brand" href="/" aria-label="三角区 · Alvin Guo 首页"><svg width="26" height="24" viewBox="0 0 26 24" aria-hidden="true"><path d="M13 2 24 21H2Z" fill="none" stroke="#DFBD78" stroke-width="2.2" stroke-linejoin="round"/><circle cx="13" cy="14" r="3" fill="#E4572E"/></svg><span><span class="area-prefix">三角区 · </span>Alvin Guo</span></a><a class="back" href="/">← 回首页</a><a class="nav-cta" href="#contact">15分钟补拼图</a></nav></header>
 
 <section class="hero article"><div class="wrap narrow">
 <p class="crumb"><a href="/">首页</a> ／ 城镇对比 ／ 五维雷达</p>
@@ -98,7 +98,7 @@ body{background:var(--paper);color:#223027}
 </div>
 
 <h2 class="rv">五维分数表（纯文字·六镇重算 2026-12-22）</h2>
-<div class="tscroll"><table class="scoretable rv">
+<div class="tscroll" tabindex="0" role="region" aria-label="六镇数据，可左右滑动"><table class="scoretable rv">
 <tr><th>镇</th><th>可负担</th><th>流动性·退出</th><th>宜居·配套</th><th>社区·家庭</th><th>通勤·经济</th></tr>
 <tr><td>Cary</td><td>20</td><td>100</td><td>59</td><td>54</td><td>82</td></tr>
 <tr><td>Apex</td><td>48</td><td>80</td><td>57</td><td>100</td><td>72</td></tr>
@@ -129,7 +129,7 @@ body{background:var(--paper);color:#223027}
 <p class="src rv" id="rankNote"></p><aside class="alvin-bridge" data-alvin-tool="radar" aria-label="相关分析与收藏"><div class="alvin-context" hidden></div><div class="alvin-row"><button type="button" class="alvin-book">收藏此结论</button><span class="alvin-related-label">还想看：</span><a href="/menu">结合预算比较</a><a href="/zip-market-map">查邮编成交行情</a><span class="alvin-book-status" role="status"></span></div></aside>
 
 <h2 class="rv">实测数据表（会员工具标注·公开源可点击）</h2>
-<div class="tscroll"><table class="dimtable rv">
+<div class="tscroll" tabindex="0" role="region" aria-label="六镇数据，可左右滑动"><table class="dimtable rv">
 <tr><th>维／指标</th><th>Cary</th><th>Apex</th><th>Raleigh</th><th>Durham</th><th>Chapel Hill</th><th>Morrisville</th><th>来源／口径</th></tr>
 <tr><td>① 中位成交（2026-11）</td><td>$637,990</td><td>$560,767</td><td>$450,000</td><td>$414,990</td><td>$626,950</td><td>$474,900</td><td><span class="mem">RPR Market Activity</span></td></tr>
 <tr class="tax"><td>① 综合税率（FY2026–27）</td><td>0.9046%</td><td>0.9106%</td><td>0.9091%</td><td>1.0163%</td><td>1.1805%＋学区0.1479%</td><td>0.8871%</td><td>县＋市镇基础税，官方源见页底；CH 学区税另加；Cary/Mor 本表取 Wake 部分</td></tr>
@@ -172,7 +172,7 @@ body{background:var(--paper);color:#223027}
 </div></article>
 <footer><div class="wrap narrow"><p>© <span data-dyn="year">2026</span> Alvin Guo · Cary Raleigh Realty。本页为一般性信息，不构成升值或回报承诺。更新于 2026-12-22。 · <a href="/">首页</a> · <a href="/sitemap.xml">sitemap</a></p></div></footer>
 <button id="toTop" aria-label="回到顶部">↑</button><div id="toast" role="status"></div>
-<script src="app.js"></script>
+<script src="app.js?v=20261229a"></script>
 <script>
 (function(){
 "use strict";

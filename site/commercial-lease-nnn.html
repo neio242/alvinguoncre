@@ -45,11 +45,12 @@
 .lnote{font-size:.76rem;color:var(--muted);margin-top:11px;line-height:1.75}
 @media (max-width:600px){.lgrid{grid-template-columns:1fr}}
 </style>
-<link rel="stylesheet" href="/brand-editorial.css">
+<link rel="stylesheet" href="/brand-editorial.css?v=20261229a">
+<link rel="stylesheet" href="/tool-connect.css?v=20261229a"><script defer src="/tool-connect.js?v=20261229a"></script>
 </head>
-<body>
+<body data-alvin-inquiry="商业租赁">
 <div id="prog"></div>
-<header><nav class="nav" aria-label="主导航"><a class="brand" href="/">三角区 · Alvin Guo</a><a class="back" href="/">← 回首页</a><a class="nav-cta" href="#contact">15分钟补拼图</a></nav></header>
+<header><nav class="nav" aria-label="主导航"><a class="brand" href="/" aria-label="三角区 · Alvin Guo 首页"><span><span class="area-prefix">三角区 · </span>Alvin Guo</span></a><a class="back" href="/">← 回首页</a><a class="nav-cta" href="#contact">15分钟补拼图</a></nav></header>
 <section class="hero article"><div class="wrap narrow">
 <p class="crumb"><a href="/">首页</a> ／ 商业租赁 ／ 店面 NNN 科普</p>
 <h1>在北卡租店面，标价三千，为啥每月要交三千七百五？</h1>
@@ -92,9 +93,9 @@
 <div class="lf"><label for="leadPack">随信发给我的精炼摘要（只读，自动生成）</label><textarea id="leadPack" name="精炼摘要" rows="2" readonly>来源页：商业店铺 NNN 科普
 想了解店面报价包含哪些费用，哪些还要另外付。</textarea></div>
 <div class="lbar"><button type="submit" id="leadSend">发给 Alvin 看看 →</button><span class="lmsg" id="leadMsg" role="status" aria-live="polite">也可以直接微信 neio24，或发邮箱 alvin.ncre@gmail.com。</span></div>
-<p class="lnote">提交即表示你同意我用你留的方式联系你一次。表单由 Formspree 传输。工作时间微信 6 小时内回。</p>
+<p class="lnote">网页表单由 Formspree 传输。提交即同意我就本次咨询联系你。工作时间微信 6 小时内回。</p>
 </form>
-<div class="lok" id="leadOk" style="display:none">收到了，我看过后联系你。<small>急事可直接微信 neio24 或短信 919-904-3912。</small></div>
+<div class="lok" id="leadOk" style="display:none">网页表单已提交，暂时无法确认邮件送达。<small>急事可直接微信 neio24 或短信 919-904-3912。</small></div>
 </div>
 <div class="author rv"><div class="avatar">AG</div><div><h3>Alvin Guo · 北卡三角区中文房地产经纪人</h3><p>自住房 · 投资房 · 商业租赁。NC 执照 297862。<span id="aLicense"></span><span id="aBrokerage"></span></p><div class="tags"><span class="tag">全程中文</span><span class="tag">投资房</span><span class="tag">数据带来源</span></div></div></div>
 <div class="contact-card rv" id="contact"><h3>找到我</h3><div class="ct-grid">
@@ -123,13 +124,13 @@ e.preventDefault();syncReply();
 var c=document.getElementById("leadContact").value.trim(),m=document.getElementById("leadMsg"),btn=document.getElementById("leadSend");
 if(!c){m.className="lmsg err";m.textContent="留一个微信／邮箱／电话，我才回得了你 🙂";document.getElementById("leadContact").focus();return;}
 btn.disabled=true;btn.textContent="发送中…";
-fetch("https://formspree.io/f/xaejpjaw",{method:"POST",body:new FormData(form),headers:{Accept:"application/json"}})
+;(window.AlvinToolConnect?.submitForm(form)||Promise.reject(new Error("请刷新后重试，或直接微信联系 neio24。")))
 .then(function(r){if(r.ok){form.style.display="none";var ok=document.getElementById("leadOk");ok.style.display="block";ok.scrollIntoView({behavior:"smooth",block:"center"});return null;}throw new Error("发送失败");})
-.catch(function(){btn.disabled=false;btn.textContent="重试一次 →";m.className="lmsg err";m.textContent="网络问题；也可直接微信 neio24，或发邮箱 alvin.ncre@gmail.com。";});
+.catch(function(){btn.disabled=false;btn.textContent="重试一次 →";m.className="lmsg err";m.textContent="未能确认提交。可直接微信 neio24，或发邮箱 alvin.ncre@gmail.com。";});
 });
 })();
 </script>
-<script src="app.js"></script>
+<script src="app.js?v=20261229a"></script>
 </body>
 </html>
 
