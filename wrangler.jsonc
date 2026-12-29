@@ -1,0 +1,13 @@
+{
+  "name": "alvinguoncre",
+  "main": "worker/inquiries.mjs",
+  "compatibility_date": "2026-01-15",
+  "keep_vars": true,
+  "assets": { "directory": "./site", "binding": "ASSETS" },
+  "kv_namespaces": [{ "binding": "ALVIN_INBOX" }],
+  "ratelimits": [{
+    "name": "INQUIRY_RATE",
+    "namespace_id": "29786229",
+    "simple": { "limit": 12, "period": 60 }
+  }]
+}
