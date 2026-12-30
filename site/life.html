@@ -180,7 +180,7 @@ footer a{color:var(--sage-deep)}
 
 <link rel="stylesheet" href="/brand-editorial.css?v=20261229a">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","url":"https://alvinguonc.com/life","dateModified":"2026-12-28"}</script>
-<link rel="stylesheet" href="/tool-connect.css?v=20261229b"><script defer src="/tool-connect.js?v=20261229b"></script></head>
+<link rel="stylesheet" href="/tool-connect.css?v=20261229b"><script defer src="/tool-connect.js?v=20261229c"></script></head>
 <body>
 <div id="prog"></div>
 <header><nav class="nav"><a class="brand" href="/" aria-label="三角区 · Alvin Guo 首页"><svg width="24" height="22" viewBox="0 0 26 24" aria-hidden="true"><path d="M13 2 24 21H2Z" fill="none" stroke="#4F7059" stroke-width="2.2" stroke-linejoin="round"/><circle cx="13" cy="14" r="3" fill="#D98E73"/></svg><span><span class="area-prefix">三角区 · </span>Alvin Guo</span></a><a class="back" href="/">← 回首页</a><a class="nav-cta" href="#leadBox">留言让我解读</a></nav></header>
@@ -252,18 +252,19 @@ footer a{color:var(--sage-deep)}
 <h3>想让我帮你针对性解读这份自检结果？留下联系方式（可选）</h3>
 <p class="lsub">不填完全没问题——上面那份剧本你已经拿到了。填了我会<strong>结合你这六个选择</strong>回你一次：这个镇里哪些片区更贴你的日子、哪一步最容易踩坑。不推销、不群发、不转手给别人。</p>
 <form id="leadForm" action="https://formspree.io/f/xaejpjaw" method="POST" novalidate>
+<input type="text" name="_gotcha" hidden tabindex="-1" autocomplete="off">
 <input type="hidden" name="_subject" id="leadSubject" value="安家剧本留资">
 <div class="lgrid">
-<div class="lfield"><label for="leadName">称呼（可选）</label><input id="leadName" name="称呼" type="text" autocomplete="name" placeholder="怎么称呼你"></div>
-<div class="lfield"><label for="leadContact">邮箱 / 微信 / 电话（任填一个）</label><input id="leadContact" name="联系方式" type="text" autocomplete="off" placeholder="微信号、邮箱或手机号，随便一个"></div>
+<div class="lfield"><label for="leadName">称呼（可选）</label><input id="leadName" maxlength="120" name="称呼" type="text" autocomplete="name" placeholder="怎么称呼你"></div>
+<div class="lfield"><label for="leadContact">邮箱 / 微信 / 电话（任填一个）</label><input id="leadContact" maxlength="254" name="联系方式" type="text" autocomplete="off" placeholder="微信号、邮箱或手机号，随便一个"></div>
 </div>
-<div class="lfield"><label for="leadNote">补充说明（可选）</label><textarea id="leadNote" name="补充说明" rows="3" placeholder="例如：几月搬、在哪上班、孩子几年级、最在意哪一条"></textarea></div>
+<div class="lfield"><label for="leadNote">补充说明（可选）</label><textarea id="leadNote" maxlength="6000" name="补充说明" rows="3" placeholder="例如：几月搬、在哪上班、孩子几年级、最在意哪一条"></textarea></div>
 <div class="lfield"><label for="leadPack">随信发给我的精炼摘要（只读，自动生成）</label><textarea id="leadPack" name="精炼摘要" rows="4" readonly></textarea></div>
 <div class="lbar">
 <button class="lsend" type="submit" id="leadSend">发给我 →</button>
 <span class="lmsg" id="leadMsg" role="status" aria-live="polite">已带上你刚才的六个选择，填个联系方式就能发。</span>
 </div>
-<p class="lnote">提交即表示你同意我用你留的方式联系你一次。不会把你加进群发名单。网站保存咨询 30 天，邮件通知由 Formspree 转交。<a href="/terms#inquiry" target="_blank" rel="noopener">隐私说明</a> 工作时间微信 6 小时内回。</p>
+<p class="lnote">提交即表示你同意我用你留的方式联系你一次。不会把你加进群发名单。咨询保存 30 天。邮件通知可能经 Formspree 转交。<a href="/terms#inquiry" target="_blank" rel="noopener">隐私说明</a> 工作时间微信 6 小时内回。</p>
 </form>
 <div class="lok" id="leadOk" style="display:none"><span id="leadReceipt">提交状态暂未确认。</span><small>急事可直接微信 neio24 或短信 919-904-3912。工作时间微信 6 小时内回。</small></div>
 <div class="lfallback" id="leadFallback" style="display:none">
@@ -504,8 +505,8 @@ function showOk(){
 function showFail(reason){
   var b=el("leadSend"),m=el("leadMsg"),fb=el("leadFallback");
   b.disabled=false;b.textContent="再试一次 →";
-  m.className="lmsg err";m.textContent="自动提交没成功（"+reason+"）";
-  el("fbReason").textContent="自动提交没走通："+reason+"。可以稍后重试，或复制内容发我微信 neio24。";
+  m.className="lmsg err";m.textContent=reason;
+  el("fbReason").textContent="也可复制内容，发微信给我。";
   el("fbMail").setAttribute("href","mailto:alvin.ncre@gmail.com?subject="+encodeURIComponent(el("leadSubject").value)+"&body="+encodeURIComponent(fullText()));
   fb.style.display="block";
   fb.scrollIntoView({behavior:"smooth",block:"center"});

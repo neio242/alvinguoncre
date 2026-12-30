@@ -183,7 +183,7 @@ label.sub{display:flex;gap:10px;align-items:flex-start;background:var(--cream);b
 </style>
 
 <link rel="stylesheet" href="/brand-editorial.css?v=20261229a">
-<link rel="stylesheet" href="/tool-connect.css?v=20261229b"><script defer src="/tool-connect.js?v=20261229b"></script></head>
+<link rel="stylesheet" href="/tool-connect.css?v=20261229b"><script defer src="/tool-connect.js?v=20261229c"></script></head>
 <body>
 <div id="prog"></div>
 <header><nav class="nav" aria-label="主导航"><a class="brand" href="/" aria-label="三角区 · Alvin Guo 首页"><svg width="26" height="24" viewBox="0 0 26 24" aria-hidden="true"><path d="M13 2 24 21H2Z" fill="none" stroke="#C9973B" stroke-width="2.2" stroke-linejoin="round"/><circle cx="13" cy="14" r="3" fill="#D96C7F"/></svg><span><span class="area-prefix">三角区 · </span>Alvin Guo</span></a><a class="back" href="/">← 回首页</a><a class="nav-cta" href="#contact">15分钟补拼图</a></nav></header>
@@ -266,14 +266,14 @@ label.sub{display:flex;gap:10px;align-items:flex-start;background:var(--cream);b
 <input type="hidden" name="_replyto" id="leadReply" value="">
 <input type="text" name="_gotcha" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
 <div class="lgrid">
-<div class="lf"><label for="leadName">称呼（可选）</label><input id="leadName" name="称呼" type="text" autocomplete="name" placeholder="怎么称呼你"></div>
-<div class="lf"><label for="leadContact">邮箱 / 微信 / 电话（任填一个）</label><input id="leadContact" name="联系方式" type="text" autocomplete="off" placeholder="随便一个能联系到你的"></div>
+<div class="lf"><label for="leadName">称呼（可选）</label><input id="leadName" maxlength="120" name="称呼" type="text" autocomplete="name" placeholder="怎么称呼你"></div>
+<div class="lf"><label for="leadContact">邮箱 / 微信 / 电话（任填一个）</label><input id="leadContact" maxlength="254" name="联系方式" type="text" autocomplete="off" placeholder="随便一个能联系到你的"></div>
 </div>
-<div class="lf"><label for="leadNote">补充说明（可选）</label><textarea id="leadNote" name="补充说明" rows="3" placeholder="例如：几月搬、通勤去哪、最在意学区还是价格"></textarea></div>
+<div class="lf"><label for="leadNote">补充说明（可选）</label><textarea id="leadNote" maxlength="6000" name="补充说明" rows="3" placeholder="例如：几月搬、通勤去哪、最在意学区还是价格"></textarea></div>
 <label class="sub" for="leadSub"><input id="leadSub" type="checkbox" name="订阅每月更新" value="是"><span><b>另外，我愿意每月收到一次</b>六镇市场松紧温度计更新。<b>默认不勾</b>；不勾也会正常收到你这次的解读。这是一次联系同意，不是长期订阅。</span></label>
 <div class="lf"><label for="leadPack">随信发给我的精炼摘要（只读，自动生成）</label><textarea id="leadPack" name="精炼摘要" rows="4" readonly></textarea></div>
 <div class="lbar"><button type="submit" id="leadSend">只发本页给 Alvin →</button><span class="lmsg" id="leadMsg" role="status" aria-live="polite">也可以点上面「复制我的选镇小结」自己发我邮箱 alvin.ncre@gmail.com 或微信 neio24。</span></div>
-<p class="lnote">网站保存咨询 30 天，邮件通知由 Formspree 转交。<a href="/terms#inquiry" target="_blank" rel="noopener">隐私说明</a> 提交即同意我就本次咨询联系你。工作时间微信 6 小时内回。</p>
+<p class="lnote">咨询保存 30 天。邮件通知可能经 Formspree 转交。<a href="/terms#inquiry" target="_blank" rel="noopener">隐私说明</a> 提交即同意我就本次咨询联系你。工作时间微信 6 小时内回。</p>
 </form>
 <div class="lok" id="leadOk" style="display:none"><span id="leadReceipt">提交状态暂未确认。</span><small>急事可直接微信 neio24 或短信 919-904-3912。</small></div>
 </div>
@@ -456,7 +456,7 @@ document.getElementById("leadForm").addEventListener("submit",function(e){
   btn.disabled=true;btn.textContent="发送中…";
   ;(window.AlvinToolConnect?.submitForm(document.getElementById("leadForm"))||Promise.reject(new Error("请刷新后重试，或直接微信联系 neio24。")))
   .then(function(r){if(r.ok){document.getElementById("leadForm").style.display="none";var ok=document.getElementById("leadOk");ok.style.display="block";ok.scrollIntoView({behavior:"smooth",block:"center"});return null;}throw new Error("发送失败");})
-  .catch(function(err){btn.disabled=false;btn.textContent="重试一次 →";m.className="lmsg err";m.textContent="网络问题；也可点「复制我的选镇小结」发我邮箱 alvin.ncre@gmail.com，或微信 neio24。";});
+  .catch(function(err){btn.disabled=false;btn.textContent="重新提交";m.className="lmsg err";m.textContent=err.message||"未能确认提交。内容还在，也可微信联系 neio24。";});
 });
 document.getElementById("copyBtn").addEventListener("click",function(){
   var txt=summaryText();

@@ -5,6 +5,7 @@
   "keep_vars": true,
   "assets": { "directory": "./site", "binding": "ASSETS" },
   "kv_namespaces": [{ "binding": "ALVIN_INBOX" }],
+  "send_email": [{ "name": "OWNER_EMAIL", "destination_address": "alvin.ncre@gmail.com" }],
   "ratelimits": [{
     "name": "INQUIRY_RATE",
     "namespace_id": "29786229",

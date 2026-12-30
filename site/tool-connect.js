@@ -276,7 +276,7 @@ function showForm(){
     '<form id="alvinMail" method="post">'+
     '<label for="alvinContact">怎么联系你？</label><input type="text" required maxlength="254" id="alvinContact" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="邮箱、微信号或电话，留一个就行">'+
     '<label for="alvinMailNote">补充说明（选填）</label><textarea id="alvinMailNote" maxlength="1000" rows="2" placeholder="可以贴房源链接，或说说你的顾虑。"></textarea>'+importNote+
-    '<p class="alvin-note alvin-consent">网站保存 30 天，Formspree 转交邮件。<a href="/terms#inquiry" target="_blank" rel="noopener">隐私说明</a></p>'+
+    '<p class="alvin-note alvin-consent">咨询保存 30 天。邮件通知可能经 Formspree 转交。<a href="/terms#inquiry" target="_blank" rel="noopener">隐私说明</a></p>'+
     '<button type="submit" class="alvin-primary" id="alvinMailSend">发给 Alvin</button>'+
     '<p id="alvinMailStatus" role="status" class="alvin-note"></p></form>'+
     '<div class="alvin-actions"><button class="alvin-small" type="button" data-ac="tray">返回修改</button><button class="alvin-small" type="button" data-ac="copy-summary">复制发微信</button>'+
@@ -307,7 +307,7 @@ function showForm(){
     $("alvinMailStatus").textContent="";
     updateDraft();
   };
-  $("alvinMailNote").oninput=updateDraft;
+  $("alvinMailNote").oninput=()=>{$("alvinMailStatus").textContent="";updateDraft()};
   if($("alvinFocus"))$("alvinFocus").onchange=()=>{priority=questions[+val("alvinFocus")];$("alvinPayload").textContent=summaryText();preview.scrollTop=0;measurePreview();updateDraft()};
   if($("alvinImport"))$("alvinImport").onclick=()=>{
     const el=$("alvinMailNote"),s=[el.value,localNote].filter(Boolean).join("\n");
@@ -323,54 +323,52 @@ function changedElsewhere(){
 }
 if(!inquiry)window.addEventListener("storage",e=>{if(e.key===key||e.key===null)changedElsewhere()});
 if(!inquiry)window.addEventListener("pageshow",changedElsewhere);
-// Submit only on a deliberate click. The site receipt and the notification are independent.
-const isEmail=s=>/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(s);
+// The site stores first and takes responsibility for the notification. Only a
+// confirmed storage outage falls back to sending the full form from this tab.
+const isEmail=s=>/^[^\s@,;<>]+@[^\s@,;<>]+\.[^\s@,;<>]+$/.test(s);
+const validContact=s=>s.length>=2&&s.length<=254&&(!s.includes("@")||isEmail(s))&&
+  (!/^[+\s().0-9-]+$/.test(s)||s.replace(/\D/g,"").length>=7);
+const checkContact="请留一个能联系到你的邮箱、微信号或电话。";
+const uncertain="暂时没拿到咨询编号。内容还在，可稍后重试或微信联系 neio24。";
 async function timedRequest(url,options,ms){
-  const controller=typeof AbortController==="function"?new AbortController():null;
-  const timer=controller?setTimeout(()=>controller.abort(),ms):null;
+  const controller=new AbortController();
+  const timer=setTimeout(()=>controller.abort(),ms);
   try{
-    const r=await fetch(url,{...options,cache:"no-store",redirect:"error",referrerPolicy:"strict-origin-when-cross-origin",...(controller?{signal:controller.signal}:{})});
-    if(!r.ok||r.redirected)throw Error();
-    return {status:r.status,body:await r.json()};
+    const r=await fetch(url,{...options,credentials:"omit",cache:"no-store",redirect:"error",
+      referrerPolicy:"strict-origin-when-cross-origin",signal:controller.signal});
+    if(r.redirected)throw Error();
+    const body=await r.json().catch(()=>null);
+    return {status:r.status,body};
   }finally{clearTimeout(timer)}
 }
-async function fileInquiry(data){
-  const r=await timedRequest("/api/inquiries",{
-    method:"POST",credentials:"omit",headers:{"Content-Type":"application/json",Accept:"application/json"},
-    body:JSON.stringify(Object.fromEntries(data))
-  },9000);
-  if(r.status!==201||r.body?.saved!==true||!/^\d{8}-[A-F0-9]{16}$/.test(r.body.receipt))throw Error();
-  return r.body.receipt;
-}
-async function notifyOwner(data,receipt){
-  const copy=new FormData();
-  for(const [key,v] of data)if(v||key==="_gotcha")copy.set(key,v);
-  if(receipt)copy.set("咨询编号",receipt);
-  // Use the same question / details structure as a single-tool contact.
-  // All selected results are included, with no added links or duplicate sends.
-  if(data.get("subject")===collectionSubject){
-    const summary=data.get("message")||"",q=summary.split("\n\n")[0].replace(/^想先核实的事\n/,"");
-    copy.set("message",data.get("补充说明")||q);
-    copy.delete("补充说明");
-    copy.set("精炼摘要",summary);
-  }
-  const bytes=Array.from(copy).reduce((n,[k,v])=>n+String(v).length*3+k.length*3+200,0);
-  const opts={method:"POST",body:copy,headers:{Accept:"application/json"},credentials:"omit",keepalive:bytes<60000};
-  const {status,body}=await timedRequest("https://formspree.io/f/xaejpjaw",opts,12000);
-  if(body?.ok!==true||body.error||body.errors?.length||body.spam===true)throw Error();
-  return status;
+async function backupForm(data){
+  try{
+    const {status,body}=await timedRequest("https://formspree.io/f/xaejpjaw",{
+      method:"POST",body:data,headers:{Accept:"application/json"}
+    },12000);
+    return status>=200&&status<300&&body?.ok===true&&!body.error&&!body.errors?.length&&body.spam!==true;
+  }catch{return false}
 }
 async function postInquiry(data){
-  if(norm(data.get("_gotcha")))throw Error("请检查自动填入的内容，或复制全文发微信 neio24。");
-  const receipt=await fileInquiry(data).catch(()=>"");
-  const notice=notifyOwner(data,receipt).catch(()=>0);
-  if(receipt){
-    // A saved inquiry must not wait on a possibly delayed email provider.
+  if(norm(data.get("_gotcha")))throw Error("请检查自动填入的内容，或微信联系 neio24。");
+  const body=JSON.stringify(Object.fromEntries(data));
+  if(new Blob([body]).size>65536)throw Error("内容较长，请减少勾选的方案或精简备注再试。");
+  const result=await timedRequest("/api/inquiries",{
+    method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json","X-Inquiry-Notify":"server-v1"},
+    body,keepalive:true
+  },12000).catch(()=>null);
+  const receipt=result?.body?.receipt;
+  if(result?.status===201&&result.body?.saved===true&&typeof receipt==="string"&&/^\d{8}-[A-F0-9]{16}$/.test(receipt)){
     return {ok:true,status:201,receipt,confirmation:"网站已保存你的咨询。编号 "+receipt+"。"};
   }
-  const status=await notice;
-  if(!status)throw Error("未能确认提交。请保留小结，稍后重试或联系微信 neio24。");
-  return {ok:true,status,receipt:"",confirmation:"备用表单已提交，网站未取得收件编号，暂时无法确认邮件送达。"};
+  if(result?.status===429)throw Error("提交次数较多，请等一分钟再试。内容还在。");
+  if(result?.status===400||result?.status===413)throw Error("请检查联系方式和内容长度。原文还在，可修改后重试。");
+  // A timeout could mean the server already saved and notified. Never silently
+  // send a second copy on an ambiguous result, a validation error or rate limit.
+  if(result?.status===503&&result.body?.saved===false&&await backupForm(data)){
+    throw Error("备用表单已提交，没拿到网站编号，邮件送达还不能确认。内容已保留，急事请微信联系 neio24。");
+  }
+  throw Error(uncertain);
 }
 const activeForms=new WeakMap();
 function submitForm(form){
@@ -379,12 +377,25 @@ function submitForm(form){
   if(data.has("_subject")){data.set("subject",data.get("_subject"));data.delete("_subject")}
   const reply=norm(data.get("email")||data.get("_replyto")||data.get("联系方式"));
   data.delete("_replyto");
+  if(!validContact(reply)){
+    ($("leadContact")||$("leadEmail"))?.focus();
+    return Promise.reject(Error(checkContact));
+  }
+  if(data.has("联系方式"))data.set("联系方式",reply);
   if(isEmail(reply))data.set("email",reply);
   else if(!data.get("email"))data.delete("email");
+  // Keep the fields on screen and unchanged until this exact submission settles.
+  const editable=[...form.querySelectorAll("input:not(:disabled),textarea:not(:disabled),select:not(:disabled)")];
+  editable.forEach(x=>x.disabled=true);
+  form.setAttribute("aria-busy","true");
   const promise=postInquiry(data).then(result=>{
     if($("leadReceipt"))$("leadReceipt").textContent=result.confirmation;
     return result;
-  }).finally(()=>activeForms.delete(form));
+  }).finally(()=>{
+    editable.forEach(x=>x.disabled=false);
+    form.removeAttribute("aria-busy");
+    activeForms.delete(form);
+  });
   activeForms.set(form,promise);
   return promise;
 }
@@ -392,9 +403,9 @@ async function send(e){
   e.preventDefault();if(sending||!checkPreview())return;
   const field=$("alvinContact"),btn=$("alvinMailSend"),message=$("alvinMailStatus");
   const contact=field.value.trim();
-  if(contact.length<2||(contact.includes("@")&&!isEmail(contact))||(/^[+\s().0-9-]+$/.test(contact)&&contact.replace(/\D/g,"").length<7)){
+  if(!validContact(contact)){
     field.setAttribute("aria-invalid","true");
-    message.textContent="请留一个能联系到你的邮箱、微信号或电话。";field.focus();return;
+    message.textContent=checkContact;field.focus();return;
   }
   const text=collectionBody(),data=new FormData();
   data.set("subject",collectionSubject);
@@ -409,10 +420,10 @@ async function send(e){
   try{
     const result=await postInquiry(data);
     draft={contact:"",note:""};priority="";
-    open(result.receipt?"已提交给 Alvin":"请核对提交状态",'<p class="alvin-confirmation">'+esc(result.confirmation)+'</p><p>收藏仍在本机。急事可微信联系 neio24，或短信 919-904-3912。</p><button type="button" class="alvin-small" id="alvinReceiptCopy">复制刚提交的全文</button><button type="button" class="alvin-primary" data-ac="close">关闭</button>');
+    open("网站已保存",'<p class="alvin-confirmation">'+esc(result.confirmation)+'</p><p>收藏仍在本机。急事可微信联系 neio24，或短信 919-904-3912。</p><button type="button" class="alvin-small" id="alvinReceiptCopy">复制刚提交的全文</button><button type="button" class="alvin-primary" data-ac="close">关闭</button>');
     $("alvinReceiptCopy").onclick=()=>copyDialog(text,false);
-  }catch{
-    message.textContent="未能确认提交。内容还在，可重试或复制发微信 neio24。";
+  }catch(err){
+    message.textContent=err.message||uncertain;
     btn.textContent="重新提交";
   }finally{
     sending=false;
