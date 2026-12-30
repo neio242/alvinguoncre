@@ -183,3 +183,17 @@ for(const mode of ['notice-ok','notice-spam','notice-dropped']){
     assert.equal(c.s.dlg.innerHTML.includes('邮件提醒暂未确认'),mode!=='notice-ok');
   });
 }
+test('The two-item email fallback preserves both titles without exposing unselected items or detailed financial data',async()=>{
+  const c=client('notice-ok');c.fillCollection(outgoing);
+  for(let i=2;i<14;i++)c.s.omitted('demo'+i);
+  c.elements.alvinPayload.textContent=c.s.summaryText();
+  assert.ok(c.elements.alvinPayload.textContent.length<450);
+  await c.send();await Promise.all(c.tasks);
+  assert.equal(c.forwarded.length,1);
+  const msg=c.forwarded[0];
+  assert.equal(msg.email,outgoing);
+  assert.ok(msg.message.includes('测算 0、测算 1')&&!msg.message.includes('测算 2'));
+  assert.ok(!msg.message.includes('示例预算')&&msg.message.includes(note));
+  assert.ok(c.writes[0][1].includes('示例预算 1，'));
+  assert.equal(msg['咨询编号'],c.writes[0][0]);
+});

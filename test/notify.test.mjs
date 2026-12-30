@@ -120,7 +120,6 @@ test('Single page and ZIP fallback messages preserve their details, optional not
     {subject:'邮编行情图 · 行情小结请求',邮编:'27519',行情快照:'27519 Cary',email:combined.email,message:'请提供行情'},
     {subject:'商业店铺 NNN · 租金咨询',精炼摘要:'租金问题',联系方式:'wx_test',店面情况:'预算未定'},
     {subject:'Cary 买房 · 算真月成本',精炼摘要:'房贷',联系方式:'wx_test',房子情况:'本地换房'},
-    {...combined, message:'想先核实的事\n首付需要多少？\n\n【试算】40 万'}
   ]){
     let notice;
     const result=await notifyOwner({},fields,'sample-id',formatRecord(fields,'now'),site,async(url,opts)=>{
@@ -177,4 +176,17 @@ test('A late direct rejection stays on the server after the client gets a receip
   fail(new Error('late failure'));
   assert.deepEqual(await Promise.all(tasks),['relay-accepted']);
   assert.equal(relay.mock.callCount(),1);
+});
+test('Short collections keep the question, note, receipt and titles in the alert, with the numbers only in the full record',async()=>{
+  const fields={...combined,message:'想先核实的事\n首付需要多少？\n\n【持有成本】40 万\n\n【邮编行情】月租 $2200'};
+  const full=formatRecord(fields,'now');
+  let alert;
+  await notifyOwner({},fields,'simulated',full,site,async(url,opts)=>{
+    alert=JSON.parse(opts.body);return Response.json({ok:true});
+  });
+  assert.equal(alert['咨询编号'],'simulated');
+  assert.equal(alert.email,fields.email);
+  assert.ok(alert.message.includes('首付需要多少')&&alert.message.includes('持有成本、邮编行情'));
+  assert.ok(alert.message.includes(fields['补充说明']));
+  assert.ok(full.includes(fields.message)&&!alert.message.includes('$2200'));
 });

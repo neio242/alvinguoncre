@@ -347,9 +347,10 @@ function backupNotice(data,receipt){
   copy.set("咨询编号",receipt);
   if(data.get("subject")===collectionSubject){
     const summary=data.get("message")||"",note=data.get("补充说明");
-    const parts=summary.split("\n\n"),n=parts.filter(s=>s.startsWith("【")).length;
-    const details=summary.length>450?
-      parts[0]+"\n完整收藏（"+n+" 项）已保存在网站。请在 Cloudflare 的 ALVIN_INBOX 按咨询编号查看，保留 30 天。":summary;
+    const parts=summary.split("\n\n"),items=parts.filter(s=>s.startsWith("【"));
+    const names=items.length<=3?items.map(s=>s.slice(1,s.indexOf("】"))).join("、"):"";
+    const details=[parts[0],names&&"收藏："+names,
+      "完整收藏（"+items.length+" 项）已保存在网站。请在 Cloudflare 的 ALVIN_INBOX 按咨询编号查看，保留 30 天。"].filter(Boolean).join("\n");
     copy.set("subject","网站咨询 · 工具收藏");
     copy.set("message",[note,details].filter(Boolean).join("\n\n"));
     copy.delete("补充说明");

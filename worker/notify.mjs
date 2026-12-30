@@ -42,14 +42,16 @@ function relayFields(fields, receipt, title) {
   if (fields['称呼']) relay['称呼'] = fields['称呼'];
   if (fields['订阅每月更新']) relay['订阅每月更新'] = fields['订阅每月更新'];
 
-  // The full preview was already stored. Keep a long multi-tool alert brief
+  // The full preview was already stored. Keep every collection alert brief
   // while retaining the person's own note and the question they prioritized.
   const summary = fields['精炼摘要'] || fields.message || '';
   const parts = [];
-  if (fields.subject === collection && summary.length > 450) {
+  if (fields.subject === collection) {
     const [question] = summary.split('\n\n');
-    const count = summary.split('\n\n').filter(s => s.startsWith('【')).length;
-    parts.push(question.slice(0,180), fields['补充说明'],
+    const items = summary.split('\n\n').filter(s => s.startsWith('【'));
+    const count = items.length;
+    const names = count <= 3 ? items.map(s => s.slice(1, s.indexOf('】'))).join('、') : '';
+    parts.push(fields['补充说明'], question.slice(0,180), names && '收藏：' + names.slice(0,150),
       '完整收藏' + (count ? '（' + count + ' 项）' : '') + '已保存在网站后台。请在 Cloudflare 的 ALVIN_INBOX 按咨询编号查阅，保留 30 天。');
   } else {
     parts.push(fields['补充说明'], fields['房子情况'], fields['店面情况'],
