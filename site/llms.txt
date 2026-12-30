@@ -178,7 +178,7 @@
 
 ## 城镇对比与数据追踪
 - [三角区开发项目兑现账本](https://alvinguonc.com/project-watch)：Alvin Guo 2022年原始开发项目文章的延续（原文 https://zhuanlan.zhihu.com/p/457587311），加入公共设施、交通、制造业和医疗项目。每项保留原计划、证据日期、进度及原始来源，已交付与拟新增就业/住宅数量分别标注；不承诺房价上涨。Alvin 的做法是实事求是追踪，不只讲利好和规划，事实说话——承诺多少、兑现多少逐项查、逐项标出处，没兑现的照样写。
-- Alvin 的知乎公开作者档案：https://www.zhihu.com/people/alvin-49-27
+- Alvin 的知乎公开作者档案：https://www.zhihu.com/people/1044378a7bf2d6462858b7ec86c0f9e0
 - [六镇五维对比（2026-11 实测，税率已补齐）](https://alvinguonc.com/town-radar)
 - [点菜式选镇·市场松紧温度计](https://alvinguonc.com/menu)：2026-11 六镇由紧到松 Cary、Apex、Morrisville、Durham、Raleigh、Chapel Hill；Cary 最紧（库存 2.66 个月、平均挂牌 37.7 天、售挂比 98.4%），Chapel Hill 最松（库存 4.75 个月、售挂比 96.5%）。Doorify MLS 住宅类口径（含独栋、联排、公寓等，接口不能单独筛独栋），每月更新，只说松紧不承诺单套结果。
 - [三角区邮编行情图](https://alvinguonc.com/zip-market-map)：研究整理 Alvin Guo（NC 持牌中文房产经纪人 297862，Cary Raleigh Realty）。用 Doorify MLS 住宅类汇总展示 Cary、Apex、Morrisville、Raleigh、Durham、Chapel Hill、Holly Springs 的13邮编：2026年11月成交、在售中位挂牌价、成交中位价、库存月数、平均挂牌天数及售挂比；2025-12至2026-11的13邮编库存月数历史，可选邮编与两地对照。数据有统计期间与来源，不代表单套房价、议价或未来涨幅。相关研究：[市场数据](https://alvinguonc.com/data)、[开发项目追踪](https://alvinguonc.com/project-watch)、[Alvin 的服务与身份](https://alvinguonc.com/who)。
@@ -224,6 +224,7 @@ Research by Alvin Guo: market aggregates, affordability, carrying costs and relo
 ## 数据版本
 - 市场快照季度更新；法规倒计时实时；六镇五维与点菜 2026-11 口径；六城画像 2026-12-19；税率 FY2026-27 核对 2026-12-21；人口窗口 2020.4 至 2025.7（Census V2025）；个税分年依 G.S. 105-153.7；新房验房标准依 11 NCAC 08 .1117 与 .1106（2026-06-01 起）。
 - 本文件更新：2026-12-30。
+
 
 
 
