@@ -1,3 +1,47 @@
+/* mail chooser: mailto alone does nothing when no default mail app is set */
+(function(){
+"use strict";
+var TO="alvin.ncre@gmail.com",SU="咨询北卡买房",BODY="Alvin 你好，我想咨询：\n\n";
+function enc(s){return encodeURIComponent(s)}
+function close(box){box.remove();document.removeEventListener("keydown",onKey)}
+function onKey(e){if(e.key==="Escape"){var b=document.getElementById("alvinMailBox");if(b)close(b)}}
+function open(){
+ if(document.getElementById("alvinMailBox"))return;
+ var box=document.createElement("div");box.id="alvinMailBox";
+ box.setAttribute("role","dialog");box.setAttribute("aria-label","选择发邮件方式");
+ box.style.cssText="position:fixed;inset:0;z-index:9999;background:rgba(10,25,20,.55);display:flex;align-items:center;justify-content:center;padding:20px";
+ var card=document.createElement("div");
+ card.style.cssText="background:#FBF7EC;color:#14342A;border:1px solid #C9A86A;border-radius:10px;max-width:380px;width:100%;padding:22px 22px 16px;font:16px/1.6 sans-serif;box-shadow:0 18px 50px rgba(0,0,0,.35)";
+ var opts=[
+  ["用我的邮件应用写信","mailto:"+TO+"?subject="+enc(SU)+"&body="+enc(BODY),false],
+  ["用 Gmail 网页写信","https://mail.google.com/mail/?view=cm&fs=1&to="+TO+"&su="+enc(SU)+"&body="+enc(BODY),true],
+  ["用 Outlook 网页写信","https://outlook.live.com/mail/0/deeplink/compose?to="+TO+"&subject="+enc(SU)+"&body="+enc(BODY),true],
+  ["用 Yahoo 网页写信","https://compose.mail.yahoo.com/?to="+TO+"&subject="+enc(SU)+"&body="+enc(BODY),true]
+ ];
+ var html='<div style="font-weight:700;font-size:18px;margin-bottom:4px">发邮件给 Alvin</div><div style="font-size:14px;color:#5A6B60;margin-bottom:14px">'+TO+'，选你平时用的邮箱：</div>';
+ opts.forEach(function(o){html+='<a href="'+o[1]+'"'+(o[2]?' target="_blank" rel="noopener"':'')+' style="display:block;padding:11px 14px;margin:8px 0;border:1px solid #B9C4B4;border-radius:7px;color:#14342A;text-decoration:none;font-weight:600;background:#fff">'+o[0]+'</a>'});
+ html+='<button type="button" id="alvinMailCopy" style="display:block;width:100%;padding:11px 14px;margin:8px 0;border:1px solid #B9C4B4;border-radius:7px;color:#14342A;font-weight:600;background:#fff;cursor:pointer;font-size:16px;text-align:left">复制邮箱地址</button>';
+ html+='<button type="button" id="alvinMailClose" style="display:block;width:100%;padding:8px;margin-top:6px;border:0;background:none;color:#5A6B60;cursor:pointer;font-size:15px">取消</button>';
+ card.innerHTML=html;box.appendChild(card);document.body.appendChild(box);
+ document.addEventListener("keydown",onKey);
+ box.addEventListener("click",function(e){if(e.target===box)close(box)});
+ card.querySelector("#alvinMailClose").addEventListener("click",function(){close(box)});
+ card.querySelector("#alvinMailCopy").addEventListener("click",function(){
+   var b=this;
+   function done(){b.textContent="已复制 "+TO}
+   if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(TO).then(done,function(){fallback()});
+   else fallback();
+   function fallback(){var t=document.createElement("textarea");t.value=TO;document.body.appendChild(t);t.select();try{document.execCommand("copy")}catch(e){}t.remove();done()}
+ });
+ card.querySelectorAll("a").forEach(function(a){a.addEventListener("click",function(){setTimeout(function(){close(box)},300)})});
+}
+document.addEventListener("click",function(e){
+ var a=e.target.closest&&e.target.closest('a[href^="mailto:"]');
+ if(!a)return;
+ if(a.closest("#alvinMailBox"))return;
+ e.preventDefault();open();
+});
+})();
 (function(){
 "use strict";
 const panel=document.querySelector(".alvin-bridge");
@@ -761,3 +805,4 @@ if(tool==="zip"&&$("inv"))new MutationObserver(sync).observe($("inv"),{childList
 sync();
 
 })();
+
