@@ -341,11 +341,26 @@ async function timedRequest(url,options,ms){
     return {status:r.status,body};
   }finally{clearTimeout(timer)}
 }
-async function backupForm(data){
+function backupNotice(data,receipt){
+  const copy=new FormData();
+  for(const [k,v] of data)if(v||k==="_gotcha")copy.set(k,v);
+  copy.set("咨询编号",receipt);
+  if(data.get("subject")===collectionSubject){
+    const summary=data.get("message")||"",note=data.get("补充说明");
+    const parts=summary.split("\n\n"),n=parts.filter(s=>s.startsWith("【")).length;
+    const details=summary.length>450?
+      parts[0]+"\n完整收藏（"+n+" 项）已保存在网站。请在 Cloudflare 的 ALVIN_INBOX 按咨询编号查看，保留 30 天。":summary;
+    copy.set("subject","网站咨询 · 工具收藏");
+    copy.set("message",[note,details].filter(Boolean).join("\n\n"));
+    copy.delete("补充说明");
+  }
+  return copy;
+}
+async function backupForm(data,notice=false){
   try{
     const {status,body}=await timedRequest("https://formspree.io/f/xaejpjaw",{
-      method:"POST",body:data,headers:{Accept:"application/json"}
-    },12000);
+      method:"POST",body:data,headers:{Accept:"application/json"},keepalive:notice
+    },notice?6000:12000);
     return status>=200&&status<300&&body?.ok===true&&!body.error&&!body.errors?.length&&body.spam!==true;
   }catch{return false}
 }
@@ -354,12 +369,19 @@ async function postInquiry(data){
   const body=JSON.stringify(Object.fromEntries(data));
   if(new Blob([body]).size>65536)throw Error("内容较长，请减少勾选的方案或精简备注再试。");
   const result=await timedRequest("/api/inquiries",{
-    method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json","X-Inquiry-Notify":"server-v1"},
+    method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json","X-Inquiry-Notify":"server-v2"},
     body,keepalive:true
   },12000).catch(()=>null);
   const receipt=result?.body?.receipt;
   if(result?.status===201&&result.body?.saved===true&&typeof receipt==="string"&&/^\d{8}-[A-F0-9]{16}$/.test(receipt)){
-    return {ok:true,status:201,receipt,confirmation:"网站已保存你的咨询。编号 "+receipt+"。"};
+    let extra="";
+    if(result.body.relay===true){
+      // A refused or filtered email never invalidates a saved inquiry.
+      let accepted=false;
+      try{accepted=await backupForm(backupNotice(data,receipt),true)}catch{}
+      if(!accepted)extra=" 邮件提醒暂未确认。";
+    }
+    return {ok:true,status:201,receipt,confirmation:"网站已保存你的咨询。编号 "+receipt+"。"+extra};
   }
   if(result?.status===429)throw Error("提交次数较多，请等一分钟再试。内容还在。");
   if(result?.status===400||result?.status===413)throw Error("请检查联系方式和内容长度。原文还在，可修改后重试。");

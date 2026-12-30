@@ -32,10 +32,15 @@ function client(mode='saved'){
     ALVIN_INBOX:{put:async(...args)=>{if(mode.startsWith('outage'))throw Error('storage');writes.push(args)}},
     OWNER_EMAIL:{send:async msg=>{mail.push(msg);return {messageId:'simulated'}}}
   };
+  if(mode.startsWith('notice-'))delete env.OWNER_EMAIL;
+  const forwarded=[];
   async function request(url,opts){
     calls.push(url);
     if(url.startsWith('https://formspree.io/')){
-      assert.ok(mode.startsWith('outage'));
+      assert.ok(mode.startsWith('outage')||mode.startsWith('notice-'));
+      forwarded.push(Object.fromEntries(opts.body));
+      if(mode==='notice-dropped')throw Error();
+      if(mode==='notice-spam')return Response.json({ok:true,spam:true});
       if(mode==='outage-offline')throw Error();
       return Response.json({ok:true,spam:mode==='outage-spam'});
     }
@@ -78,7 +83,7 @@ function client(mode='saved'){
     return form;
   }
   function fillCollection(contact) {
-    const items=Array.from({length:14},(_,i)=>({key:'demo'+i,title:'测算 '+i,text:'示例预算 '+i+'，想对比不同的方案。',ask:'了解每月开销'}));
+    const items=Array.from({length:14},(_,i)=>({key:'demo'+i,title:'测算 '+i,text:'示例预算 '+i+'，想对比不同的方案，先算出每月地税和保险。',ask:'了解每月开销'}));
     storage.set('alvin-tool-collection-v1',JSON.stringify(items));
     s.prepare();
     for (const k of ['alvinMail','alvinPayload','alvinContact','alvinMailNote','alvinMailSend','alvinMailStatus','alvinReceiptCopy'])elements[k]=element();
@@ -86,7 +91,7 @@ function client(mode='saved'){
     s.dlg.querySelectorAll=()=>[elements.alvinContact,elements.alvinMailNote,elements.alvinMailSend];
     s.dlg.open=true;
   }
-  return {calls,storage,writes,tasks,mail,elements,s,api,formFor,fillCollection,
+  return {calls,storage,writes,tasks,mail,elements,s,api,formFor,fillCollection,forwarded,
     send:()=>s.send({preventDefault(){}})};
 }
 test('Every page with a consultation or collection links to the same current client script',()=>{
@@ -159,3 +164,22 @@ test('No hidden transmission of unselected items, bad contacts or a changed prev
   const changed=client();changed.fillCollection(outgoing);changed.elements.alvinPayload.textContent='different';await changed.send();
   assert.equal(changed.calls.length,0);
 });
+for(const mode of ['notice-ok','notice-spam','notice-dropped']){
+  test('Backup notice from the web form | '+mode,async()=>{
+    const c=client(mode);
+    c.fillCollection(outgoing);
+    const full=c.elements.alvinPayload.textContent;
+    assert.ok(full.length>450);
+    await c.send();await Promise.all(c.tasks);
+    assert.equal(c.mail.length,0);
+    assert.deepEqual(c.calls,['/api/inquiries','https://formspree.io/f/xaejpjaw']);
+    const [receipt,record]=c.writes[0];
+    assert.ok(record.includes(full)&&record.includes(note));
+    const msg=c.forwarded[0];
+    assert.equal(msg.email,outgoing);
+    assert.equal(msg['咨询编号'],receipt);
+    assert.ok(msg.message.includes('14 项')&&msg.message.includes(note)&&!msg.message.includes('测算 13】'));
+    assert.ok(c.s.dlg.innerHTML.includes(receipt));
+    assert.equal(c.s.dlg.innerHTML.includes('邮件提醒暂未确认'),mode!=='notice-ok');
+  });
+}

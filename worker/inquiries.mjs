@@ -16,8 +16,8 @@ const limits = {
   message: 20000, '精炼摘要': 20000, '补充说明': 6000, '订阅每月更新': 4,
   '邮编': 10, '行情快照': 4000, '房子情况': 6000, '店面情况': 6000
 };
-function reply(status, receipt) {
-  return Response.json(receipt ? { saved: true, receipt } : { saved: false }, { status, headers });
+function reply(status, receipt, relay = false) {
+  return Response.json(receipt ? { saved: true, receipt, ...(relay ? {relay:true} : {}) } : { saved: false }, { status, headers });
 }
 async function readFields(request) {
   if (!request.body || Number(request.headers.get('content-length')) > byteLimit) return;
@@ -53,19 +53,35 @@ async function fileInquiry(request, env, ctx) {
   const record = formatRecord(fields, now);
   await env.ALVIN_INBOX.put(receipt, record, { expirationTtl: ttl });
 
-  // Tabs open before this deploy already send their own notice. Only the new
-  // client hands it off to us, so one submission has one notification owner.
-  if (request.headers.get('X-Inquiry-Notify') === 'server-v1') {
-    const notify = notifyOwner(env, fields, receipt, record, new URL(request.url).origin);
-    try {
-      ctx.waitUntil(notify);
-    } catch {
-      // A runtime without waitUntil must not turn a completed write into 503
-      // and cause the browser to forward a second copy of this inquiry.
-      await notify.catch(() => {});
-    }
+  // Clients predating the Worker send their own notifications. Keep support
+  // for v1 until already-open tabs have had time to refresh.
+  const version = request.headers.get('X-Inquiry-Notify');
+  if (version !== 'server-v1' && version !== 'server-v2') return reply(201, receipt);
+  let waiting = version === 'server-v2';
+  const notify = notifyOwner(env, fields, receipt, record, new URL(request.url).origin,
+    fetch, () => waiting);
+  try {
+    ctx.waitUntil(notify);
+  } catch {
+    // A stored request never becomes a 503 just because scheduling failed.
+    return reply(201, receipt, await notify.catch(() => '') === 'browser-relay');
   }
-  return reply(201, receipt);
+  if (!waiting) return reply(201, receipt);
+  // If the direct provider returns a quick refusal, let the browser submit the
+  // backup form with the real visitor's session. Stop waiting after 1.5 s.
+  let timer;
+  try {
+    const outcome = await Promise.race([
+      notify.catch(() => 'browser-relay'),
+      new Promise(resolve => {
+        timer = setTimeout(() => { waiting = false; resolve('background'); }, 1500);
+      })
+    ]);
+    return reply(201, receipt, outcome === 'browser-relay');
+  } finally {
+    waiting = false;
+    clearTimeout(timer);
+  }
 }
 export default {
   async fetch(request, env, ctx) {

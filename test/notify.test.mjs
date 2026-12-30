@@ -161,3 +161,20 @@ test('A stalled direct send and relay timeout exit within the background budget 
   assert.equal(relay.mock.callCount(),1);
   assert.deepEqual(timeouts,[12000,10000]);
 });
+test('A late direct rejection stays on the server after the client gets a receipt',async t=>{
+  t.mock.method(console,'warn',()=>{});
+  const relay=t.mock.method(globalThis,'fetch',async()=>Response.json({ok:true}));
+  const {env,tasks,stored}=setup();
+  let fail;
+  env.OWNER_EMAIL.send=()=>new Promise((_,reject)=>{fail=reject});
+  const req=new Request(site+'/api/inquiries',{
+    method:'POST',headers:{Origin:site,'Content-Type':'application/json','X-Inquiry-Notify':'server-v2'},
+    body:JSON.stringify(combined)
+  });
+  const response=await app.fetch(req,env,{waitUntil:p=>tasks.push(p)});
+  assert.deepEqual(await response.json(),{saved:true,receipt:stored[0][0]});
+  assert.equal(relay.mock.callCount(),0);
+  fail(new Error('late failure'));
+  assert.deepEqual(await Promise.all(tasks),['relay-accepted']);
+  assert.equal(relay.mock.callCount(),1);
+});

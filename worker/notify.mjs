@@ -87,7 +87,7 @@ async function sendRelay(body, origin, request) {
     clearTimeout(timer);
   }
 }
-export async function notifyOwner(env, fields, receipt, record, origin, request = fetch) {
+export async function notifyOwner(env, fields, receipt, record, origin, request = fetch, canHandOff = () => false) {
   const title = titleFor(fields.subject);
   if (env.OWNER_EMAIL) {
     try {
@@ -100,6 +100,9 @@ export async function notifyOwner(env, fields, receipt, record, origin, request 
       console.warn('inquiry direct mail', receipt, code);
     }
   }
+  // Use the originating web form when it is still waiting for our response.
+  // A slow failure after the receipt goes out stays with this background job.
+  if (canHandOff()) return 'browser-relay';
   try {
     if (await sendRelay(relayFields(fields, receipt, title), origin, request)) return 'relay-accepted';
   } catch { /* Storage remains authoritative even when the provider is unavailable. */ }
