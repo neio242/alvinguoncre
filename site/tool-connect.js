@@ -457,7 +457,7 @@ async function send(e){
 
 function copyDialog(text,back,subject=""){
   const heading=subject?"复制后粘贴到邮件":back?"复制咨询全文":"复制这份结论";
-  open(heading,(subject||back?'<p class="alvin-address">邮箱 '+mailbox+'　微信 neio24</p>':'')+
+  open(heading,(subject||back?'<p class="alvin-address">邮箱 <a href="mailto:'+mailbox+'">'+mailbox+'</a>　微信 neio24</p>':'')+
     (subject?'<p>可复制下方全文粘贴到邮件，或返回小结在网页提交。</p>':'')+
     '<textarea readonly id="alvinCopyText" aria-label="要复制的全文" class="alvin-copyarea"></textarea>'+
     '<p id="alvinCopyState" role="status">正在复制…</p>'+
