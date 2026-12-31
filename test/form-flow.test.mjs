@@ -107,7 +107,7 @@ test('Monthly interest is separate from the inquiry on every opt-in page',async(
     const box=html.match(/<input id="leadSub"[^>]+>/)[0];
     assert.doesNotMatch(box,/\s(?:checked|required)\b/i,file);
     assert.match(box,/type="checkbox" name="订阅每月更新" value="是"/,file);
-    assert.match(html,/只登记意向，不会自动订阅/,file);
+    assert.match(html,/<label [^>]*for="leadSub"[^>]*>[^\n]*我想每月了解[^\n]*选填，不会自动订阅/,file);
     for(const monthly of [false,true]){
       const c=client();
       await c.api.submitForm(c.formFor(html,outgoing,monthly));

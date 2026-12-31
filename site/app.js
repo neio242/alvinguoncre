@@ -82,10 +82,10 @@ document.querySelectorAll('a[href*="ncrec.gov"]').forEach(function(a){
 if(location.pathname.indexOf("school-assignment")>-1){
   var eb=document.querySelector(".entrybar");
   if(eb&&!document.getElementById("officialLookup")){eb.insertAdjacentHTML("afterend",
-  '<div class="callout info rv" id="officialLookup" style="margin-top:18px"><b>官方查询直达（我不代查、不代答）</b>'
-  +'<p style="margin:6px 0 10px">三步：① 打开下面官方工具；② 输入完整门牌号、切到孩子入学那一学年；③ 核对 Elementary／Middle／High 三栏＋Calendar＋有无 enrollment cap／split 标记。</p>'
+  '<div class="callout info rv" id="officialLookup" style="margin-top:18px"><b>按地址查学校</b>'
+  +'<p style="margin:6px 0 10px">输入完整地址，选孩子入学那一年。找到对应的小学、初中或高中，再看校历和名额限制（enrollment cap），留意有没有分流（split）。</p>'
   +'<a class="btn amber" href="https://osageo.wcpss.net/assignment-lookup/" target="_blank" rel="noopener">打开 WCPSS 官方地址查询 →</a>'
-  +'<p class="src" style="margin-top:10px">免责：我不是学区、不代查也不代答；分配以 WCPSS 官方查询为准，本页只提示怎么用。</p></div>');}
+  +'<p class="src" style="margin-top:10px">查到分配结果后，有疑问直接问 WCPSS。</p></div>');}
 }
 var entry=document.getElementById("entryYear");
 if(entry){

@@ -293,21 +293,21 @@ footer{background:var(--forest-900);color:var(--on-dark-soft);padding:34px 0 28p
     </div>
 
     <div class="lead">
-      <h3>想让我按你的轨道和日期排一遍？留下联系方式（可选）</h3>
-      <p class="ls">还没签合同，也可以先按落地日排计划。填了我会<strong>结合你的轨道、过户日、入住日和家庭情况</strong>回你一次：哪几件要提前、哪件可以放。不推销，不转手。</p>
+      <h3>搬来北卡，先办哪件事？</h3>
+      <p class="ls">告诉我哪天到、哪天搬家，我帮你排个先后。</p>
       <form id="leadForm" action="https://formspree.io/f/xaejpjaw" method="POST" novalidate>
         <input type="hidden" name="_subject" id="leadSubject" value="落地 90 天 · 留资">
         <input type="hidden" name="_replyto" id="leadReply" value="">
         <input type="text" name="_gotcha" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
         <div class="lgrid">
           <div class="lf"><label for="leadName">称呼（可选）</label><input id="leadName" maxlength="120" name="称呼" type="text" autocomplete="name" placeholder="怎么称呼你"></div>
-          <div class="lf"><label for="leadContact">邮箱 / 微信 / 电话（任填一个）</label><input id="leadContact" maxlength="254" name="联系方式" type="text" autocomplete="off" placeholder="随便一个能联系到你的"></div>
+          <div class="lf"><label for="leadContact">邮箱、微信或电话，留一个就行</label><input id="leadContact" maxlength="254" name="联系方式" type="text" autocomplete="off" placeholder="随便一个能联系到你的"></div>
         </div>
         <div class="lf"><label for="leadNote">补充说明（可选）</label><textarea id="leadNote" maxlength="6000" name="补充说明" rows="3" placeholder="例如：过户日定了吗、入住日、有没有车和孩子、就业日期"></textarea></div>
-        <label class="sub" for="leadSub"><input id="leadSub" type="checkbox" name="订阅每月更新" value="是" data-topic="北卡搬迁成本与政策更新" autocomplete="off"><span><b>我想每月收到一次北卡搬迁成本与政策更新</b>（选填）。勾选只登记意向，不会自动订阅。不勾选只回复本次咨询。</span></label>
-        <div class="lf"><label for="leadPack">随信发给我的精炼摘要（只读，自动生成）</label><textarea id="leadPack" name="精炼摘要" rows="4" readonly></textarea></div>
+        <label class="sub" for="leadSub"><input id="leadSub" type="checkbox" name="订阅每月更新" value="是" data-topic="北卡搬迁成本与政策更新" autocomplete="off"><span><b>我想每月了解搬来北卡的费用和政策变化</b>（选填，不会自动订阅）</span></label>
+        <div class="lf"><label for="leadPack">发给我的内容（自动生成）</label><textarea id="leadPack" name="精炼摘要" rows="4" readonly></textarea></div>
         <div class="lbar"><button class="btn solid" type="submit" id="leadSend">只发本页给 Alvin →</button><span class="lmsg" id="leadMsg" role="status" aria-live="polite">填个联系方式就能发；不填也能继续用本页。</span></div>
-        <p class="lnote" style="font-size:.75rem;color:var(--soft);margin-top:11px">咨询保存 30 天。邮件通知可能经 Formspree 转交。<a href="/terms#inquiry" target="_blank" rel="noopener">隐私说明</a> 提交即同意我就本次咨询联系你。工作时间微信 6 小时内回。</p>
+        <p class="lnote" style="font-size:.75rem;color:var(--soft);margin-top:11px">咨询保存 30 天。邮件通知可能经 Formspree 转交。<a href="/terms#inquiry" target="_blank" rel="noopener">隐私说明</a> 提交即同意我回复这次咨询。工作时间微信 6 小时内回。</p>
       </form>
       <div class="lok" id="leadOk" style="display:none"><span id="leadReceipt">提交状态暂未确认。</span><small>急事可直接微信 neio24 或短信 919-904-3912。</small></div>
     </div>
