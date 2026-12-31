@@ -38,7 +38,7 @@ export function formatRecord(fields, now) {
 function relayFields(fields, receipt, title) {
   const relay = {subject: '网站咨询 · ' + title, '咨询编号': receipt};
   const email = replyAddress(fields);
-  if (email) relay.email = email;
+  if (email && email !== owner) relay.email = email;
   else relay['联系方式'] = fields['联系方式'] || fields.email;
   if (fields['称呼']) relay['称呼'] = fields['称呼'];
   if (fields['订阅每月更新']) relay['月度更新意向'] = fields['订阅每月更新'];
