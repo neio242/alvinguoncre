@@ -65,7 +65,7 @@ async function fileInquiry(request, env, ctx) {
   if (version !== 'server-v1' && version !== 'server-v2') return reply(201, receipt);
   let waiting = version === 'server-v2';
   const notify = notifyOwner(env, fields, receipt, record, new URL(request.url).origin,
-    fetch, () => waiting);
+    fetch, () => false);
   try {
     ctx.waitUntil(notify);
   } catch {
