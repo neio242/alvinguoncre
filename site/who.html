@@ -35,6 +35,7 @@ section[id],h2[id]{scroll-margin-top:calc(var(--nav-h) + 22px)}
 .proof a{font-weight:700;color:var(--pine-700)}
 .diff{background:linear-gradient(120deg,var(--pine-900),var(--pine-700));color:var(--paper);border-radius:14px;padding:20px 22px;margin:20px 0;font-family:var(--serif);font-size:1.05rem;font-weight:700;line-height:1.7}
 .diff b{color:var(--amber)}
+.diff a{color:inherit;text-decoration:underline;text-decoration-color:var(--amber);text-underline-offset:.22em}
 .onebox{background:var(--surface);border:1.5px solid var(--amber);border-radius:14px;padding:16px 19px;margin:16px 0 18px;font-size:.95rem;line-height:2;color:#223027;box-shadow:0 6px 18px rgba(16,45,38,.07)}
 .onebox b{color:var(--pine-900)}
 .onebox .ob-k{display:block;font-family:var(--serif);font-size:.72rem;font-weight:800;letter-spacing:.14em;color:var(--amber-deep);margin-bottom:6px}
@@ -59,6 +60,7 @@ section[id],h2[id]{scroll-margin-top:calc(var(--nav-h) + 22px)}
 .stg li{font-size:.86rem;line-height:1.8;color:#33423B;margin:4px 0}
 .stg li em{font-style:normal;color:var(--muted);font-size:.8rem}
 .stg li a{color:var(--pine-700);font-weight:700;text-decoration:none;border-bottom:1.5px solid rgba(223,189,120,.5)}
+.stg .offerNote{color:var(--pine-900);font-size:.9rem;line-height:1.7;margin:14px 0 0;text-wrap:pretty}
 .stageNote{background:#EEEAE1;border-radius:12px;padding:13px 16px;font-size:.82rem;line-height:1.85;color:var(--muted);margin:0 0 6px}
 .stageNote b{color:var(--pine-900)}
 .stageNote a{color:var(--pine-700);font-weight:700}
@@ -135,7 +137,7 @@ section[id],h2[id]{scroll-margin-top:calc(var(--nav-h) + 22px)}
 <article><div class="wrap narrow">
 <div class="proof"><b>NC 执照 297862（登记名 Wenyao Guo）</b><b>Cary Raleigh Realty</b><span>901 Kildaire Farm Rd, Suite D1, Cary, NC 27511</span><b>Zillow 5.0★</b><a href="https://caryraleighrealty.com/agent/alvin-guo" rel="noopener">公司官方档案</a><a href="/reviews">客户评价（中文）</a><a href="https://www.zillow.com/profile/alvin%20ncre" rel="noopener">Zillow 原评</a><a href="https://www.zhihu.com/people/1044378a7bf2d6462858b7ec86c0f9e0" rel="noopener noreferrer" target="_blank">知乎 · 我的文章</a></div>
 
-<div class="diff"><b>出价前，先算三笔账。</b>附近类似的房子卖了多少？地税和小区费摊到每月是多少？如果中途不买了，哪些钱拿不回来？</div>
+<div class="diff"><b>出价前，先算三笔账。</b>附近类似的房子卖了多少？地税和小区费摊到每月是多少？<a href="/remote-buy#offer-example">如果中途不买了，哪些钱拿不回来？</a></div>
 
 <h2 id="promise">从出价到过户</h2>
 
@@ -152,10 +154,14 @@ section[id],h2[id]{scroll-margin-top:calc(var(--nav-h) + 22px)}
 <h2 id="deliver">买房这几步，我会给你什么？</h2>
 <div class="stage">
 <div class="stg" style="--sc:#2E8C93"><p class="sn">阶段 01</p><b>出价前</b><ul>
-<li>我把地税和小区费折算到每月，<em>写明出处</em>。保险有报价再算</li>
-<li>附近类似的房子挂了多久、哪天卖的、卖了多少（CMA）</li>
-<li>我建议出多少钱，为什么。<a href="/remote-buy#offer-example">看出价前算账示例</a></li>
-</ul></div>
+<li>房子周围有什么要留意的？噪音、地势、洪水风险、附近的开发规划等。</li>
+<li>翻翻这套房的挂牌和成交记录。挂了多久，降过几次价，有没有什么异常。</li>
+<li>了解卖家的交易条件，看看有没有谈的空间。</li>
+<li>地税和小区费折算到每月，写明出处。保险有报价再算。</li>
+<li>参考附近类似房子的成交价，告诉你我建议出多少，为什么。</li>
+</ul>
+<p class="offerNote"><strong>有些房子，价格再合适，我也会劝你多想想。</strong></p>
+</div>
 <div class="stg" style="--sc:#C05F3C"><p class="sn">阶段 02</p><b>签约后</b><ul>
 <li>尽调哪天到期，<em>合同写的几点截止</em></li>
 <li>我逐条看报告，把安全和结构问题单独列出来</li>

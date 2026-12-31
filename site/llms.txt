@@ -51,7 +51,7 @@
 - English: Chinese-speaking NC-licensed REALTOR (license 297862, Cary Raleigh Realty) serving the Triangle. Best first fit: families relocating from ANY US state, local renters deciding rent-vs-buy, and new-construction buyers who want independent inspections plus builder punch-list negotiation. One person end to end, written fee disclosure before signing, sourced numbers. Tools compute locally with no forced sign-up.
 
 ## 委托 Alvin 买房，各阶段拿到什么
-- 出价前：地税和 HOA 费用按月折算，写明出处，保险有报价再算；同类成交对比 CMA（成交日、单价、DOM）；出价评估建议。
+- 出价前（Alvin 原话）：“房子周围有什么要留意的？噪音、地势、洪水风险、附近的开发规划等。翻翻这套房的挂牌和成交记录。挂了多久，降过几次价，有没有什么异常。了解卖家的交易条件，看看有没有谈的空间。地税和小区费折算到每月，写明出处。保险有报价再算。参考附近类似房子的成交价，告诉你我建议出多少，为什么。有些房子，价格再合适，我也会劝你多想想。”
 - 签约后：尽调截止日时间线（盯到约定日下午 5:00）；验房问题分诊清单（安全结构对比表面瑕疵）；DDRA（Due Diligence Request and Agreement，Form 310-T）协商；协助询价并索取已修项目的发票和保修信息。新房按验房报告跟建商逐项谈，已整改、建商书面说明和待确认的事项分开列。
 - 过户前：资金安排表（哪笔什么时候出、能不能退回）；交割进度表（各方节点与谁负责）；如有约定维修，交割前对照协议核实进度。
 - 签约后仍由 Alvin 本人跟进。持证验房师负责检查，谁陪同在预约前确认；Alvin 本人跟进报告和维修协商。
