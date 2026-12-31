@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600;800&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=20261230-contrast">
 <script>const SITE={name:"Alvin Guo",license:"297862",brokerage:"Cary Raleigh Realty",wechat:"neio24",phone:"919-904-3912",email:"alvin.ncre@gmail.com"};</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://alvinguonc.com/"},{"@type":"ListItem","position":2,"name":"数据快照","item":"https://alvinguonc.com/data"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"三角区楼市数据快照：中位价、库存、DOM（季度更新）","datePublished":"2026-12-16","dateModified":"2026-12-28","author":{"@type":"Person","@id":"https://alvinguonc.com/who#alvin","name":"Alvin Guo","url":"https://alvinguonc.com/"},"publisher":{"@type":"RealEstateAgent","@id":"https://alvinguonc.com/who#alvin","name":"Alvin Guo","url":"https://alvinguonc.com/"},"mainEntityOfPage":"https://alvinguonc.com/data"}</script>
@@ -27,7 +27,19 @@
 .langbar button.on{background:var(--pine-900);border-color:var(--pine-900);color:var(--paper)}
 body[data-lang="zh"] [data-l="en"]{display:none}
 body[data-lang="en"] [data-l="zh"]{display:none}
-[data-l="en"]{color:var(--muted);font-size:.92em}
+/* Inherit foreground from the actual surface, including tables and buttons. */
+[data-l="en"]{color:inherit}
+.hero.article .direct{padding-right:14px}
+body[data-lang="both"] .hero h1 [data-l="en"]{display:block;font:500 clamp(1.125rem,2.15vw,1.4rem)/1.4 var(--sans);letter-spacing:0;margin-top:10px}
+body[data-lang="both"] .hero .direct [data-l="en"]{display:block;font-size:1rem;font-weight:400;line-height:1.6;margin-top:10px}
+body[data-lang="both"] .ledger th [data-l="en"],
+body[data-lang="both"] .chartwrap h3 [data-l="en"],
+body[data-lang="both"] article h2 [data-l="en"],
+body[data-lang="both"] .snap .l [data-l="en"]{display:block;margin-top:.15em;line-height:1.4}
+body[data-lang="both"] article h2 [data-l="en"],body[data-lang="both"] .chartwrap h3 [data-l="en"]{font:500 1rem/1.45 var(--sans)}
+body[data-lang="both"] article p>[data-l="zh"]+[data-l="en"]:last-child{display:block;margin-top:.32em}
+body[data-lang="both"] .legend [data-l="en"]{margin-inline-start:.35em}
+body[data-lang="both"] #copySnap,body[data-lang="both"] .btn.line{flex-wrap:wrap;row-gap:3px;justify-content:center}
 .snapgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:26px 0}
 .snap{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px;position:relative;overflow:hidden}
 .snap::before{content:"";position:absolute;inset:0 0 auto 0;height:4px}
@@ -71,7 +83,18 @@ body[data-lang="en"] [data-l="zh"]{display:none}
 .srclist{margin:14px 0 0 20px;font-size:.84rem;color:var(--muted)}
 .srclist li{margin:6px 0}
 @media (max-width:900px){.snapgrid{grid-template-columns:1fr 1fr}}
-@media (max-width:560px){.snapgrid{grid-template-columns:1fr}}
+@media (max-width:560px){
+  .snapgrid{grid-template-columns:1fr}
+  .chartwrap{padding:16px 12px}
+  .ledger,.snap .l,.chartwrap .sub,.bar-row .bl,.srclist,.src{font-size:.94rem}
+  .legend,.snap .d,.snap .yoy,.mem,.gauge .labels{font-size:.875rem}
+  .bar-row .bl{gap:10px}
+  .bar-row .bl>span:last-child{flex-shrink:0}
+  body[data-lang="both"] .bar-row .bl [data-l="en"]{display:block}
+}
+@media (max-width:355px){
+  .chartwrap{padding-inline:8px;margin-inline:-9px}
+}
 </style>
 
 <link rel="stylesheet" href="/brand-editorial.css?v=20261229a">
@@ -195,7 +218,8 @@ var svg=document.getElementById("medianChart"),tip=document.getElementById("ctip
 function fmtK(v){return "$"+Math.round(v/1000)+"K";}
 function render(range){
   var data=range==="6"?MED.slice(-2):MED;
-  var W=720,H=300,padL=64,padR=24,padT=28,padB=44;
+  var W=Math.max(290,Math.round(svg.clientWidth)||720),H=W<480?245:300,padL=76,padR=33,padT=28,padB=44;
+  svg.setAttribute("viewBox","0 0 "+W+" "+H);
   var vs=data.map(function(d){return d.v;});
   var min=Math.min.apply(null,vs),max=Math.max.apply(null,vs);
   var span=(max-min)||1;min-=span*0.25;max+=span*0.25;
@@ -203,7 +227,7 @@ function render(range){
   function X(i){return padL+(data.length===1?iw/2:i*iw/(data.length-1));}
   function Y(v){return padT+ih-(v-min)/(max-min)*ih;}
   var s='<defs><linearGradient id="ag" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#D9A441" stop-opacity=".35"/><stop offset="100%" stop-color="#D9A441" stop-opacity="0"/></linearGradient></defs>';
-  for(var g=0;g<=4;g++){var gv=min+(max-min)*g/4;var gy=Y(gv);s+='<line x1="'+padL+'" y1="'+gy+'" x2="'+(W-padR)+'" y2="'+gy+'" stroke="rgba(12,56,51,.12)" stroke-width="1"/><text x="'+(padL-8)+'" y="'+(gy+4)+'" text-anchor="end" font-size="11" fill="#5C6B62">'+fmtK(gv)+'</text>';}
+  for(var g=0;g<=4;g++){var gv=min+(max-min)*g/4;var gy=Y(gv);s+='<line x1="'+padL+'" y1="'+gy+'" x2="'+(W-padR)+'" y2="'+gy+'" stroke="rgba(12,56,51,.12)" stroke-width="1"/><text x="'+(padL-31)+'" y="'+(gy+4)+'" text-anchor="end" font-size="13" fill="#41534B">'+fmtK(gv)+'</text>';}
   var pts=data.map(function(d,i){return X(i)+","+Y(d.v);}).join(" ");
   var area="M"+X(0)+","+Y(data[0].v)+" "+data.map(function(d,i){return "L"+X(i)+","+Y(d.v);}).join(" ")+" L"+X(data.length-1)+","+(padT+ih)+" L"+X(0)+","+(padT+ih)+" Z";
   s+='<path d="'+area+'" fill="url(#ag)"/>';
@@ -211,8 +235,8 @@ function render(range){
   data.forEach(function(d,i){
     var last=(i===data.length-1);
     s+='<circle cx="'+X(i)+'" cy="'+Y(d.v)+'" r="'+(last?7:5)+'" fill="'+(last?"#BF5B3D":"#D9A441")+'" stroke="#FFFCF7" stroke-width="2" data-i="'+i+'" style="cursor:pointer"/>';
-    s+='<text x="'+X(i)+'" y="'+(Y(d.v)-14)+'" text-anchor="middle" font-size="12" font-weight="700" fill="#0C3833">'+fmtK(d.v)+'</text>';
-    s+='<text x="'+X(i)+'" y="'+(H-14)+'" text-anchor="middle" font-size="11" fill="#5C6B62">'+d.m+'</text>';
+    s+='<text x="'+X(i)+'" y="'+(Y(d.v)-14)+'" text-anchor="middle" font-size="13" font-weight="700" fill="#0C3833">'+fmtK(d.v)+'</text>';
+    s+='<text x="'+X(i)+'" y="'+(H-14)+'" text-anchor="middle" font-size="13" fill="#41534B">'+d.m+'</text>';
   });
   svg.innerHTML=s;
   svg.querySelectorAll("circle").forEach(function(c){
@@ -221,13 +245,22 @@ function render(range){
       tip.innerHTML=d.m+" · "+fmtK(d.v)+(d.yoy!=null?" · "+d.yoy+"% YoY":"")+"<br>Redfin · 核对 2026-12-17";
       tip.style.opacity=1;
       var r=svg.getBoundingClientRect(),wr=svg.parentElement.getBoundingClientRect();
-      tip.style.left=(r.left-wr.left+(+c.getAttribute("cx"))/720*r.width-40)+"px";
-      tip.style.top=(r.top-wr.top+(+c.getAttribute("cy"))/300*r.height-60)+"px";
+      tip.style.left=(r.left-wr.left+(+c.getAttribute("cx"))/W*r.width-40)+"px";
+      tip.style.top=(r.top-wr.top+(+c.getAttribute("cy"))/H*r.height-60)+"px";
     });
     c.addEventListener("mouseleave",function(){tip.style.opacity=0;});
   });
 }
 render("all");
+if(window.ResizeObserver){
+  var measuredWidth=svg.clientWidth;
+  new ResizeObserver(function(){
+    if(measuredWidth===svg.clientWidth)return;
+    measuredWidth=svg.clientWidth;
+    tip.style.opacity=0;
+    render(document.querySelector(".rangebtns .on").getAttribute("data-range"));
+  }).observe(svg);
+}
 document.querySelectorAll(".rangebtns button").forEach(function(b){b.addEventListener("click",function(){document.querySelectorAll(".rangebtns button").forEach(function(x){x.classList.remove("on");});b.classList.add("on");render(b.getAttribute("data-range"));});});
 document.querySelectorAll("[data-setlang]").forEach(function(b){b.addEventListener("click",function(){document.body.setAttribute("data-lang",b.getAttribute("data-setlang"));document.querySelectorAll("[data-setlang]").forEach(function(x){x.classList.toggle("on",x===b);});});});
 document.getElementById("copySnap").addEventListener("click",function(){

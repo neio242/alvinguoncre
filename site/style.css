@@ -184,6 +184,8 @@ th{background:var(--pine-900);color:var(--paper);font-weight:700}
 tr:last-child td{border-bottom:none}
 td:first-child{font-weight:700;color:var(--pine-700)}
 .src{font-size:.8rem;color:var(--muted)}
+/* On a forest header the summary needs the same contrast as the lead. */
+.hero.article .src{color:#f7f4e9;font-size:1rem;line-height:1.65;overflow-wrap:anywhere}
 .faq{margin:18px 0}
 .faq-item{border:1px solid var(--line);border-radius:12px;background:var(--surface);margin-bottom:12px;overflow:hidden}
 .faq-q{width:100%;display:flex;justify-content:space-between;align-items:center;gap:14px;background:none;border:none;cursor:pointer;font-family:var(--sans);font-weight:700;font-size:1rem;color:var(--pine-900);padding:16px 18px;text-align:left}
