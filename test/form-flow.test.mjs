@@ -69,9 +69,9 @@ function client(mode='saved'){
       omitted(key){excluded.add(key)},draft:()=>draft};
     })();`),context);
   const {sandbox:s, AlvinToolConnect:api}=context;
-  function formFor(html,contact) {
+  function formFor(html,contact,monthly=false) {
     const source=html.match(/<form id="lead(?:Form|Demo)"[\s\S]*?<\/form>/)[0];
-    const fields=[...source.matchAll(/<(?:textarea|input) [^>]*name="([^"]+)"[^>]*>/g)].map(([tag,key])=>{
+    const fields=[...source.matchAll(/<(?:textarea|input) [^>]*name="([^"]+)"[^>]*>/g)].filter(([tag])=>!tag.includes('type="checkbox"')||monthly).map(([tag,key])=>{
       const id=tag.match(/id="([^"]+)"/)?.[1];
       const value={leadEmail:contact,leadContact:contact,leadReply:contact.includes('@')?contact:'',
         leadPack:'示例 · 试算结果',leadNote:note,leadMessage:note,leadSnapshot:'27519 Cary',leadName:'样例'}[id];
@@ -98,7 +98,32 @@ test('Every page with a consultation or collection links to the same current cli
   const versions=pages.map(([,html])=>html.match(/src="\/tool-connect.js\?v=([^"]+)"/)?.[1]).filter(Boolean);
   assert.equal(new Set(versions).size,1);
   assert.ok(versions.length>=18);
-  assert.equal(forms.length,11);
+  assert.equal(forms.length,12);
+});
+test('Monthly interest is separate from the inquiry on every opt-in page',async()=>{
+  const optional=forms.filter(([,html])=>html.includes('id="leadSub"'));
+  assert.equal(optional.length,7);
+  for(const [file,html] of optional){
+    const box=html.match(/<input id="leadSub"[^>]+>/)[0];
+    assert.doesNotMatch(box,/\s(?:checked|required)\b/i,file);
+    assert.match(box,/type="checkbox" name="订阅每月更新" value="是"/,file);
+    assert.match(html,/只登记意向，不会自动订阅/,file);
+    for(const monthly of [false,true]){
+      const c=client();
+      await c.api.submitForm(c.formFor(html,outgoing,monthly));
+      await Promise.all(c.tasks);
+      assert.equal(c.mail[0].text.includes('月度更新意向　是'),monthly,file);
+      assert.equal(c.writes[0][1].includes('月度更新意向　是'),monthly,file);
+      for(const mode of ['outage','notice-ok']){
+        const relay=client(mode);
+        const result=relay.api.submitForm(relay.formFor(html,outgoing,monthly));
+        if(mode==='outage')await assert.rejects(result,/备用表单已提交/);
+        else await result;
+        assert.equal(relay.forwarded[0]['月度更新意向'],monthly?'是':undefined,file);
+        assert.equal(relay.forwarded[0]['订阅每月更新'],undefined,file);
+      }
+    }
+  }
 });
 for (const [file,html] of forms){
   test(file+' | form to Worker, deduplication, fallback and editable retry',async()=>{
@@ -117,7 +142,7 @@ for (const [file,html] of forms){
       assert.equal(c.mail[0].replyTo,contact===outgoing?contact:undefined);
       assert.ok(c.mail[0].text.includes(contact)&&c.mail[0].text.includes(note));
       assert.ok(!c.mail[0].text.includes('想先核实的事'));
-      if(html.includes('id="leadSub"'))assert.ok(c.mail[0].text.includes('订阅每月更新　是'));
+      assert.doesNotMatch(c.mail[0].text,/订阅每月更新|月度更新意向|每月行情更新/);
     }
     const retry=client('outage'),form=retry.formFor(html,outgoing);
     await assert.rejects(retry.api.submitForm(form),/备用表单已提交/);

@@ -142,12 +142,15 @@ var ab=document.getElementById("aBrokerage");if(ab)ab.innerHTML=' 经纪公司�
 /* mail chooser: mailto alone does nothing when no default mail app is set */
 (function(){
 "use strict";
-var TO="alvin.ncre@gmail.com",SU="咨询北卡买房",BODY="Alvin 你好，我想咨询：\n\n";
+var TO="alvin.ncre@gmail.com";
 function enc(s){return encodeURIComponent(s)}
 function close(box){box.remove();document.removeEventListener("keydown",onKey)}
 function onKey(e){if(e.key==="Escape"){var b=document.getElementById("alvinMailBox");if(b)close(b)}}
-function open(){
+function open(anchor){
  if(document.getElementById("alvinMailBox"))return;
+ var booking=anchor.hasAttribute("data-appointment");
+ var SU=booking?(new URL(anchor.href).searchParams.get("subject")||"约时间"):"咨询北卡买房";
+ var BODY=booking?"Alvin 你好，我想约个时间聊聊。\n我方便的时间和时区是：\n想咨询的问题是：":"Alvin 你好，我想咨询：\n\n";
  var box=document.createElement("div");box.id="alvinMailBox";
  box.setAttribute("role","dialog");box.setAttribute("aria-label","选择发邮件方式");
  box.style.cssText="position:fixed;inset:0;z-index:9999;background:rgba(10,25,20,.55);display:flex;align-items:center;justify-content:center;padding:20px";
@@ -180,6 +183,6 @@ document.addEventListener("click",function(e){
  var a=e.target.closest&&e.target.closest('a[href^="mailto:"]');
  if(!a)return;
  if(a.closest("#alvinMailBox"))return;
- e.preventDefault();open();
+ e.preventDefault();open(a);
 });
 })();

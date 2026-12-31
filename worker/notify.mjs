@@ -14,6 +14,7 @@ const titles = new Map([
   ['邮编行情图 · 行情小结请求', '邮编行情'],
   ['Cary 买房 · 算真月成本', 'Cary 买房'],
   ['Apex 买房 · 算真月成本', 'Apex 买房'],
+  ['二手房房检 · 先聊聊', '二手房验房'],
   ['商业店铺 NNN · 租金咨询', '商铺租赁']
 ]);
 function titleFor(subject) {
@@ -26,7 +27,7 @@ function replyAddress(fields) {
 }
 export function formatRecord(fields, now) {
   const rows = [now, '咨询　' + fields.subject];
-  const labels = {email:'邮箱', message:'内容'};
+  const labels = {email:'邮箱', message:'内容', '订阅每月更新':'月度更新意向'};
   for (const k of ['称呼','联系方式','email','补充说明','房子情况','店面情况','邮编',
                     '行情快照','message','精炼摘要','订阅每月更新']) {
     if (!fields[k] || (k === 'email' && fields[k] === fields['联系方式'])) continue;
@@ -40,7 +41,7 @@ function relayFields(fields, receipt, title) {
   if (email) relay.email = email;
   else relay['联系方式'] = fields['联系方式'] || fields.email;
   if (fields['称呼']) relay['称呼'] = fields['称呼'];
-  if (fields['订阅每月更新']) relay['订阅每月更新'] = fields['订阅每月更新'];
+  if (fields['订阅每月更新']) relay['月度更新意向'] = fields['订阅每月更新'];
 
   // The full preview was already stored. Keep every collection alert brief
   // while retaining the person's own note and the question they prioritized.

@@ -52,3 +52,14 @@ test('Failure, throttling and storage unavailability never give a receipt',async
   const failed=await post();assert.equal(failed.status,503);assert.deepEqual(await failed.json(),{saved:false});
   env.INQUIRY_RATE.limit = async ()=>({success:false});assert.equal((await post()).status,429);
 });
+
+test('Accept a checked legacy inspection form, reject ambiguous update choices',async()=>{
+  const {post,writes}=setup();
+  const inspection={...fields,subject:'二手房房检 · 先聊聊'};
+  assert.equal((await post({...inspection,每月行情更新:'是'})).status,201);
+  assert.match(writes[0][1],/月度更新意向　是/);
+  for(const invalid of [{每月行情更新:'否'},{订阅每月更新:'ok'},{每月行情更新:'是',订阅每月更新:'是'}]){
+    assert.equal((await post({...inspection,...invalid})).status,400);
+  }
+  assert.equal(writes.length,1);
+});

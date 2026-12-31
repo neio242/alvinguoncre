@@ -111,7 +111,7 @@ test('WeChat and phone contacts are kept as text. Only the fixed owner can recei
     assert.equal(sent[0].to,'alvin.ncre@gmail.com');
     assert.ok(!sent[0].replyTo&&!sent[0].html&&!sent[0].cc&&!sent[0].bcc);
     assert.ok(!sent[0].subject.includes(fields.subject));
-    assert.ok(sent[0].text.includes(contact)&&sent[0].text.includes('订阅每月更新　是'));
+    assert.ok(sent[0].text.includes(contact)&&sent[0].text.includes('月度更新意向　是'));
   }
 });
 test('Single page and ZIP fallback messages preserve their details, optional notes and subscription choices',async()=>{

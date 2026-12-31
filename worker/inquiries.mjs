@@ -13,7 +13,7 @@ const ttl = 30 * 86400;
 const byteLimit = 64 * 1024;
 const limits = {
   subject: 180, email: 254, '联系方式': 254, '称呼': 120,
-  message: 20000, '精炼摘要': 20000, '补充说明': 6000, '订阅每月更新': 4,
+  message: 20000, '精炼摘要': 20000, '补充说明': 6000,
   '邮编': 10, '行情快照': 4000, '房子情况': 6000, '店面情况': 6000
 };
 function reply(status, receipt, relay = false) {
@@ -33,6 +33,12 @@ async function readFields(request) {
   const fields = {};
   for (const [k, value] of Object.entries(raw)) {
     if (k === '_gotcha' && value === '') continue;
+    // Older open inspection pages submitted a different checkbox name.
+    if (k === '每月行情更新' || k === '订阅每月更新') {
+      if (value !== '是' || fields['订阅每月更新']) return;
+      fields['订阅每月更新'] = '是';
+      continue;
+    }
     if (!Object.hasOwn(limits, k) || typeof value !== 'string' ||
         value.length > limits[k] || /[\0-\x08\x0b\x0c\x0e-\x1f]/.test(value)) return;
     if (value.trim()) fields[k] = value.trim().replace(/\r\n?/g, '\n');

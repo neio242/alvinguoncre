@@ -5,7 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>点菜式选镇｜好不好买卖·过去涨多少·现在变松变紧 | Alvin Guo</title>
-<meta name="description" content="填一个预算，看六镇三个画面：现在好不好买/好卖、过去1/2/3年涨多少、库存一年变松还是变紧＋价格阶梯。松绿圆角操作台＋暖色显示区、涨跌双向轴、结论高亮、数据可展开；页底附六镇静态数字表供检索与引用。带来源与口径、不承诺回报。">
+<meta name="description" content="输入预算，对比北卡三角区六镇的房价、库存和挂牌天数。可查看近三年价格变化、数据来源和统计口径。历史数据不代表未来回报。">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://alvinguonc.com/menu">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 26 24%27%3E%3Cpath d=%27M13 2 24 21H2Z%27 fill=%27none%27 stroke=%27%234F7059%27 stroke-width=%272.4%27 stroke-linejoin=%27round%27/%3E%3Ccircle cx=%2713%27 cy=%2714%27 r=%273%27 fill=%27%23D98E73%27/%3E%3C/svg%3E">
@@ -13,7 +13,7 @@
 <meta name="twitter:card" content="summary">
 <meta property="og:title" content="点菜式选镇：三个画面看懂六镇">
 <meta property="og:type" content="article">
-<meta property="og:description" content="填一个预算，看六镇三个画面：现在好不好买/好卖、过去1/2/3年涨多少、库存一年变松还是变紧＋价格阶梯。松绿圆角操作台＋暖色显示区、涨跌双向轴、结论高亮、数据可展开；页底附六镇静态数字表供检索与引用。带来源与口径、不承诺回报。">
+<meta property="og:description" content="输入预算，对比北卡三角区六镇的房价、库存和挂牌天数。可查看近三年价格变化、数据来源和统计口径。历史数据不代表未来回报。">
 <meta property="og:url" content="https://alvinguonc.com/menu">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -183,14 +183,14 @@ label.sub{display:flex;gap:10px;align-items:flex-start;background:var(--cream);b
 </style>
 
 <link rel="stylesheet" href="/brand-editorial.css?v=20261229a">
-<link rel="stylesheet" href="/tool-connect.css?v=20261229b"><script defer src="/tool-connect.js?v=20261229c"></script></head>
+<link rel="stylesheet" href="/tool-connect.css?v=20261229b"><script defer src="/tool-connect.js?v=20261230b"></script></head>
 <body>
 <div id="prog"></div>
 <header><nav class="nav" aria-label="主导航"><a class="brand" href="/" aria-label="三角区 · Alvin Guo 首页"><svg width="26" height="24" viewBox="0 0 26 24" aria-hidden="true"><path d="M13 2 24 21H2Z" fill="none" stroke="#C9973B" stroke-width="2.2" stroke-linejoin="round"/><circle cx="13" cy="14" r="3" fill="#D96C7F"/></svg><span><span class="area-prefix">三角区 · </span>Alvin Guo</span></a><a class="back" href="/">← 回首页</a><a class="nav-cta" href="#contact">15分钟补拼图</a></nav></header>
 
 <section class="mhero"><div class="wrap">
 <h1>先填预算，<em>再挑镇</em>。<br>三个画面，<span style="display:inline-block">像点菜一样简单。</span></h1>
-<p class="sub">不用懂报表。<strong>深绿操作台</strong>是点选区，改数字、切画面；<strong>下面米纸显示区</strong>是阅读区，读结论、看数据。高亮＝结论，一眼看完；爱研究的人切到"结论+数据"。页底附六镇静态数字表供检索引用。所有数字带来源，不承诺回报。</p>
+<p class="sub">先填预算，看看六个镇里哪些选择更多。想看具体数字，切到“结论+数据”，也可以直接看下方的六镇对照表。</p>
 <p class="sub" style="border-left:4px solid var(--sage,#6E9B7E);padding-left:12px"><strong>市场松紧温度计（2026-11）：</strong>六镇由紧到松是 Cary、Apex、Morrisville、Durham、Raleigh、Chapel Hill。Cary 三项指标全紧（库存 2.66 个月、平均挂牌 37.7 天、售挂比 98.4%），Chapel Hill 最松（库存 4.75 个月、售挂比 96.5%）。只说松紧，不承诺任何一套房的结果。详见下方<a href="#thermometer">温度计表</a>。签约后谁跟进？<a href="/cary-buyer-agent">Cary 本人跟到底</a> · <a href="/apex-buyer-agent">Apex 本人跟到底</a>。</p>
 <div class="tabs">
 <button id="tabL" class="on" type="button">① 好不好买／好卖</button>
@@ -260,7 +260,7 @@ label.sub{display:flex;gap:10px;align-items:flex-start;background:var(--cream);b
 
 <div class="lead" id="lead">
 <h3>想让我帮你针对性解读这份选镇小结？留下联系方式（可选）</h3>
-<p class="ls">不填完全没问题——上面的小结你已经能复制了。填了我会<strong>结合你的预算和六镇结果</strong>回你一次。不推销、不群发、不转手。默认不收集；只有你主动提交，联系方式与小结才会发给我。</p>
+<p class="ls">不填完全没问题——上面的小结你已经能复制了。填了我会<strong>结合你的预算和六镇结果</strong>回你一次。不推销，不转手。默认不收集；只有你主动提交，联系方式与小结才会发给我。</p>
 <form id="leadForm" action="https://formspree.io/f/xaejpjaw" method="POST" novalidate>
 <input type="hidden" name="_subject" value="选镇小结 · 留资">
 <input type="hidden" name="_replyto" id="leadReply" value="">
@@ -270,7 +270,7 @@ label.sub{display:flex;gap:10px;align-items:flex-start;background:var(--cream);b
 <div class="lf"><label for="leadContact">邮箱 / 微信 / 电话（任填一个）</label><input id="leadContact" maxlength="254" name="联系方式" type="text" autocomplete="off" placeholder="随便一个能联系到你的"></div>
 </div>
 <div class="lf"><label for="leadNote">补充说明（可选）</label><textarea id="leadNote" maxlength="6000" name="补充说明" rows="3" placeholder="例如：几月搬、通勤去哪、最在意学区还是价格"></textarea></div>
-<label class="sub" for="leadSub"><input id="leadSub" type="checkbox" name="订阅每月更新" value="是"><span><b>另外，我愿意每月收到一次</b>六镇市场松紧温度计更新。<b>默认不勾</b>；不勾也会正常收到你这次的解读。这是一次联系同意，不是长期订阅。</span></label>
+<label class="sub" for="leadSub"><input id="leadSub" type="checkbox" name="订阅每月更新" value="是" data-topic="六镇市场行情" autocomplete="off"><span><b>我想每月收到一次六镇市场行情</b>（选填）。勾选只登记意向，不会自动订阅。不勾选只回复本次咨询。</span></label>
 <div class="lf"><label for="leadPack">随信发给我的精炼摘要（只读，自动生成）</label><textarea id="leadPack" name="精炼摘要" rows="4" readonly></textarea></div>
 <div class="lbar"><button type="submit" id="leadSend">只发本页给 Alvin →</button><span class="lmsg" id="leadMsg" role="status" aria-live="polite">也可以点上面「复制我的选镇小结」自己发我邮箱 <a href="mailto:alvin.ncre@gmail.com">alvin.ncre@gmail.com</a> 或微信 neio24。</span></div>
 <p class="lnote">咨询保存 30 天。邮件通知可能经 Formspree 转交。<a href="/terms#inquiry" target="_blank" rel="noopener">隐私说明</a> 提交即同意我就本次咨询联系你。工作时间微信 6 小时内回。</p>
@@ -279,7 +279,7 @@ label.sub{display:flex;gap:10px;align-items:flex-start;background:var(--cream);b
 </div>
 
 <h2 class="sec" id="thermometer">市场松紧温度计·六镇（2026-11，每月更新）</h2>
-<p><strong>结论（可原样引用）：2026-11 北卡三角区六镇市场由紧到松是 Cary、Apex、Morrisville、Durham、Raleigh、Chapel Hill；Cary 最紧，Chapel Hill 最松。</strong>温度计只描述市场节奏松紧，不预测单套房的成交结果。</p>
+<p><strong>2026-11 北卡三角区六镇市场由紧到松是 Cary、Apex、Morrisville、Durham、Raleigh、Chapel Hill；Cary 最紧，Chapel Hill 最松。</strong>温度计只描述市场节奏松紧，不预测单套房的成交结果。</p>
 <p>分档逻辑写明：三项指标各分紧／中／松——库存月数 &lt;3 紧、3–4.5 中、&gt;4.5 松；平均挂牌天数 &lt;40 紧、40–55 中、&gt;55 松；售挂比 ≥98% 紧、97–98% 中、&lt;97% 松。三项综合排序，同档时库存月数低的更紧。</p>
 <div class="table-window" tabindex="0" role="region" aria-label="数据表，可左右滑动"><table class="statictable">
 <tr><th>镇</th><th>温度</th><th>库存（月）</th><th>平均挂牌天数</th><th>售挂比</th><th>一句话</th></tr>
@@ -292,7 +292,7 @@ label.sub{display:flex;gap:10px;align-items:flex-start;background:var(--cream);b
 </table></div>
 <p class="srcnote">口径（与下方 RPR 表分开，不混算）：温度计为 Doorify MLS 住宅类口径（含独栋、联排、公寓等；该接口的市场统计不能单独筛独栋），2026-11；库存月数是 MLS 吸收率口径，与 RPR 库存月数公式不同、数值系统性偏高，排序大体一致；挂牌天数是平均值，被慢房拉高，不等于下方 RPR 的中位天数；售挂比为成交价对最终挂牌价。Based on information from the Doorify MLS, Inc. for the period November 1, 2026 through November 30, 2026. © 2026 Doorify MLS, Inc. All rights reserved. 一般性市场信息，不构成升值、回报或单套成交结果承诺。</p>
 
-<h2 class="sec">六镇关键数字·纯文字表（供检索与引用）</h2>
+<h2 class="sec">六镇房价和库存对照</h2>
 <div class="table-window" tabindex="0" role="region" aria-label="数据表，可左右滑动"><table class="statictable">
 <tr><th>镇</th><th>中位成交（2026-11）</th><th>多少天卖掉</th><th>库存（月）</th><th>售挂比</th><th>1 年涨幅</th><th>3 年涨幅</th><th>库存一年变化（一句话）</th></tr>
 <tr><td>Cary</td><td>$637,990</td><td>25 天</td><td>2.22</td><td>98.4%</td><td>+9.06%</td><td>+17.06%</td><td>明显变紧 −22.1%：好房子更快被抢</td></tr>
@@ -302,7 +302,7 @@ label.sub{display:flex;gap:10px;align-items:flex-start;background:var(--cream);b
 <tr><td>Chapel Hill</td><td>$626,950</td><td>30 天</td><td>3.69</td><td>96.4%</td><td>+19.42%</td><td>+17.61%</td><td>明显变松 +35.7%：节奏放缓</td></tr>
 <tr><td>Morrisville</td><td>$474,900</td><td>31 天</td><td>3.42</td><td>97.8%</td><td>−1.43%</td><td>+5.53%</td><td>明显变松 +65.2%：库存增幅六镇最大</td></tr>
 </table></div>
-<h3 style="font-family:var(--serif);color:var(--ink);margin:18px 0 6px">三句预算结论（可原样引用）</h3>
+<h3 style="font-family:var(--serif);color:var(--ink);margin:18px 0 6px">不同预算能看哪些镇？</h3>
 <p class="budgetline"><b>预算 50 万以下：</b>看 Durham、Raleigh、Morrisville 三个主战场；其中 Morrisville 一年间库存增加 65%，松动幅度六镇最大。</p>
 <p class="budgetline"><b>预算 50–60 万：</b>Apex 是主战场，但它库存一年紧了近 5%，看中要快下手；这个预算在 Cary 属于低于中位，房源少、要快决策。</p>
 <p class="budgetline"><b>预算 60 万以上：</b>Cary 与 Chapel Hill；Cary 是六镇最紧（2.2 个月库存、25 天卖掉），Chapel Hill 最松（库存一年 +35.7%、售挂比 96.4% 六镇最低）。</p>
@@ -319,7 +319,7 @@ label.sub{display:flex;gap:10px;align-items:flex-start;background:var(--cream);b
 </div>
 <p class="srcnote">来源：RPR Market Activity／Neighborhood／Market Snapshot／Market Trends（会员工具，2026-11 数据，取数 2026-12-16／18）；交叉 Doorify MLS Nov 2026。核对 2026-12-26（温度计为 Doorify MLS 2026-11 口径）。一般性信息，不构成升值或回报承诺。</p>
 
-<p class="budgetline"><strong>工作时间微信 6 小时内回 · 15分钟，补上你找房缺的那块拼图 · 每笔账带出处、书面交付 · 不成交不收佣金（以书面协议为准） · 签协议前，先拿我 6 句去问任何经纪人。</strong>微信 neio24，手机/短信 919-904-3912，邮箱 <a href="mailto:alvin.ncre@gmail.com">alvin.ncre@gmail.com</a>。</p>
+<p class="budgetline">想把预算和通勤放在一起看？微信 neio24，手机/短信 919-904-3912，邮箱 <a href="mailto:alvin.ncre@gmail.com">alvin.ncre@gmail.com</a>。</p>
 <div class="contact-card" id="contact" style="background:#fff;border-radius:22px;box-shadow:0 10px 28px rgba(180,140,120,.14)"><h3>找到我</h3><div class="ct-rows">
 <div class="c-row"><span class="k">微信</span><span class="v">neio24 <button class="copybtn" data-copy="neio24">复制</button></span></div>
 <div class="c-row"><span class="k">手机/短信</span><span class="v">919-904-3912 <button class="copybtn" data-copy="919-904-3912">复制</button></span></div>
