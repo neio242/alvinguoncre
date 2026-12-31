@@ -249,20 +249,20 @@ footer a{color:var(--sage-deep)}
 </div>
 
 <div class="leadbox" id="leadBox" style="display:none">
-<h3>想让我帮你针对性解读这份自检结果？留下联系方式（可选）</h3>
-<p class="lsub">不填完全没问题——上面那份剧本你已经拿到了。填了我会<strong>结合你这六个选择</strong>回你一次：这个镇里哪些片区更贴你的日子、哪一步最容易踩坑。不推销、不群发、不转手给别人。</p>
+<h3>选镇咨询（可选）</h3>
+<p class="lsub">我会根据你的选择，帮你看看镇里哪些片区更合适。不推销、不转手。</p>
 <form id="leadForm" action="https://formspree.io/f/xaejpjaw" method="POST" novalidate>
 <input type="text" name="_gotcha" hidden tabindex="-1" autocomplete="off">
 <input type="hidden" name="_subject" id="leadSubject" value="安家剧本留资">
 <div class="lgrid">
-<div class="lfield"><label for="leadName">称呼（可选）</label><input id="leadName" maxlength="120" name="称呼" type="text" autocomplete="name" placeholder="怎么称呼你"></div>
-<div class="lfield"><label for="leadContact">邮箱 / 微信 / 电话（任填一个）</label><input id="leadContact" maxlength="254" name="联系方式" type="text" autocomplete="off" placeholder="微信号、邮箱或手机号，随便一个"></div>
+<div class="lfield"><label for="leadName">称呼（可选）</label><input id="leadName" maxlength="120" name="称呼" type="text" autocomplete="name"></div>
+<div class="lfield"><label for="leadContact">邮箱 / 微信 / 电话（任填一个）</label><input id="leadContact" maxlength="254" name="联系方式" type="text" autocomplete="off"></div>
 </div>
-<div class="lfield"><label for="leadNote">补充说明（可选）</label><textarea id="leadNote" maxlength="6000" name="补充说明" rows="3" placeholder="例如：几月搬、在哪上班、孩子几年级、最在意哪一条"></textarea></div>
+<div class="lfield"><label for="leadNote">补充说明（可选）</label><textarea id="leadNote" maxlength="6000" name="补充说明" rows="3"></textarea></div>
 <div class="lfield"><label for="leadPack">发给我的内容（自动生成）</label><textarea id="leadPack" name="精炼摘要" rows="4" readonly></textarea></div>
 <div class="lbar">
 <button class="lsend" type="submit" id="leadSend">发给我 →</button>
-<span class="lmsg" id="leadMsg" role="status" aria-live="polite">已带上你刚才的六个选择，填个联系方式就能发。</span>
+<span class="lmsg" id="leadMsg" role="status" aria-live="polite">已附上你的六个选择。</span>
 </div>
 <p class="lnote">提交即表示你同意我用你留的方式联系你一次。不会把你加进群发名单。咨询保存 30 天。邮件通知可能经 Formspree 转交。<a href="/terms#inquiry" target="_blank" rel="noopener">隐私说明</a> 工作时间微信 6 小时内回。</p>
 </form>
@@ -465,7 +465,7 @@ function resetLead(){
   if(f)f.style.display="";
   if(ok)ok.style.display="none";
   if(fb)fb.style.display="none";
-  if(m){m.textContent="已带上你刚才的六个选择，填个联系方式就能发。";m.className="lmsg";}
+  if(m){m.textContent="已附上你的六个选择。";m.className="lmsg";}
   if(b){b.disabled=false;b.textContent="发给我 →";}
 }
 function showResult(){

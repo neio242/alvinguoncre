@@ -158,7 +158,7 @@ body.concl-only .datalayer{display:none}
 
 /* ── 留资入口：与落地10问同一格式 ── */
 .lead{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--sage);border-radius:18px;padding:22px;margin:20px 0;box-shadow:0 10px 28px rgba(180,140,120,.12);text-align:left}
-.lead h3{font-family:var(--serif);font-size:1.1rem;color:var(--ink);margin:0 0 6px;line-height:1.6}
+.lead h3{font-family:var(--serif);font-size:1.1rem;color:var(--ink);margin:0 0 16px;line-height:1.6}
 .lead .ls{font-size:.86rem;color:var(--ink-soft);line-height:1.85;margin:0 0 15px}
 .lgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .lf{display:flex;flex-direction:column;gap:5px;margin-bottom:12px}
@@ -260,16 +260,16 @@ label.sub{display:flex;gap:10px;align-items:flex-start;background:var(--cream);b
 
 <div class="lead" id="lead">
 <h3>预算够在哪儿买？</h3>
-<p class="ls">把预算和上班地点告诉我，咱们看看哪几个镇合适。</p>
+
 <form id="leadForm" action="https://formspree.io/f/xaejpjaw" method="POST" novalidate>
 <input type="hidden" name="_subject" value="选镇小结 · 留资">
 <input type="hidden" name="_replyto" id="leadReply" value="">
 <input type="text" name="_gotcha" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
 <div class="lgrid">
-<div class="lf"><label for="leadName">称呼（可选）</label><input id="leadName" maxlength="120" name="称呼" type="text" autocomplete="name" placeholder="怎么称呼你"></div>
-<div class="lf"><label for="leadContact">邮箱、微信或电话，留一个就行</label><input id="leadContact" maxlength="254" name="联系方式" type="text" autocomplete="off" placeholder="随便一个能联系到你的"></div>
+<div class="lf"><label for="leadName">称呼（可选）</label><input id="leadName" maxlength="120" name="称呼" type="text" autocomplete="name"></div>
+<div class="lf"><label for="leadContact">邮箱 / 微信 / 电话（任填一个）</label><input id="leadContact" maxlength="254" name="联系方式" type="text" autocomplete="off"></div>
 </div>
-<div class="lf"><label for="leadNote">补充说明（可选）</label><textarea id="leadNote" maxlength="6000" name="补充说明" rows="3" placeholder="例如：几月搬、通勤去哪、最在意学区还是价格"></textarea></div>
+<div class="lf"><label for="leadNote">补充说明（可选）</label><textarea id="leadNote" maxlength="6000" name="补充说明" rows="3"></textarea></div>
 <label class="sub" for="leadSub"><input id="leadSub" type="checkbox" name="订阅每月更新" value="是" data-topic="六镇市场行情" autocomplete="off"><span><b>我想每月了解六镇房市行情</b>（选填，不会自动订阅）</span></label>
 <div class="lf"><label for="leadPack">发给我的内容（自动生成）</label><textarea id="leadPack" name="精炼摘要" rows="4" readonly></textarea></div>
 <div class="lbar"><button type="submit" id="leadSend">只发本页给 Alvin →</button><span class="lmsg" id="leadMsg" role="status" aria-live="polite">也可以点上面「复制我的选镇小结」自己发我邮箱 <a href="mailto:alvin.ncre@gmail.com">alvin.ncre@gmail.com</a> 或微信 neio24。</span></div>

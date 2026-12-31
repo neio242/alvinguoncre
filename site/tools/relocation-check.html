@@ -92,7 +92,7 @@ strong{color:var(--forest-900);font-weight:800}
 .warn{background:rgba(192,95,60,.09);border:1px solid rgba(192,95,60,.32);border-left:5px solid var(--clay);border-radius:12px;padding:14px 16px;margin:14px 0;font-size:.89rem;line-height:1.9;color:#5A2E20}
 .warn b{color:var(--clay)}
 .lead{background:var(--surface);border:1px solid var(--line-soft);border-left:6px solid var(--moss);border-radius:18px;padding:22px;margin:20px 0}
-.lead h3{font-family:var(--serif);font-size:1.1rem;color:var(--forest-900);margin:0 0 6px;line-height:1.6}
+.lead h3{font-family:var(--serif);font-size:1.1rem;color:var(--forest-900);margin:0 0 16px;line-height:1.6}
 .lead .ls{font-size:.86rem;color:var(--soft);line-height:1.85;margin:0 0 15px}
 .lgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .lf{display:flex;flex-direction:column;gap:5px;margin-bottom:12px}
@@ -239,16 +239,16 @@ details.qa>div a{color:var(--forest-600);font-weight:700}
 
 <div class="lead" id="lead">
 <h3>搬家前，手里得留多少钱？</h3>
-<p class="ls">把清单发我，咱们看看哪些钱要先付。</p>
+
 <form id="leadForm" action="https://formspree.io/f/xaejpjaw" method="POST" novalidate>
 <input type="hidden" name="subject" value="三角区房产咨询 · 落地现金自测">
 <input type="hidden" name="email" id="leadReply" value="">
 <input type="text" name="_gotcha" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
 <div class="lgrid">
-<div class="lf"><label for="leadName">称呼（可选）</label><input id="leadName" maxlength="120" name="称呼" type="text" autocomplete="name" placeholder="怎么称呼你"></div>
-<div class="lf"><label for="leadContact">邮箱、微信或电话，留一个就行</label><input id="leadContact" maxlength="254" name="联系方式" type="text" autocomplete="off" placeholder="随便一个能联系到你的"></div>
+<div class="lf"><label for="leadName">称呼（可选）</label><input id="leadName" maxlength="120" name="称呼" type="text" autocomplete="name"></div>
+<div class="lf"><label for="leadContact">邮箱 / 微信 / 电话（任填一个）</label><input id="leadContact" maxlength="254" name="联系方式" type="text" autocomplete="off"></div>
 </div>
-<div class="lf"><label for="leadNote">补充说明（可选）</label><textarea id="leadNote" maxlength="6000" name="补充说明" rows="3" placeholder="例如：几月落地、人在哪个时区、最担心哪一步"></textarea></div>
+<div class="lf"><label for="leadNote">补充说明（可选）</label><textarea id="leadNote" maxlength="6000" name="补充说明" rows="3"></textarea></div>
 <label class="sub" for="leadSub"><input id="leadSub" type="checkbox" name="订阅每月更新" value="是" data-topic="北卡搬迁成本与政策更新" autocomplete="off"><span><b>我想每月了解搬来北卡的费用和政策变化</b>（选填，不会自动订阅）</span></label>
 <div class="lf"><label for="leadPack">发给我的内容（自动生成）</label><textarea id="leadPack" name="message" rows="4" readonly></textarea></div>
 <div class="lbar"><button class="btn solid" type="submit" id="leadSend" disabled>先出清单再发</button><span class="lmsg wait" id="leadMsg" role="status" aria-live="polite">先点上面「看我的清单与现金账」。</span></div>
@@ -287,7 +287,7 @@ details.qa>div a{color:var(--forest-600);font-weight:700}
 <div class="c-row"><span class="k">邮箱</span><span class="v"><a href="mailto:alvin.ncre@gmail.com">alvin.ncre@gmail.com</a> <button class="copybtn" data-copy="alvin.ncre@gmail.com">复制</button></span></div>
 <div class="c-row"><span class="k">承诺</span><span class="v">不转手 · 本人跟到底 · 工作时间微信 6 小时内回</span></div>
 </div></div>
-<div class="cta-band"><div><h3>手上有报价单了？15分钟，补上你找房缺的那块拼图。</h3><p>咱们按实际报价再算一遍。</p></div><div style="display:flex;gap:12px;flex-wrap:wrap"><button class="btn solid" data-copy="neio24">复制微信号</button><a class="btn" href="/who#promise">看不转手承诺</a></div></div>
+<div class="cta-band"><div><h3>15分钟，补上你找房缺的那块拼图。</h3></div><div style="display:flex;gap:12px;flex-wrap:wrap"><button class="btn solid" data-copy="neio24">复制微信号</button><a class="btn" href="/who#promise">看不转手承诺</a></div></div>
 <div class="related"><a href="/moving-cost-600k">每月养房账<span>六镇地税全算</span></a><a href="/rent-first-or-buy">先租还是买<span>硬障碍给下一步</span></a><a href="/landing-90">落地 90 天<span>搬家日程</span></a></div>
 </div></div>
 
