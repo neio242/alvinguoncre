@@ -12,7 +12,7 @@ var DYN={year:String(Y),sy:syLabel(syStart),syNext:syLabel(syStart+1),taxYear:sy
 function fillDyn(){document.querySelectorAll("[data-dyn]").forEach(function(el){var k=el.getAttribute("data-dyn");if(DYN[k]!=null)el.textContent=DYN[k];});}
 fillDyn();
 function injectNav(){
-  var links=[["/data","数据月报","Data"],["/laws","法规追踪","Laws"]];
+  var links=[["/data","数据快照","Data"],["/laws","法规追踪","Laws"]];
   var desk=document.querySelector(".nav-links");
   var mob=document.getElementById("mobilePanel");
   var art=document.querySelector(".nav .back");
@@ -72,6 +72,8 @@ function trustHTML(){
 }
 document.querySelectorAll(".author,.contact-card,.c-card,.ccard2").forEach(function(box){
   if(box.querySelector(".trustline"))return;
+  // Where both cards appear, keep one set of verification links with the contact details.
+  if(box.classList.contains("author") && document.querySelector(".contact-card,.c-card,.ccard2"))return;
   box.insertAdjacentHTML("beforeend",trustHTML());
 });
 document.querySelectorAll(".c-row").forEach(function(row){var k=row.querySelector(".k");if(k&&k.textContent.trim()==="执业资格")row.remove();});
@@ -136,7 +138,7 @@ setRow("license",lic,"cLicense");
 setRow("brokerage",bro,"cBrokerage");
 var brEl=document.getElementById("cBrokerage");if(brEl)brEl.innerHTML='<a href="'+TRUST.profile+'" target="_blank" rel="noopener">'+bro+'</a>';
 // license already shown
-var ab=document.getElementById("aBrokerage");if(ab)ab.innerHTML=' 经纪公司：<a href="'+TRUST.profile+'" target="_blank" rel="noopener">'+bro+'</a>。';
+var ab=document.getElementById("aBrokerage");if(ab && !ab.parentNode.textContent.includes(bro))ab.innerHTML=' 经纪公司：<a href="'+TRUST.profile+'" target="_blank" rel="noopener">'+bro+'</a>。';
 })();
 
 /* mail chooser: mailto alone does nothing when no default mail app is set */

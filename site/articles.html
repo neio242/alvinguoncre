@@ -5,7 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>全部文章目录 · 按颜色分类｜北卡三角区中文房产 | Alvin Guo</title>
-<meta name="description" content="北卡三角区买房全部文章与工具，按八类颜色分好：费用与持有、搬来与落地、贷款与估价、学区与家庭、税与法规、投资与出租、城镇与数据、承诺与方式。含两段真实经历：新房验房后跟建商谈整改、外州客户远程买房。可搜索、筛选、排序，每条先给一句结论。">
+<meta name="description" content="北卡三角区买房全部文章与工具，按八类颜色分好：费用与持有、搬来与落地、贷款与估价、学区与家庭、税与法规、投资与出租、城镇与数据、承诺与方式。含三组真实案例，涉及新房验房整改、外州客户远程买房和二手房房检。可搜索、筛选、排序，每条先给一句结论。">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://alvinguonc.com/articles">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 26 24%27%3E%3Cpath d=%27M13 2 24 21H2Z%27 fill=%27none%27 stroke=%27%23387458%27 stroke-width=%272.4%27 stroke-linejoin=%27round%27/%3E%3Ccircle cx=%2713%27 cy=%2714%27 r=%273%27 fill=%27%23DFBD78%27/%3E%3C/svg%3E">
@@ -235,7 +235,7 @@ footer{background:var(--forest-900);color:var(--on-dark-soft);padding:40px 0 30p
       </select>
       <div class="rng"><label for="mins">最长阅读</label><input id="mins" type="range" min="2" max="12" step="1" value="12"><b id="minsV">不限</b></div>
       <button class="btn-s" id="reset" type="button">重置</button>
-      <button class="btn-s solid" id="copyList" type="button">复制当前清单</button>
+      <button class="btn-s solid" id="copyList" type="button">复制清单和链接</button>
     </div>
     <div class="deck-row2">
       <span id="cats" style="display:contents"></span>
@@ -263,12 +263,6 @@ footer{background:var(--forest-900);color:var(--on-dark-soft);padding:40px 0 30p
     <p>换个关键词，或者把筛选放宽一点。</p>
     <button class="btn-s solid" type="button" id="emptyReset">清空全部筛选</button>
   </div>
-</div>
-
-<div class="howto">
-  <div class="how"><b>① 先按颜色扫</b><span>八类各有固定色，扫一眼就知道哪块是钱、哪块是落地、哪块是验房与学区。</span></div>
-  <div class="how"><b>② 再读一句话</b><span>每张卡第二行就是结论，不用点进去也能判断要不要继续。</span></div>
-  <div class="how"><b>③ 需要就带走</b><span>筛完点「复制当前清单」，整份带链接粘到微信，发给家人一起看。</span></div>
 </div>
 
 <div class="askbar">
@@ -343,7 +337,7 @@ var DATA=[
  {h:"/life",t:"六问安家剧本",a:"不问预算，问<b>周末怎么过、白天吵不吵、邻居靠什么吃饭</b>，40 秒对出最像你的镇。",c:"town",m:3,u:"2026-12-22",tool:1,qa:0,k:"安家剧本 六题 生活方式 白天 夜间 人口 邻居 行业"},
  {h:"/zip-market-map",t:"三角区邮编行情图",a:"13 个邮编住宅成交、库存、平均挂牌和售挂比；所选邮编可对比过去12个月库存变化。Doorify MLS 汇总，带来源与日期。",c:"town",m:4,u:"2026-12-28",tool:1,qa:0,k:"邮编 ZIP Cary Apex Morrisville Chapel Hill Durham Raleigh Holly Springs 库存成交 市场 MLS 选房"},
  {h:"/data",t:"三角区数据快照（季度更新）",a:"中位价／库存／DOM，<b>RPR 与 Doorify 双源交叉</b>，口径差异已注明。",c:"town",m:5,u:"2026-12-18",tool:0,qa:0,k:"数据 快照 中位价 库存 DOM 季度 双源 Doorify RPR"},
- {h:"/cases",t:"北卡买房真实案例与六类常见问题",a:"新房验房后的整改、外州买家的远程看房。两段亲历，另附六类做法演示。",c:"trust",m:6,u:"2026-12-31",tool:0,qa:1,k:"真实案例 难单 方法 演示 远程 跨境 交付物 2A2-T已废止 新房验房 视频看房"},
+ {h:"/cases",t:"北卡买房真实案例与六类常见问题",a:"新房整改、外州远程买房、6 套二手房的房检记录。另附六类做法演示。",c:"trust",m:6,u:"2026-12-31",tool:0,qa:1,k:"真实案例 难单 方法 演示 远程 跨境 交付物 2A2-T已废止 新房验房 视频看房"},
  {h:"/who",t:"该不该找 Alvin？各阶段拿到什么",a:"从出价到过户，哪些事我本人跟进？哪些要找验房师、贷款机构或律师？",c:"trust",m:5,u:"2026-12-31",tool:0,qa:1,k:"定位 谁适合 不转手 承诺 6小时 工作方式 四大服务 交付物 边界 过户账单 Closing Disclosure"},
  {h:"/commercial-lease-nnn",t:"在北卡租店面，标价三千为啥每月交三千七百五？",a:"<b>标价只是净租。</b>地税、保险、公共维护三项另算，举例真交 $3,750。餐馆奶茶零售办公室都能做。",c:"invest",m:3,u:"2026-12-30",tool:0,qa:1,k:"NNN 租店面 商业租赁 餐馆 奶茶 真实月租 净租"},
  {h:"/cary-buyer-agent",t:"在 Cary 买房，怕签约后被转手？",a:"<b>本人跟到底，不转手。</b>Cary 库存 2.66 个月（2026-11 实测），60 万房每月养房约 $852–$1,002，不含本息。",c:"town",m:4,u:"2026-12-31",tool:0,qa:1,k:"Cary 买房 经纪人 本人跟到底 不转手 库存 养房 父母同住 爸妈 一楼卧室 一楼有卧室 车库进门 卫生间 洗澡 无台阶 不用爬楼"},
