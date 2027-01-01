@@ -135,7 +135,7 @@ function setRow(key,val,id){var row=document.querySelector('[data-need="'+key+'"
 setRow("license",lic,"cLicense");
 setRow("brokerage",bro,"cBrokerage");
 var brEl=document.getElementById("cBrokerage");if(brEl)brEl.innerHTML='<a href="'+TRUST.profile+'" target="_blank" rel="noopener">'+bro+'</a>';
-var al=document.getElementById("aLicense");if(al)al.textContent=" 执照号 "+lic+"。";
+// license already shown
 var ab=document.getElementById("aBrokerage");if(ab)ab.innerHTML=' 经纪公司：<a href="'+TRUST.profile+'" target="_blank" rel="noopener">'+bro+'</a>。';
 })();
 
@@ -186,3 +186,4 @@ document.addEventListener("click",function(e){
  e.preventDefault();open(a);
 });
 })();
+
